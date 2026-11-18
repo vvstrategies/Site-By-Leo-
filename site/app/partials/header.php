@@ -1,6 +1,6 @@
 <?php
 /**
- * Header (base Riveliny, Figma 1305:45; B1b refaz). Estado "Topo" por padrão; o JS aplica .is-scrolled no <html> após 16px.
+ * Header. Estado "Topo" por padrão; o JS aplica .is-scrolled no <html> após 16px.
  * $headerTema: 'claro' (padrão: texto branco e logo dourada, para hero escura) | 'escuro' (texto preto e
  * logo preta, para página com fundo claro). É só o atributo data-header-tema: dá para trocar por JS.
  * Logo: SVG horizontal tight (146x40); "-branca" = dourada sobre fundo escuro; "-cor" = preta sobre fundo claro.

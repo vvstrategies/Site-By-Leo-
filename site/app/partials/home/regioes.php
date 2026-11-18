@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Regiões atendidas (no lugar de "Garantia" da Riveliny) — B3b.
+ * Seção: Regiões atendidas — B3b.
  * Pílulas com link para a página de cada cidade (app/data/regioes.php) + link para /service-areas + CTA SMS (ZIP).
  * Textos: app/data/textos-home.php['regioes']. CSS: assets/src/css/secoes/regioes.css.
  */

@@ -1,6 +1,6 @@
 /* Seção da home: Impermeabilização (acordeão que troca o vídeo)
    Partial: app/partials/home/impermeabilizacao.php · Dono na Fase 2: B2
-   Estrutura herdada da Riveliny ("Tecnologias"), fundo claro (azul-50). */
+   Acordeão com vídeo, fundo claro. */
 
 /* Moldura: estica até a altura da coluna do acordeão (sem vazio ao lado); vídeo 9:16 recortado só de leve */
 .impermeabilizacao__moldura {

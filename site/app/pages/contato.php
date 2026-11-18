@@ -1,5 +1,5 @@
 <?php
-/** Contato (base Riveliny, Figma v2 `1422:734`). Formulário com PRG (POST → 303 → GET).
+/** Contato. Formulário com PRG (POST → 303 → GET).
  *  Textos em inglês (B1a); dono na Fase 3: B4. */
 require APP . '/lib/contato.php';
 contato_sessao();

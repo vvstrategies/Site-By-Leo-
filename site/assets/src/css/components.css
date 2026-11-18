@@ -144,7 +144,7 @@
 .nav-cta svg { width: 16px; height: 16px; }
 .nav-cta:hover { transform: translateY(-1px); }
 .is-scrolled .nav-cta { background: var(--color-brand); color: #fff; }
-/* celular/tablet: só o ícone do WhatsApp numa bolinha do tamanho dos outros botões */
+/* celular/tablet: só o ícone de SMS numa bolinha do tamanho dos outros botões */
 .nav-cta__label-long { display: none; }
 @media (width < 64rem) {
   .nav-cta { width: 40px; padding: 0; justify-content: center; }
@@ -518,9 +518,9 @@ html.tr-entrada .page-curtain { transform: scaleY(1); }
    linha do tempo continuam alinhados à esquerda.
    ================================================================== */
 @media (width < 64rem) {
-  main :is(div, header):has(> :is(h1, h2)):not(.prose-pj, [data-draw-root] *, .hcard *, .store-card *, .post-card *) { text-align: center; }
-  main :is(div, header):has(> :is(h1, h2)):not(.prose-pj, [data-draw-root] *) > :is(p, div, h1, h2, nav) { margin-inline: auto; }
-  main :is(div, header):has(> :is(h1, h2)):not(.prose-pj, [data-draw-root] *) > div:has(> .btn):not(.hidden) { display: flex; justify-content: center; flex-wrap: wrap; }
+  main :is(div, header):has(> :is(h1, h2)):not(.prose-plain, [data-draw-root] *, .hcard *, .store-card *, .post-card *) { text-align: center; }
+  main :is(div, header):has(> :is(h1, h2)):not(.prose-plain, [data-draw-root] *) > :is(p, div, h1, h2, nav) { margin-inline: auto; }
+  main :is(div, header):has(> :is(h1, h2)):not(.prose-plain, [data-draw-root] *) > div:has(> .btn):not(.hidden) { display: flex; justify-content: center; flex-wrap: wrap; }
   main :is(div, header):has(> :is(h1, h2)) :is(ul, ol, form, [data-accordion], [data-filter-list], .hcard, .store-card, .post-card) { text-align: left; }
   main [role="group"] { justify-content: center; }
 

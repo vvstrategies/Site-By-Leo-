@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Cuidado técnico em cada etapa (3 pilares; o 3º = "Precisão Técnica" da Riveliny:
+ * Seção: Cuidado técnico em cada etapa (3 pilares:
  * foto vertical 4:5 em caixa vertical, alternando lado) — dono: B1/B3a.
  * Textos: textos-home.php['cuidado-tecnico']; fotos: midia.php. CSS: secoes/cuidado-tecnico.css.
  * Recorte por foto: 'pos' (object-position). Temas: claro, suave (azul-50), azul (único bloco de contraste).

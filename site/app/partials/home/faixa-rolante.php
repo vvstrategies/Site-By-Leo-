@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Faixa rolante (no lugar das marcas da Riveliny) — dono: B1.
+ * Seção: Faixa rolante — dono: B1.
  * Itens: textos-home.php['faixa-rolante']. CSS: secoes/faixa-rolante.css · JS: data-marquee (app.js, makeLoop).
  */
 $t = data('textos-home')['faixa-rolante'];

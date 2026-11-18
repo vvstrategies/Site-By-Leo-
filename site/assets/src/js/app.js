@@ -1,5 +1,5 @@
 /**
- * BY LEO: animações e interações do site público (base herdada do site da Riveliny).
+ * BY LEO: animações e interações do site público.
  * GSAP + ScrollTrigger + SplitText, com Lenis para o scroll suave.
  *
  * Tudo é ativado por atributos data-* no HTML, então as páginas não precisam de JS próprio:

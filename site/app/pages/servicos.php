@@ -1,5 +1,5 @@
 <?php
-/** /servicos — hub dos serviços (base: página "Lentes" da Riveliny). Dono: P2 (Fase 3).
+/** /servicos — hub dos serviços. Dono: P2 (Fase 3).
  *  Dados: app/data/servicos.php (nome, resumo, card, midia). CSS: assets/src/css/pages/servicos-hub.css (.hub-*). */
 $page = 'servicos';
 $headerTema = 'escuro'; // abre com fundo branco

@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Quem somos (no lugar de "Quatro décadas" da Riveliny) — B3b.
+ * Seção: Quem somos — B3b.
  * Texto gigante vazado "BY LEO" + retrato do Leo (F22, logo BY LEO na polo) e F15 (sectional em extração) + cartão branco.
  * Sem selo de nota Google (pendente: Leo confirmar). Fotos vêm de textos-home['quem-somos']['midia'].
  * Textos: app/data/textos-home.php['quem-somos']. CSS: assets/src/css/secoes/quem-somos.css.

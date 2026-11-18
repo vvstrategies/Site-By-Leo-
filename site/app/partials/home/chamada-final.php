@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Chamada final (fecho centralizado da Riveliny) — B3b. É a seção PRETA do grupo 2: classe .secao-preta (components.css).
+ * Seção: Chamada final — B3b. É a seção PRETA do grupo 2: classe .secao-preta (components.css).
  * Textos: app/data/textos-home.php['chamada-final']. CSS: assets/src/css/secoes/chamada-final.css. Canais: SMS (principal) e ligação.
  */
 $t = data('textos-home')['chamada-final'] ?? [];

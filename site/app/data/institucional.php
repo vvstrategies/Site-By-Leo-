@@ -4,7 +4,7 @@
  * Redator: B2 Frente A (18/11/2026). Campos novos e pendências: _handoff/entregas/B2-a.md.
  * SÓ FATOS DA FICHA: sem preço, prazo de secagem em horas, garantia, eco/non-toxic/pet-safe, seguro/licença/IICRC,
  * anos de experiência, data de início, horário, nota/nº de avaliações, "owner"/"founder"/"family-owned" (a confirmar).
- * Canais: SMS e ligação (nunca WhatsApp). Mint só como menção de transição (nome anterior, mesmas avaliações e telefone).
+ * Canais: SMS e ligação (só canais oficiais). Mint só como menção de transição (nome anterior, mesmas avaliações e telefone).
  * Uso: data('institucional')['sobre'] etc. Títulos com <strong> são impressos sem escape.
  * Citações = trechos literais de avaliações do Google (_handoff/dados/avaliacoes.json), nome abreviado; nunca a que cita concorrente.
  */

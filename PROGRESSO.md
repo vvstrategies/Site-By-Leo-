@@ -50,6 +50,8 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 - **B5 FECHADO e commitado.** Defaults F11/F08 → F06/F09/V03; schema "<Cidade>, FL"; partials de região em EN (sem nota Google vazia); fix de rolagem lateral em Windermere @360 (`regiao.css`). Hub lista só as candidatas da FICHA. Pendências do cliente: vacation rentals (Kissimmee), cidade-base, lista/raio do hub, faixa de secagem; `mesAno` relativo envelhece (tratar no B6/B7).
 - **Próximo: B6** (revisão final Opus, ≤ 2 rodadas).
 
+**18/11 — B6 iniciado.** Passo 1 (mecânico): `checar` completo 5 larguras + proibidas → `_handoff/b6-checar.txt`. Grep: 32 arquivos com sobras só no código (comentários Riveliny/PJ/WhatsApp; classes `por-que-a-pj`, `prose-pj`, `como-cmp__lado--pj`, `origem 'pj'`); `public/assets/img/deco/` com SVGs Riveliny (ver quais são usados). E-mail `carpetcleaning.mint@gmail.com` = legado, pendência do cliente. Próximo: 1 Sonnet limpa sobras → revisor Opus.
+
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
 

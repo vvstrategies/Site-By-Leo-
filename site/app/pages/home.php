@@ -17,12 +17,12 @@ $headerTema = 'escuro'; // 'escuro' = texto preto e logo preta (fundo claro)
 require APP . '/partials/layout-start.php';
 
 secao('hero', ['heroVariante' => $heroVariante]);                 // Hero (H)
-// Seções pretas (classe .secao-preta, components.css): por-que-a-pj (grupo 1) e chamada-final (grupo 2).
+// Seções pretas (classe .secao-preta, components.css): por-que (grupo 1) e chamada-final (grupo 2).
 secao('faixa-rolante');        // Faixa rolante: serviços e garantias (B1)
 secao('antes-e-depois');       // Antes e depois, comparador Herbo 01 (B1) — logo abaixo da faixa (D5, pedido do usuário 16/11)
 secao('cuidado-tecnico');      // Cuidado técnico em cada etapa, 3 pilares (B1)
 secao('grade-servicos');       // Grade de serviços, Herbo 03 (B2)
-secao('por-que-a-pj');         // Por que a PJ (B2)
+secao('por-que');         // Por que o BY LEO
 secao('impermeabilizacao');    // Impermeabilização, acordeão (B2)
 secao('quem-somos');           // Quem somos (B3)
 secao('avaliacoes');           // Avaliações do Google, Herbo 02 (B4)

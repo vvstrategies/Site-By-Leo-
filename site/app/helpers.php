@@ -15,7 +15,7 @@ function asset(string $path): string
     return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
 }
 
-/** Link de SMS com mensagem opcional (iOS/Android: "sms:<número>?&body="). Canal oficial; nunca WhatsApp. */
+/** Link de SMS com mensagem opcional (iOS/Android: "sms:<número>?&body="). Canal oficial. */
 function sms(string $msg = ''): string
 {
     $url = 'sms:' . SITE['telefone'];

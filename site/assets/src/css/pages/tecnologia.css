@@ -1,4 +1,4 @@
-/* /como-trabalhamos (base: Tecnologia da Riveliny). Usa os componentes .pg-* de sobre.css. */
+/* /como-trabalhamos. Usa os componentes .pg-* de sobre.css. */
 .como-video { width: min(100%, 300px); margin-inline: auto; }
 @media (width >= 64rem) { .como-video { width: 320px; margin-inline: 0 auto; } }
 
@@ -10,7 +10,7 @@
 .como-etapa p { margin-top: 12px; max-width: 520px; color: color-mix(in srgb, var(--color-ink) 74%, transparent); }
 @media (width < 40rem) { .como-etapa__texto { text-align: center; } .como-etapa p { margin-inline: auto; } }
 @media (width >= 40rem) {
-  /* grade de cards (2 colunas em tablet, 3 no desktop (como o bloco de 3 cards da Tecnologia da Riveliny): mídia em cima, texto embaixo */
+  /* grade de cards (2 colunas em tablet, 3 no desktop (como bloco de 3 cards): mídia em cima, texto embaixo */
   .como-etapas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
   .como-etapa { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
   .como-etapa + .como-etapa { margin-top: 0; }
@@ -33,7 +33,7 @@
 .como-cmp__linha { display: grid; gap: 8px; padding: 20px; border-radius: var(--radius-card); background: #fff; }
 .como-cmp__tema { color: var(--color-navy); font-size: 18px; font-weight: 700; }
 .como-cmp__lado { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--color-azul-50); color: color-mix(in srgb, var(--color-ink) 74%, transparent); }
-.como-cmp__lado--pj { background: var(--color-azul); color: #fff; font-weight: 600; }
+.como-cmp__lado--destaque { background: var(--color-azul); color: #fff; font-weight: 600; }
 .como-cmp__rot { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
 @media (width >= 64rem) {
   .como-cmp { gap: 10px; }

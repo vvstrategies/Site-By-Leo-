@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Impermeabilização (acordeão da Riveliny; cada item abre e troca o vídeo ao lado: V15, V16, V3) — dono: B2.
+ * Seção: Impermeabilização (acordeão; cada item abre e troca o vídeo ao lado: V15, V16, V3) — dono: B2.
  * Layout D6 (sem vazios): cabeçalho (H2 + texto lado a lado em lg); linha vídeo + coluna (acordeão + "vale a pena" em lg)
  * com o vídeo esticado à altura da coluna; dois cartões de mesma altura; faixa final (ressalva + botões).
  * Textos: textos-home.php['impermeabilizacao'] (campos opcionais). CSS: secoes/impermeabilizacao.css.

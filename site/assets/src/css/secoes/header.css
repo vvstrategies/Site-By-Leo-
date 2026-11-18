@@ -107,7 +107,7 @@ html.menu-open .cookie { display: none !important; }
 /* 1280–1439: menos espaço entre links para sobrar >= 32px entre a logo e "Início" */
 @media (width >= 80rem) and (width < 90rem) { html .site-nav { gap: 20px; } }
 
-/* Botões redondos do header (WhatsApp, menu, leitura ampliada) com 44x44 reais em celular/tablet */
+/* Botões redondos do header (SMS, menu, leitura ampliada) com 44x44 reais em celular/tablet */
 @media (width < 80rem) {
   html .menu-toggle, html .nav-cta { width: 44px; height: 44px; }
   html .nav-cta { padding: 0; }

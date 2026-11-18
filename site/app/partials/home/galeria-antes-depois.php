@@ -15,7 +15,7 @@ $pares = [];
 foreach (data('midia')['pares'] ?? [] as $p) {
     $pares[$p['id']] = $p;
 }
-// Duas fitas (ordem de leitura; o par real da PJ abre a primeira). Só pares com o mesmo enquadramento.
+// Duas fitas (ordem de leitura; o par real abre a primeira). Só pares com o mesmo enquadramento.
 $fitas = [
     ['par01', 'par04'],
     ['par02', 'par03'],

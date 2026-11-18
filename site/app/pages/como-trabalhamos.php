@@ -1,6 +1,6 @@
 <?php
-/** /como-trabalhamos — processo de trabalho com vídeo V5 (base: página "Tecnologia" da Riveliny). Dono: P4 (Fase 3).
- *  Hero com o V13 (vídeo real da PJ, sem letreiro); o V5 tem letreiro gravado e fica só na página de sofá.
+/** /como-trabalhamos — processo de trabalho com vídeo V5. Dono: P4 (Fase 3).
+ *  Hero com o V13 (vídeo real, sem letreiro); o V5 tem letreiro gravado e fica só na página de sofá.
  *  Textos: app/data/institucional.php['como']. CSS: assets/src/css/pages/tecnologia.css (+ sobre.css). */
 $t = data('institucional')['como'];
 $page = 'como-trabalhamos';
@@ -91,7 +91,7 @@ require APP . '/partials/layout-start.php';
         <div class="como-cmp__linha">
           <h3 class="como-cmp__tema"><?= e($l[0]) ?></h3>
           <p class="como-cmp__lado"><span class="como-cmp__rot"><?= e($cmp['colunas'][1] ?? '') ?></span><?= e($l[1]) ?></p>
-          <p class="como-cmp__lado como-cmp__lado--pj"><span class="como-cmp__rot"><?= e($cmp['colunas'][2] ?? '') ?></span><?= e($l[2]) ?></p>
+          <p class="como-cmp__lado como-cmp__lado--destaque"><span class="como-cmp__rot"><?= e($cmp['colunas'][2] ?? '') ?></span><?= e($l[2]) ?></p>
         </div>
       <?php endforeach; ?>
     </div>

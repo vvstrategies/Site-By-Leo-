@@ -1,5 +1,5 @@
 <?php
-/** /sobre — história desde 2020, método e equipe (base: página "Sobre" da Riveliny). Dono: P4 (Fase 3).
+/** /sobre — história desde 2020, método e equipe. Dono: P4 (Fase 3).
  *  Textos: app/data/institucional.php['sobre']. CSS: assets/src/css/pages/sobre.css. */
 $t = data('institucional')['sobre'];
 $page = 'sobre';

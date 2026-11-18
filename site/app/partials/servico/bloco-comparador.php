@@ -4,7 +4,7 @@ require_once __DIR__ . '/_util.php';
 $par = null;
 foreach (data('midia')['pares'] as $p) { if ($p['id'] === ($b['par'] ?? '')) { $par = $p; break; } }
 if (!$par) { return; }
-$real = ($par['origem'] ?? '') === 'pj';
+$real = ($par['origem'] ?? '') === 'real';
 $leg = (string) ($b['legenda'] ?? '');
 $src = static fn (array $x): string => e(asset(ltrim($x['src'], '/')));
 ?>

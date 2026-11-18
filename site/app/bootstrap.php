@@ -18,7 +18,7 @@ if (is_file(ROOT . '/.env')) {
 
 /**
  * Dados da empresa (fonte: cliente/FICHA.md). SÓ FATOS CONFIRMADOS.
- * Canais: SOMENTE SMS e ligação (nunca WhatsApp). Sem horário, endereço completo, nota, nº de
+ * Canais: SOMENTE SMS e ligação (só canais oficiais). Sem horário, endereço completo, nota, nº de
  * avaliações, anos de experiência, seguro, licença ou preço até o Leo confirmar (FICHA > pendências).
  */
 define('SITE', [

@@ -25,7 +25,7 @@
 .contato-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 textarea.contato-input { height: 140px; }
 
-/* ---------- P4: hero clara, selo de WhatsApp e assuntos ---------- */
+/* ---------- P4: hero clara, selo de SMS e assuntos ---------- */
 .contato-visual { position: relative; }
 .contato-selo {
   position: absolute;

@@ -1,6 +1,6 @@
 <?php
 /**
- * Rodapé (base Riveliny, Figma 1351:28, versão compacta). Dono na Fase 2: B3.
+ * Rodapé. Dono na Fase 2: B3.
  * Links de serviços vêm de app/data/servicos.php; institucionais, de NAV. Só SMS e ligação.
  */
 $contatos = [

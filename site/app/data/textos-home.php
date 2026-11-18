@@ -1,7 +1,7 @@
 <?php
 /**
  * Textos da home (BY LEO, inglês americano), por seção, NA ORDEM DA home.php. Redator: B2 Frente A (18/11/2026).
- * A home é landing page de anúncio: promessa → prova → benefício → objeção → CTA (SMS ou ligação; NUNCA WhatsApp).
+ * A home é landing page de anúncio: promessa → prova → benefício → objeção → CTA (SMS ou ligação).
  * Uso nos partials de app/partials/home/: $t = data('textos-home')['<secao>'];
  * Campos novos e pendências: _handoff/entregas/B2-a.md.
  *
@@ -126,8 +126,8 @@ return [
         'cta' => ['texto' => 'Text Leo About Your Piece', 'sms' => true, 'mensagem' => "Hi Leo! I'd like a quote. Here's what I need cleaned:"],
     ],
 
-    // 6. Por que o BY LEO (chave mantida 'por-que-a-pj' porque o partial a lê; renomear no B3 se quiser).
-    'por-que-a-pj' => [
+    // 6. Por que o BY LEO
+    'por-que' => [
         'kicker' => 'Why BY LEO',
         'titulo' => 'The name on the logo is the name in the reviews.',
         'destaque' => 'The name on the logo',
@@ -252,7 +252,7 @@ return [
         // NOVO: CTA de SMS (enquanto não houver Instagram da BY LEO).
         'cta' => ['texto' => 'Text Leo About a Job Like This', 'sms' => true, 'mensagem' => "Hi Leo! I watched the videos on your website. I'd like a quote for something similar:"],
         'midia' => ['V03', 'V01', 'V02', 'V18', 'V08', 'V17', 'V05', 'V21', 'V20', 'V06'],
-        // NOVO: rótulos dos vídeos (hoje fixos em PT/PJ no partial).
+        // NOVO: rótulos dos vídeos (antes fixos no partial).
         'rotulos' => [
             'V01' => 'Area rug reveal', 'V02' => 'Stair carpet', 'V03' => 'Wand on light carpet', 'V04' => 'Carpet striping',
             'V05' => 'Step by step', 'V06' => 'Living room carpet', 'V07' => 'Clean stairs', 'V08' => 'Sofa cushion',
