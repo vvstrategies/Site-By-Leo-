@@ -141,14 +141,21 @@ function initHeader() {
   // no máximo a cada 80ms durante o scroll, com uma checagem final ao parar
   let ultimo = 0;
   let fim;
+  // O vidro agora é sempre escuro e os links sempre claros: a sondagem de luminosidade (elementsFromPoint +
+  // leitura de pixels a cada ~80ms) não muda mais nada visível e só pesava a thread principal na rolagem,
+  // atrasando o blur do header. Mantida no código, desligada.
+  const SONDAR = false;
   const probeRaf = () => {
+    if (!SONDAR) return;
     const agora = performance.now();
     if (agora - ultimo > 80) { ultimo = agora; probe(); }
     clearTimeout(fim);
     fim = setTimeout(probe, 120);
   };
-  window.addEventListener('load', probe);
-  document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') probeRaf(); }, true);
+  if (SONDAR) {
+    window.addEventListener('load', probe);
+    document.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') probeRaf(); }, true);
+  }
   const update = () => { html.classList.toggle('is-scrolled', window.scrollY > 16); probeRaf(); };
   update();
   window.addEventListener('scroll', update, { passive: true });

@@ -36,6 +36,8 @@ html .site-header__glass { opacity: 0; transition: opacity var(--hdr-dur) var(--
 html.is-scrolled .site-header__glass { opacity: 1; }
 html.menu-open .site-header__glass { opacity: 0; }
 html .site-header__glass-efeito {
+  will-change: backdrop-filter;
+  transform: translateZ(0);
   -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
   backdrop-filter: blur(22px) saturate(180%) !important;
 }
@@ -55,7 +57,7 @@ html .site-header__glass-brilho {
 }
 
 /* cores: padrão (claro) = texto branco; hero branco no topo = texto preto */
-html .site-nav a, html .site-nav a.sobre-claro { color: rgba(255, 255, 255, 0.88); text-shadow: none; transition: color var(--hdr-dur) var(--hdr-ease); }
+html .site-nav a, html .site-nav a.sobre-claro { color: rgba(255, 255, 255, 0.88); text-shadow: none; transition: color 0.25s ease; }
 html .site-nav a:hover, html .site-nav a[aria-current="page"] { color: #fff; }
 html .nav-cta, html.is-scrolled .nav-cta { background: #C9AA5C; color: #111; font-weight: 600; }
 html .menu-toggle { color: #fff; background: rgba(255, 255, 255, 0.16); transition: color var(--hdr-dur) var(--hdr-ease), background-color var(--hdr-dur) var(--hdr-ease); }
