@@ -73,5 +73,6 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 | B4 | 1 × Sonnet (~182k) | 0 | Orquestrador: hero mattress 390 + cards carpet 1440; checar 13 rotas |
 | B5 | 1 × Sonnet (~103k) | 0 | Orquestrador: montagens 390 Orlando + hub; checar 20 rotas (80/80) |
 | B6 | Sonnet limpeza (~75k) + Opus revisor (~222k) + Sonnet corretor (~142k) + Sonnet interação (~114k) | 1 | Orquestrador: amostra de prints + subtítulo galeria |
+| B7 | 1 × Sonnet (~106k) | 0 | Auditoria 19 URLs; schema provider corrigido; checar 80/80; sem push (repo sem remote) |
 
 - **B7 FECHADO e commitado** (18/11). Kit concluído; falta só pendências do cliente (`_handoff/entregas/B7.md`). APP_NOINDEX=1 até aprovação.
