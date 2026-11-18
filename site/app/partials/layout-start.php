@@ -27,11 +27,17 @@ $noindex = !empty($meta['noindex']) || APP_NOINDEX;
 <meta property="og:type" content="<?= e($meta['type']) ?>">
 <meta property="og:site_name" content="<?= e(SITE['name']) ?>">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="<?= e($meta['title']) ?>">
+<meta property="og:title" content="<?= e($fullTitle) ?>">
 <meta property="og:description" content="<?= e($meta['description']) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= e(SITE['url'] . $meta['image']) ?>">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BY LEO, carpet and upholstery cleaning in Orlando, FL">
+<meta name="twitter:title" content="<?= e($fullTitle) ?>">
+<meta name="twitter:description" content="<?= e($meta['description']) ?>">
+<meta name="twitter:image" content="<?= e(SITE['url'] . $meta['image']) ?>">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="<?= asset('favicon.ico') ?>" sizes="any">
 <link rel="icon" type="image/svg+xml" href="<?= asset('favicon.svg') ?>">

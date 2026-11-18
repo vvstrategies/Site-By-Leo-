@@ -4,14 +4,22 @@ PHP 8 + Tailwind 4 (compilado) + GSAP/ScrollTrigger + Lenis. Sem framework, sem 
 Site em **inglês americano**; canais **só SMS e ligação** (nunca WhatsApp). Marca: `../cliente/MARCA.md`.
 
 ## Rodar localmente (Windows)
-Ver `../docs/ambiente.md` (o orquestrador sobe servidor e watchers; subagentes não).
 ```powershell
-npm install                     # só na primeira vez
-npx playwright install chromium # só na primeira vez (scripts de verificação)
+npm install                     # so na primeira vez
 npm run build                   # gera public/assets/dist (CSS e JS)
-npm run serve                   # http://localhost:8080 (precisa do php no PATH)
+npm run serve                   # http://localhost:8080 (precisa do php 8.x no PATH)
 ```
-Verificação visual e gate de qualidade: `tools/LEIA-ME.md`.
+Copie `.env.example` para `.env` (o `.env` nunca vai para o Git). Para desenvolver com recarga automatica, rode tambem `npm run watch:css` e `npm run watch:js`.
+Verificacao: `npx playwright install chromium` (uma vez) e `node tools/checar.mjs --layout --paralelo=1` (ver `tools/LEIA-ME.md`).
+
+## Publicar (hospedagem PHP com Apache, ex.: Hostinger)
+1. `npm run build` na sua maquina (a pasta `public/assets/dist/` nao esta no Git; precisa subir junto).
+2. Envie para o servidor a pasta `site/` inteira, **menos** `node_modules/`, `tools/`, `storage/contato/*` e `.env` local. A raiz web (document root) do dominio deve apontar para `site/public/`. Sem essa opcao (hospedagem compartilhada), renomeie `public/` para `public_html/` (o `bootstrap.php` ja reconhece) e deixe `app/`, `storage/`, `database/` e `.env` ao lado dela.
+3. Crie `.env` no servidor (modelo em `.env.example`): `APP_ENV=production`, `APP_URL=https://dominio-final`, `MAIL_TO=<e-mail que recebe os contatos>`, `GTM_ID`/`GA4_ID` se houver. Dê permissao de escrita em `storage/`.
+4. O `.htaccess` ja forca HTTPS, tira `www` e a barra final; precisa de `mod_rewrite` ligado. Ative o certificado SSL antes.
+5. **Indexacao:** deixe `APP_NOINDEX=1` ate o cliente aprovar o site. Com 1, o site manda `noindex, nofollow` (meta e cabecalho) e o `robots.txt` bloqueia tudo. Na aprovacao, mude para `APP_NOINDEX=0`, confira `/robots.txt` (deve listar o Sitemap) e envie `https://dominio-final/sitemap.xml` no Google Search Console.
+6. Depois de publicar: teste o formulario de /contact, os botoes de SMS e de ligacao no celular e uma URL inexistente (deve dar 404).
+7. Redirecionamentos do site antigo (Mint) ja estao em `public/index.php`; mantenha o dominio antigo apontando para o novo, se houver.
 
 ## Estrutura
 - `public/` — raiz web (`index.php` = roteador + 301 + sitemap/robots, `.htaccess`, assets, `assets/dist` compilado).
@@ -27,4 +35,4 @@ Verificação visual e gate de qualidade: `tools/LEIA-ME.md`.
 ## Rotas (URLs em inglês)
 `/`, `/services`, `/services/<slug>` (6), `/service-areas`, `/carpet-cleaning-<city>` (6), `/about`, `/how-we-work`,
 `/contact`, `/privacy-policy`, 404. 301 dos slugs antigos da Mint (`/carpetcleaningfl` etc.) em `public/index.php`.
-Tudo no `/sitemap.xml`. `.env` com `APP_NOINDEX=1` em teste.
+Tudo no `/sitemap.xml`.

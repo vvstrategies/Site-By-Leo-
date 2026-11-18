@@ -11,7 +11,7 @@ Cliente: **BY LEO** (ex-Mint Carpet & Upholstery Cleaning, Greater Orlando/FL) �
 - [x] **B4** Serviços, hub e institucionais (1 Sonnet; checar 13 rotas ok, avisos de layout = recortes de cards olhados e aprovados 18/11) — `B4.md`
 - [x] **B5** Regiões e hub (1 Sonnet; checar 80/80, avisos = recortes de card já aceitos; montagens 390 Orlando + hub olhadas 18/11) — `B5.md`
 - [x] **B6** Revisão final + correções (Opus reprovou → 1 rodada Sonnet resolveu tudo; interação ok, 2 bugs de menu corrigidos; checar 80/80) — `B6.md`
-- [ ] **B7** SEO e entrega — `B7.md`
+- [x] **B7** SEO e entrega (schema provider corrigido, og/twitter, title carpet sem canibalizar, README+.env.example, órfão arquivado; checar 80/80) — `B7.md`
 
 ## Plano (B0)
 Serviços (6): Carpet, Upholstery, Couch & Sectional, Area Rug, Mattress, Pet Stain & Odor · Regiões (6): Orlando, Kissimmee, Winter Park, Windermere, Winter Garden, Lake Nona · Proibidas: ver `cliente/FICHA.md` · Detalhe: `docs/plano.md`
@@ -57,6 +57,8 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 - **Passo 4 FEITO:** interações ok em 390/1440 (menu, header, comparador, FAQ, fitas, vídeos, 114 links sms/tel com +14074738876, form, 404, console limpo). Corrigidos: foco do menu (app.js) e botão Call cinza no menu (components.css). Órfão: `partials/servico/bloco-comparador.php` (remover no B7). Relatório `_handoff/entregas/B6-interacao.md`.
 - **B6 FECHADO e commitado.** Próximo: **B7** (SEO e entrega).
 
+**18/11 — B7 iniciado:** 1 Sonnet (auditoria seo + correções + build + README + remover órfão `bloco-comparador.php`). Repo sem remote → só commit, sem push. Relatório em `_handoff/entregas/B7.md`.
+
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
 
@@ -71,3 +73,5 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 | B4 | 1 × Sonnet (~182k) | 0 | Orquestrador: hero mattress 390 + cards carpet 1440; checar 13 rotas |
 | B5 | 1 × Sonnet (~103k) | 0 | Orquestrador: montagens 390 Orlando + hub; checar 20 rotas (80/80) |
 | B6 | Sonnet limpeza (~75k) + Opus revisor (~222k) + Sonnet corretor (~142k) + Sonnet interação (~114k) | 1 | Orquestrador: amostra de prints + subtítulo galeria |
+
+- **B7 FECHADO e commitado** (18/11). Kit concluído; falta só pendências do cliente (`_handoff/entregas/B7.md`). APP_NOINDEX=1 até aprovação.

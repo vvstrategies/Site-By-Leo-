@@ -1,0 +1,13 @@
+import { createRequire } from 'module';
+const require = createRequire('E:/Apps/Site by Leo/site/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const p = await ctx.newPage();
+await p.goto('http://localhost:8080/', { waitUntil: 'networkidle' });
+await p.locator('[data-menu-toggle]').tap(); await p.waitForTimeout(1300);
+console.log(await p.evaluate(() => ({ focusIn: document.querySelector('[data-menu]').contains(document.activeElement), a: document.activeElement.textContent.trim(), col: getComputedStyle(document.querySelector('[data-menu] .btn--secundario')).color })));
+await p.screenshot({ path: 'E:/Apps/Site by Leo/_handoff/shots/b6-menu2-390.png', clip: { x: 0, y: 600, width: 390, height: 244 } });
+await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+console.log(await p.evaluate(() => document.activeElement.className));
+await b.close();

@@ -16,7 +16,7 @@ return [
     'titulo' => 'Steam carpet cleaning in Orlando that lifts the gray from hallways and stairs',
     'resumo' => 'Hot water extraction carpet cleaning at your home in Greater Orlando, with the fiber checked first and the dry soil removed before any water goes down.',
     'meta' => [
-      'title' => 'Steam Carpet Cleaning in Orlando & Kissimmee | BY LEO',
+      'title' => 'Steam Carpet Cleaning at Home in Greater Orlando | BY LEO',
       'description' => 'Steam carpet cleaning at your Greater Orlando home: fiber check, dry soil removal, pre-treatment, hot water extraction. Text Leo a photo for a free quote.',
     ],
     'kicker' => 'Bedrooms, stairs and hallways in Orlando, Kissimmee and Greater Orlando',

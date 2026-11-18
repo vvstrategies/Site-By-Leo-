@@ -1,0 +1,217 @@
+[
+ [
+  "console/pageerror todas rotas @390",
+  "ok",
+  ""
+ ],
+ [
+  "respostas >=400 @390",
+  "ok",
+  ""
+ ],
+ [
+  "links sms/tel @390 (114 únicos)",
+  "ok",
+  ""
+ ],
+ [
+  "corpo SMS em inglês",
+  "ok",
+  ""
+ ],
+ [
+  "404 status @390",
+  "ok",
+  "404"
+ ],
+ [
+  "404 conteúdo @390",
+  "info",
+  "Skip to content We could not find this page Mobile service at your home Orlando, Kissimmee and Greater Orlando, FL  COMP"
+ ],
+ [
+  "header is-scrolled @390",
+  "ok",
+  "topo=false rolado=true h 74->65 top 14->10"
+ ],
+ [
+  "header volta ao topo @390",
+  "ok",
+  ""
+ ],
+ [
+  "menu abre tela cheia @390",
+  "ok",
+  "{\"open\":true,\"exp\":\"true\",\"hid\":\"false\",\"w\":390,\"h\":844,\"focusIn\":false,\"active\":\"BUTTON.menu-toggle\"}"
+ ],
+ [
+  "menu: foco vai ao menu ao abrir @390",
+  "FALHA",
+  "BUTTON.menu-toggle"
+ ],
+ [
+  "menu: 3x Tab @390",
+  "info",
+  "A \"Service Areas\" inMenu=true vis=true"
+ ],
+ [
+  "menu fecha com Esc @390",
+  "ok",
+  "{\"open\":false,\"exp\":\"false\",\"act\":\"BODY.\"}"
+ ],
+ [
+  "menu fecha pelo botão @390",
+  "ok",
+  ""
+ ],
+ [
+  "menu item navega @390",
+  "ok",
+  "http://localhost:8080/services"
+ ],
+ [
+  "comparador arrasto /@390",
+  "ok",
+  "50%->19.8275862068966% scrollY 1478->1478"
+ ],
+ [
+  "comparador teclado /@390",
+  "ok",
+  "19.8275862068966%->20.8275862068966%"
+ ],
+ [
+  "comparador /services/carpet-cleaning@390",
+  "info",
+  "ausente"
+ ],
+ [
+  "comparador /services/mattress-cleaning@390",
+  "info",
+  "ausente"
+ ],
+ [
+  "FAQ mobile /@390",
+  "info",
+  "9 itens; seção 1254; 0:true sec1520 doc23320 ; 1:true sec1545 doc23344 ; 2:true sec1495 doc23295 ; 3:true sec1495 doc23295"
+ ],
+ [
+  "FAQ mobile /services/carpet-cleaning@390",
+  "info",
+  "7 itens; seção 970; 0:true sec1162 doc18823 ; 1:true sec1137 doc18798 ; 2:true sec1112 doc18773 ; 3:true sec1137 doc18798"
+ ],
+ [
+  "FAQ /contact@390",
+  "info",
+  "sem FAQ"
+ ],
+ [
+  "FAQ mobile /carpet-cleaning-orlando@390",
+  "info",
+  "7 itens; seção 974; 0:true sec1141 doc11289 ; 1:true sec1166 doc11314 ; 2:true sec1141 doc11289 ; 3:true sec1116 doc11264"
+ ],
+ [
+  "fitas home @390 (6)",
+  "aviso",
+  "0:PARADA {\"w\":390,\"h\":303,\"sw\":3504,\"cls\":\"fita fita--anda\"} ; 1:PARADA {\"w\":390,\"h\":303,\"sw\":3504,\"cls\":\"fita fita--anda\"} ; 2:PARADA {\"w\":390,\"h\":248,\"sw\":1184,\"cls\":\"fita fita--anda\"} ; 3:PARADA {\"w\":390,\"h\":248,\"sw\":1184,\"cls\":\"fita fita--anda\"} ; 4:PARADA {\"w\":390,\"h\":220,\"sw\":5735,\"cls\":\"fita fita--anda\"} ; 5:PARADA {\"w\":390,\"h\":220,\"sw\":6008,\"cls\":\"fita fita--anda\"}"
+ ],
+ [
+  "vídeos muted/playsinline/sem erro @390 (65)",
+  "ok",
+  "[]"
+ ],
+ [
+  "console/pageerror todas rotas @1440",
+  "ok",
+  ""
+ ],
+ [
+  "respostas >=400 @1440",
+  "ok",
+  ""
+ ],
+ [
+  "links sms/tel @1440 (114 únicos)",
+  "ok",
+  ""
+ ],
+ [
+  "404 status @1440",
+  "ok",
+  "404"
+ ],
+ [
+  "404 conteúdo @1440",
+  "info",
+  "Skip to content Home Services Service Areas About How We Work Contact Text Leo for a Quote We could not find this page M"
+ ],
+ [
+  "header is-scrolled @1440",
+  "ok",
+  "topo=false rolado=true h 74->65 top 14->10"
+ ],
+ [
+  "header volta ao topo @1440",
+  "ok",
+  ""
+ ],
+ [
+  "toggle do menu oculto @1440 (desktop usa nav)",
+  "info",
+  ""
+ ],
+ [
+  "comparador arrasto /@1440",
+  "ok",
+  "50%->19.8924731182796% scrollY 970->970"
+ ],
+ [
+  "comparador teclado /@1440",
+  "ok",
+  "19.8924731182796%->20.8924731182796%"
+ ],
+ [
+  "comparador /services/carpet-cleaning@1440",
+  "info",
+  "ausente"
+ ],
+ [
+  "comparador /services/mattress-cleaning@1440",
+  "info",
+  "ausente"
+ ],
+ [
+  "FAQ desktop /@1440",
+  "ok",
+  "9 itens; seção 1194; var=0; 0:true sec1194 doc16462 ; 1:true sec1194 doc16462 ; 2:true sec1194 doc16462 ; 3:true sec1194 doc16462"
+ ],
+ [
+  "FAQ desktop /services/carpet-cleaning@1440",
+  "ok",
+  "7 itens; seção 985; var=0; 0:true sec985 doc11519 ; 1:true sec985 doc11519 ; 2:true sec985 doc11519 ; 3:true sec985 doc11519"
+ ],
+ [
+  "FAQ /contact@1440",
+  "info",
+  "sem FAQ"
+ ],
+ [
+  "FAQ desktop /carpet-cleaning-orlando@1440",
+  "ok",
+  "7 itens; seção 1017; var=0; 0:true sec1017 doc7195 ; 1:true sec1017 doc7195 ; 2:true sec1017 doc7195 ; 3:true sec1017 doc7195"
+ ],
+ [
+  "fitas home @1440 (6)",
+  "aviso",
+  "0:PARADA {\"w\":1440,\"h\":269,\"sw\":4272,\"cls\":\"fita fita--anda\"} ; 1:PARADA {\"w\":1440,\"h\":269,\"sw\":4272,\"cls\":\"fita fita--anda\"} ; 2:PARADA {\"w\":1440,\"h\":313,\"sw\":1440,\"cls\":\"fita fita--anda\"} ; 3:PARADA {\"w\":1440,\"h\":313,\"sw\":1440,\"cls\":\"fita fita--anda\"} ; 4:PARADA {\"w\":1440,\"h\":280,\"sw\":7156,\"cls\":\"fita fita--anda\"} ; 5:PARADA {\"w\":1440,\"h\":280,\"sw\":7419,\"cls\":\"fita fita--anda\"}"
+ ],
+ [
+  "fita pausa no hover @1440",
+  "ok",
+  "none -> none"
+ ],
+ [
+  "vídeos muted/playsinline/sem erro @1440 (65)",
+  "ok",
+  "[]"
+ ]
+]

@@ -30,7 +30,7 @@ $schema = [
         'name' => 'Carpet cleaning ' . rg_com_prep($r),
         'serviceType' => 'Carpet and upholstery cleaning',
         'description' => $r['meta']['description'],
-        'provider' => ['@id' => SITE['url'] . '/#negocio'],
+        'provider' => ['@id' => SITE['url'] . '/#business'],
         'areaServed' => $lugar,
         'url' => $url,
     ],

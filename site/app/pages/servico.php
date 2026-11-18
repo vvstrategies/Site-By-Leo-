@@ -58,7 +58,7 @@ $grafo = [
         'name' => $sv['titulo'],
         'serviceType' => $sv['nome'],
         'description' => $sv['resumo'],
-        'provider' => ['@id' => SITE['url'] . '/#negocio'],
+        'provider' => ['@id' => SITE['url'] . '/#business'],
         'areaServed' => schema_negocio()['areaServed'],
         'url' => $urlPagina,
     ],

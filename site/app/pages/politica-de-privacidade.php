@@ -8,7 +8,7 @@ $headerTema = 'escuro';
 $atualizacao = '2026-11-18';
 $meta = [
     'title' => 'Privacy Policy',
-    'description' => 'How BY LEO handles the information you share by text, phone or this website, which cookies we use and how to reach us about your privacy.',
+    'description' => 'How BY LEO handles the information you share by text, phone or this website, which cookies we use, and how to reach Leo with a privacy request.',
 ];
 $secoes = [
     'who-we-are' => 'Who we are',

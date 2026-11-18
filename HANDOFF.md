@@ -1,6 +1,6 @@
 # HANDOFF — leia isto primeiro
 
-**Estado (18/11/2026):** Fase 0, B0, B1, B2 (copy EN), B3 (home), B4 (serviços, institucionais) B5 (6 regiões + hub `/service-areas`) e **B6 (revisão final, correções e teste de interação) concluídos e commitados**. **Próximo: B7 (SEO e entrega; `docs/blocos/B7.md`; ver notas do B6 em `PROGRESSO.md` e `_handoff/entregas/B6*.md`).** Mattress usa imagem gerada (F23) até o Leo mandar foto real. Seções pretas usam a classe `.secao-preta` (`components.css`). Pares antes/depois reais em `midia.php['pares']`.
+**ATUALIZAÇÃO: B7 concluído; todos os blocos fechados.** **Estado (18/11/2026):** Fase 0, B0, B1, B2 (copy EN), B3 (home), B4 (serviços, institucionais) B5 (6 regiões + hub `/service-areas`) e **B6 (revisão final, correções e teste de interação) concluídos e commitados**. **Próximo: B7 (SEO e entrega; `docs/blocos/B7.md`; ver notas do B6 em `PROGRESSO.md` e `_handoff/entregas/B6*.md`).** Mattress usa imagem gerada (F23) até o Leo mandar foto real. Seções pretas usam a classe `.secao-preta` (`components.css`). Pares antes/depois reais em `midia.php['pares']`.
 
 **Decisões do usuário (definitivas; detalhe em `docs/preferencias.md` §Decisões do checkpoint B1):**
 - Hero **branca** aprovada, fundo off-white `#FAF9F6`. Variante escura removida da home, mas o CSS (`.home-hero--escuro` em `site/assets/src/css/secoes/hero.css`: preto → marrom quase preto, brilho dourado muito leve, grão anti-banding) é o **padrão para seções/páginas alternadas em fundo PRETO**.
