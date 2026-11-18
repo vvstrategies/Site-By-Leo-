@@ -71,7 +71,7 @@ html:not(.is-scrolled):not(.menu-open) .site-header[data-header-tema="escuro"] .
 html.menu-open .nav-cta { background: #fff; color: #111; }
 
 /* ---------- Logo: menor, com respiro ao redor ---------- */
-.site-header__logo { display: flex; align-items: center; height: 28px; }
+.site-header__logo { display: flex; align-items: center; height: 28px; padding-block: 8px; box-sizing: content-box; margin-block: -8px; } /* área de toque 44px, sem mudar o layout */
 
 .site-header__logo img { display: block; height: 28px; width: auto; max-width: none; }
 .site-header__logo { position: relative; }

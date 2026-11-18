@@ -32,5 +32,6 @@ $servicos = data('servicos');
         </li>
       <?php endforeach; ?>
     </ul>
+    <?= nota_gerada(array_map(fn ($d) => $servicos[$d['slug']]['card']['midia'] ?? '', $r['servicos_destaque'])) ?>
   </div>
 </section>

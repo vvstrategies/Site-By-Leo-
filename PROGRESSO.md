@@ -51,6 +51,9 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 - **Próximo: B6** (revisão final Opus, ≤ 2 rodadas).
 
 **18/11 — B6 iniciado.** Passo 1 (mecânico): `checar` completo 5 larguras + proibidas → `_handoff/b6-checar.txt`. Grep: 32 arquivos com sobras só no código (comentários Riveliny/PJ/WhatsApp; classes `por-que-a-pj`, `prose-pj`, `como-cmp__lado--pj`, `origem 'pj'`); `public/assets/img/deco/` com SVGs Riveliny (ver quais são usados). E-mail `carpetcleaning.mint@gmail.com` = legado, pendência do cliente. Próximo: 1 Sonnet limpa sobras → revisor Opus.
+- **Passo 1 FEITO e commitado** (7859f4c): classes renomeadas (`por-que`, `prose-plain`, `--destaque`, origem `real`), 11 SVGs deco arquivados, 0 sobras no código, 19 rotas 200, checar 80/80 (só falso positivo "V4" no path SVG). Relatório `_handoff/entregas/B6-limpeza.md`.
+- **Passo 2 FEITO:** revisor Opus REPROVOU (2 bloqueiam: legenda trocada no /about; F23 gerada sem nota fora da página mattress; 9 deveriam: title duplicado, og.jpg 404, etc.) → `_handoff/entregas/B6.md`.
+- **Passo 3 rodada 1 em andamento:** 1 Sonnet corretor → `_handoff/entregas/B6-correcao1.md`.
 
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -

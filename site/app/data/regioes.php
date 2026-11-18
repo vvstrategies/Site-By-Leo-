@@ -22,7 +22,7 @@ return [
         'municipio' => 'Orange County',
         'titulo' => 'Carpet cleaning in Orlando with the moisture kept under control',
         'meta' => [
-            'title' => 'Carpet & Upholstery Cleaning in Orlando, FL | BY LEO',
+            'title' => 'Carpet Cleaning in Orlando, FL, Free Quote by Text | BY LEO',
             'description' => 'Carpet and upholstery cleaning for Orlando homes and apartments, with moisture kept in check. Text Leo a photo for a free quote, price confirmed first.',
         ],
         'kicker' => 'Downtown, College Park, Baldwin Park, Audubon Park and beyond',

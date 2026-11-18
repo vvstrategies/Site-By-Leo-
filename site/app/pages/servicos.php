@@ -6,7 +6,7 @@ $headerTema = 'escuro'; // abre com fundo branco
 $servicos = data('servicos');
 $meta = [
     'title' => 'Carpet & Upholstery Cleaning Services in Orlando',
-    'description' => 'Carpet, upholstery, couch and sectional, area rug and mattress cleaning, plus pet stain and odor treatment, at your home in Orlando and Kissimmee, FL. Text Leo for a free quote.',
+    'description' => 'Carpet, upholstery, sectional, area rug and mattress cleaning, plus pet stain and odor treatment, at your home in Orlando and Kissimmee. Free quote by text.',
 ];
 $itens = [];
 $pos = 1;
@@ -29,7 +29,7 @@ $schema = [
         ],
     ],
 ];
-$posicao = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%', 'F23' => '50% 58%', 'V12' => '50% 55%'];
+$posicao = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 88%', 'F23' => '50% 58%', 'V12' => '50% 55%'];
 $fatos = ['We come to your home', 'Free quote by text, call or photo', 'Final price confirmed before we start'];
 require APP . '/partials/layout-start.php';
 ?>
@@ -71,6 +71,7 @@ require APP . '/partials/layout-start.php';
         </li>
         <?php endforeach; ?>
       </ul>
+      <?= nota_gerada(array_map(fn ($sv) => ($sv['card']['midia'] ?? ''), $servicos)) ?>
     </div>
   </section>
 

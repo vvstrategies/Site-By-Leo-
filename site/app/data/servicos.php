@@ -767,7 +767,7 @@ return [
     'cta' => [
       'titulo' => 'Get a mattress cleaning quote with one photo by text',
       'texto' => 'There is no cost for the quote, and the price is confirmed before any work begins. Mattresses cleaned at homes in Orlando, Kissimmee and Greater Orlando, FL.',
-      'botao' => 'Text Leo for a Mattress Quote',
+      'botao' => 'Text for a Mattress Quote',
       'mensagem' => 'Hi Leo! I’d like a free mattress cleaning quote. Here is the size and a photo:',
     ],
     'relacionados' => ['upholstery-cleaning', 'pet-stain-odor-treatment', 'carpet-cleaning'],

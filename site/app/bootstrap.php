@@ -37,7 +37,8 @@ define('SITE', [
     'instagram'   => '',                              // PENDENTE: perfis atuais da BY LEO
     'facebook'    => '',
     'area'        => 'Orlando, Kissimmee and Greater Orlando, FL',
-    'cidade_base' => 'Orlando',
+    'cidade_base' => 'Kissimmee',   // cadastro do GBP (só cidade/estado/CEP; sem rua; ver FICHA)
+    'cep'         => '34741',
     'estado'      => 'FL',
     'pais'        => 'US',
     // não confirmados: não publicar enquanto estiverem vazios

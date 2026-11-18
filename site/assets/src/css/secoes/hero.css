@@ -136,3 +136,14 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
 }
 
 .home-hero__h1 { text-wrap: balance; }
+
+/* B6: tablet (431–1023). Ladrilhos verticais com o assunto na parte baixa da foto (piso, não só parede)
+   e a faixa de fotos some antes do kicker, que cai sobre o fade. */
+@media (width >= 27rem) and (width < 64rem) {
+  .home-hero__ph img { object-position: 50% 88%; }
+  .home-hero__ph img[src*="f10-sala"] { object-position: 50% 100%; transform: scale(1.45); transform-origin: 75% 100%; }
+  .home-hero__grid {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 26%, #000 48%, transparent 84%);
+    mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 26%, #000 48%, transparent 84%);
+  }
+}

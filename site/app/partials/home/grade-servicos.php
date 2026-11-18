@@ -11,7 +11,7 @@ $destacar = static function (string $titulo, ?string $dest): string {
     return $dest && str_contains($titulo, $dest) ? str_replace(e($dest), '<strong class="font-bold">' . e($dest) . '</strong>', $h) : $h;
 };
 // recorte por mídia (object-position), para não cortar o assunto no quadrado
-$pos = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%', 'F23' => '50% 58%'];
+$pos = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 88%', 'F23' => '50% 58%'];
 // serviços.php só usa mídia aprovada: sem trocas (o card de mattress usa F23, imagem gerada)
 $trocas = [];
 ?>
@@ -48,6 +48,7 @@ $trocas = [];
         </li>
       <?php endforeach; ?>
     </ul>
+    <?= nota_gerada(array_map(fn ($s) => $s['card']['midia'] ?? '', data('servicos'))) ?>
 
     <div class="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
       <?php if (!empty($t['cta'])): ?><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?><?php endif; ?>

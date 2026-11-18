@@ -26,12 +26,12 @@ return [
         'description' => 'Carpet, couch, area rug and mattress cleaning at your home in Orlando, Kissimmee and nearby. Text Leo a photo for a free quote before any work starts.',
     ],
 
-    // 1. Hero. COPY APROVADA PELO USUÁRIO NO B1: não alterar kicker, titulo, destaque nem subtitulo.
+    // 1. Hero. COPY APROVADA NO B1 (kicker, titulo, destaque). Subtítulo reescrito no B6 (sem repetir a região).
     'hero' => [
         'kicker' => 'Orlando, Kissimmee and Greater Orlando, FL',
         'titulo' => 'Carpet & Upholstery Cleaning in Orlando, Florida',
         'destaque' => 'Orlando, Florida',
-        'subtitulo' => 'Professional carpet and upholstery cleaning with personal attention from Leo. Serving Orlando, Kissimmee, and surrounding areas.',
+        'subtitulo' => 'Text Leo a photo of the carpet, couch or rug. He replies with a free quote, confirms the price before any work starts and cleans it right in your home.',
         'botao' => ['texto' => 'Text Leo for a Quote', 'sms' => true, 'mensagem' => "Hi Leo! I found you on your website and I'd like a free quote."],
         'apoio' => 'Send a photo of the piece and we confirm your price before we start.',
     ],
@@ -324,7 +324,7 @@ return [
         'kicker' => 'Gallery',
         'titulo' => 'More before and after, straight from real jobs',
         'destaque' => 'before and after',
-        'texto' => 'Gray traffic lanes in a living room carpet and a stained upholstered recliner, captured on the job, with the dirty side and the cleaned side in the same frame. If yours looks like one of these, text Leo a photo and he will tell you what cleaning can do for it.',
+        'texto' => 'Gray traffic lanes in office and bedroom carpet and a stained upholstered recliner, all captured on real jobs, before and after cleaning. If yours looks like one of these, text Leo a photo and he will tell you what cleaning can do for it.',
         'rotulos' => ['antes' => 'Before', 'depois' => 'After'],
         'cta' => ['texto' => 'Send Leo a Photo of Yours', 'sms' => true, 'mensagem' => "Hi Leo! I saw the gallery on your website. Here's a photo of mine, can you tell me what to expect?"],
         // Só preencher se a galeria usar pares de banco (origem banco-terceiros). Com mídia real do cliente: vazio.

@@ -140,7 +140,7 @@ require APP . '/partials/layout-start.php';
           <?= $erro('mensagem') ?>
         </div>
         <div class="md:col-span-2">
-          <label class="flex cursor-pointer items-start gap-3 t-small text-ink/75">
+          <label class="flex min-h-[44px] cursor-pointer items-start gap-3 py-2 t-small text-ink/75">
             <input type="checkbox" name="consentimento" value="1" class="contato-check" required<?= !empty($v['consentimento']) ? ' checked' : '' ?><?= $campo('consentimento') ?>>
             <span>I agree to be contacted about this message, as described in the <a href="/privacy-policy#how-we-use-it" class="underline underline-offset-2">Privacy Policy</a>. *</span>
           </label>

@@ -69,3 +69,14 @@
 
 /* legendas com a mesma altura (1 ou 2 linhas) para as fileiras ficarem alinhadas no celular */
 @media (max-width: 767px) { .par-card__legenda { min-height: 40px; } }
+
+/* B6: com só 4 pares, a fita repetia o mesmo par lado a lado no desktop. De 1024 em diante: grade estática
+   (2 fileiras de 2 pares, sem animação nem cópias); a fita continua só no mobile/tablet. */
+@media (min-width: 1024px) {
+  .galeria-antes-depois__fitas .fita { overflow: visible; }
+  .galeria-antes-depois__fitas .fita__pista { width: 100%; justify-content: center; animation: none !important; transform: none !important; }
+  .galeria-antes-depois__fitas .fita__trilho { padding-right: 0; gap: 28px; }
+  .galeria-antes-depois__fitas .fita__trilho[aria-hidden="true"] { display: none; }
+  .galeria-antes-depois__fitas .par-card { flex-basis: 440px; }
+  .galeria-antes-depois__fitas .par-card__diptico { height: 280px; }
+}

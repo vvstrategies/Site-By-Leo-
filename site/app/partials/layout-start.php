@@ -11,7 +11,7 @@ $meta = ($meta ?? []) + [
     'canonical' => strtok($_SERVER['REQUEST_URI'] ?? '/', '?'),
     'type' => 'website',
 ];
-$fullTitle = $meta['title'] === SITE['name'] ? SITE['nome_completo'] . ' in Orlando, FL' : $meta['title'] . ' | ' . SITE['name'];
+$fullTitle = $meta['title'] === SITE['name'] ? SITE['nome_completo'] . ' in Orlando, FL' : preg_replace('/\s*\|\s*' . preg_quote(SITE['name'], '/') . '\s*$/', '', $meta['title']) . ' | ' . SITE['name'];
 $canonical = SITE['url'] . $meta['canonical'];
 $noindex = !empty($meta['noindex']) || APP_NOINDEX;
 ?><!doctype html>

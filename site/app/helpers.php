@@ -155,6 +155,21 @@ function midia(string $id): ?array
     return null;
 }
 
+/** True se algum id de mídia é imagem gerada (origem 'gerada-ia'). */
+function midia_gerada(array $ids): bool
+{
+    foreach ($ids as $id) {
+        if ($id && (midia((string) $id)['origem'] ?? '') === 'gerada-ia') { return true; }
+    }
+    return false;
+}
+
+/** Nota discreta de rodapé de seção quando ela usa imagem gerada (nunca selo sobre a foto). */
+function nota_gerada(array $ids): string
+{
+    return midia_gerada($ids) ? '<p class="nota-gerada">Mattress image is an illustration, not a BY LEO job.</p>' : '';
+}
+
 /** Inclui um partial de seção da home: app/partials/home/<nome>.php */
 function secao(string $nome, array $vars = []): void
 {
@@ -200,8 +215,8 @@ function schema_negocio(): array
         'logo' => SITE['url'] . '/favicon-512.png',
         'image' => [SITE['url'] . '/assets/img/og.jpg'],
         'telephone' => SITE['telefone'],
-        'founder' => ['@type' => 'Person', 'name' => SITE['responsavel']],
-        'address' => ['@type' => 'PostalAddress', 'addressLocality' => SITE['cidade_base'], 'addressRegion' => SITE['estado'], 'addressCountry' => SITE['pais']],
+        // 'founder' omitido até o Leo confirmar owner/founder (FICHA)
+        'address' => ['@type' => 'PostalAddress', 'addressLocality' => SITE['cidade_base'], 'postalCode' => SITE['cep'], 'addressRegion' => SITE['estado'], 'addressCountry' => SITE['pais']],
         'areaServed' => $area,
         'sameAs' => array_values(array_filter([SITE['instagram'], SITE['facebook']])) ?: null,
     ], static fn ($v) => $v !== null);

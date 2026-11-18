@@ -50,8 +50,8 @@ return [
                 'Leonardo Barros Guimaraes, Leo to his customers, is the person you text and the one who quotes your job. His is the name you will find in review after review. Customers describe him as friendly, punctual and informative, and they notice when he takes the time to explain what he is doing and why.',
                 'During the visit, Leo checks the fiber before anything touches it and is careful with your furniture. When the work is done, he goes over the result with you. Customers write that he cleaned up afterward and even helped move items out of the way. A question after he leaves? Text the same number.',
             ],
-            'legenda_f6' => 'Leo with his carpet extraction wand',
-            'legenda_f2' => 'Sectional cushion during hot water extraction',
+            'legenda_f6' => 'Bedroom carpet drying with a fan after extraction',
+            'legenda_f2' => 'Carpet halfway through extraction, cleaned side next to soiled side',
             'pontos' => [
                 'Your text and your call go to Leo',
                 'Free quote by photo, price confirmed before work starts',

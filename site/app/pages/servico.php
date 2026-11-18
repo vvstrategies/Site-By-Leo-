@@ -19,10 +19,6 @@ $meta = [
 $heroId = $sv['midia']['hero'] ?? ($sv['card']['midia'] ?? '');
 $hero = $heroId ? midia($heroId) : null;
 $heroVideo = $hero && str_starts_with($heroId, 'V');
-if ($hero) {
-    $meta['image'] = $heroVideo ? ($hero['poster'] ?? $meta['image'] ?? null) : $hero['src'];
-    if (!$meta['image']) { unset($meta['image']); }
-}
 $cta = $sv['cta'] ?? [];
 $msgSms = $cta['mensagem'] ?? SITE['mensagem_sms'];
 $secoes = array_values((array) ($sv['secoes'] ?? []));
@@ -32,6 +28,15 @@ $resumo = avaliacoes_resumo();
 $faq = array_values((array) ($sv['faq'] ?? []));
 
 // avaliações do serviço: só cartões curtos (cabem sem corte); se faltar, completa com os destaques
+// Linha persuasiva por serviço, só com trechos literais das avaliações do Google (avaliacoes.php).
+$avalSub = [
+    'carpet-cleaning' => 'Customers write that Leo was "informative throughout the entire process" and that the carpet "was done thoroughly, efficiently, and in a timely manner."',
+    'upholstery-cleaning' => 'Customers write that Leo "took the time to explain the process and was careful with the fabric."',
+    'couch-sectional-cleaning' => 'Customers book Leo for their sectional twice and say "the sofa looks and feels like new again."',
+    'area-rug-cleaning' => 'One customer says Leo "fully restored" an 8x10 carpet in bad shape: "the areas that were most walked on look new!"',
+    'mattress-cleaning' => 'Customers add mattresses to the visit and say "it was very worth it."',
+    'pet-stain-odor-treatment' => 'Customers write about pet hair they "thought would never come out", and about carpets Leo treated for it.',
+];
 $cartoes = array_values(array_filter(avaliacoes_por_servico($slug), fn ($a) => mb_strlen($a['texto']) <= 260));
 $avalPropria = count($cartoes) >= 4;
 if (!$avalPropria) {
@@ -66,7 +71,7 @@ $grafo = [
         ],
     ],
 ];
-if ($hero) { $grafo[0]['image'] = SITE['url'] . ($heroVideo ? $hero['poster'] : $hero['src']); }
+$grafo[0]['image'] = SITE['url'] . '/assets/img/og.jpg';
 if ($faq) {
     $grafo[] = [
         '@type' => 'FAQPage',
@@ -78,7 +83,7 @@ if ($faq) {
     ];
 }
 $schema = [['@context' => 'https://schema.org', '@graph' => $grafo]];
-$posCard = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%', 'F23' => '50% 58%'];
+$posCard = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 88%', 'F23' => '50% 58%'];
 require APP . '/partials/layout-start.php';
 ?>
 <div class="servico servico--<?= e($slug) ?>">
@@ -110,6 +115,7 @@ require APP . '/partials/layout-start.php';
           <?php if ($irComo): ?><?= btn('See how it works', $irComo, ['tipo' => 'claro', 'class' => 'btn--contorno']) ?><?php endif; ?>
         </div>
         <?php if (!empty($sv['apoio'])): ?><p class="sv-hero__apoio" data-hero-item><?= e($sv['apoio']) ?></p><?php endif; ?>
+        <?= nota_gerada([$heroId]) ?>
         <?php if (!empty($resumo['nota']) && !empty($resumo['total'])): ?>
         <p class="sv-hero__selo" data-hero-item>
           <span class="sv-hero__estrelas" aria-hidden="true"><?= str_repeat($estrela, 5) ?></span>
@@ -143,7 +149,7 @@ require APP . '/partials/layout-start.php';
           <span class="sv-filete" aria-hidden="true"></span>
           <p class="t-eyebrow sv-kicker">Google reviews</p>
           <h2 id="sv-aval-t" class="t-h2 text-navy">What customers say <strong class="font-bold text-azul">about our work</strong></h2>
-          <p class="sv-aval__sub">Real Google reviews. <?= $avalPropria ? 'Here are the ones about this service.' : 'Here are a few of them.' ?></p>
+          <p class="sv-aval__sub"><?= e($avalSub[$slug] ?? 'Customers write that Leo explains the process, arrives when scheduled and pays attention to detail.') ?></p>
         </div>
       </div>
       <div class="sv-aval__fitas" data-reveal="fade">
@@ -233,6 +239,7 @@ require APP . '/partials/layout-start.php';
           </li>
         <?php endforeach; ?>
       </ul>
+      <?= nota_gerada(array_map(fn ($rs) => $todos[$rs]['card']['midia'] ?? '', $rel)) ?>
     </section>
   </div>
   <?php $alt = !$alt; endif; ?>

@@ -2,7 +2,7 @@
 .hub-hero { padding-top: 112px; padding-bottom: 48px; }
 @media (min-width: 1024px) { .hub-hero { padding-top: 152px; padding-bottom: 72px; } }
 .hub-trilha { display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 14px; color: color-mix(in srgb, var(--color-ink) 65%, transparent); margin-bottom: 32px; }
-.hub-trilha a { text-decoration: underline; text-underline-offset: 3px; }
+.hub-trilha a { display: inline-block; padding-block: 10px; text-decoration: underline; text-underline-offset: 3px; }
 .hub-hero__texto { max-width: 760px; margin-inline: auto; text-align: center; }
 
 .hub-grade { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }

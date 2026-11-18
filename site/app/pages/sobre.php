@@ -121,7 +121,7 @@ require APP . '/partials/layout-start.php';
         <?php foreach ($t['equipe']['citacoes'] as $c): ?>
           <figure class="sobre-citacao">
             <blockquote>“<?= e($c['texto']) ?>”</blockquote>
-            <figcaption class="t-small">— <?= e($c['nome']) ?>, Google review</figcaption>
+            <figcaption class="t-small">— Google review</figcaption>
           </figure>
         <?php endforeach; ?>
       </div>

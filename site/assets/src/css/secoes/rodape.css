@@ -21,3 +21,8 @@
   .site-footer .rede { height: 44px; }
   .site-footer .rede__icone { width: 44px; height: 44px; }
 }
+
+/* B6: tablet com toque (>= 1024px): links do rodapé com área de 44px */
+@media (pointer: coarse) {
+  .rodape__link, .rodape__lista a { display: inline-flex; align-items: center; min-height: 44px; }
+}
