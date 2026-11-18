@@ -33,8 +33,8 @@ require APP . '/partials/layout-start.php';
       <h1 class="t-h1 text-navy" data-hero-item data-split="lines"><?= $t['titulo'] ?></h1>
       <p class="pg-hero__intro" data-hero-item><?= e($t['intro']) ?></p>
       <div class="mt-8 flex flex-wrap gap-4 max-lg:justify-center" data-hero-item>
-        <?= btn_wa($t['botao']['texto'] ?? 'Pedir orçamento', ['msg' => $t['botao']['mensagem'] ?? SITE['mensagem_wa']]) ?>
-        <?= btn('Ver serviços', '/servicos', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
+        <?= btn_sms($t['botao']['texto'] ?? SITE['cta_sms'], ['msg' => $t['botao']['mensagem'] ?? SITE['mensagem_sms']]) ?>
+        <?= btn('See services', '/services', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
       </div>
     </div>
     <?php if ($v5): ?>
@@ -135,7 +135,7 @@ require APP . '/partials/layout-start.php';
         <ul class="como-equip__itens">
           <?php foreach ($t['equipamento']['itens'] as $it): ?><li><?= e($it) ?></li><?php endforeach; ?>
         </ul>
-        <div class="mt-8 flex max-lg:justify-center"><?= btn_wa($t['equipamento']['botao']['texto'] ?? 'Pedir orçamento', ['msg' => $t['equipamento']['botao']['mensagem'] ?? SITE['mensagem_wa']]) ?></div>
+        <div class="mt-8 flex max-lg:justify-center"><?= btn_sms($t['equipamento']['botao']['texto'] ?? SITE['cta_sms'], ['msg' => $t['equipamento']['botao']['mensagem'] ?? SITE['mensagem_sms']]) ?></div>
       <?php endif; ?>
     </div>
     <figure class="como-video" data-reveal="scale">
@@ -152,7 +152,7 @@ require APP . '/partials/layout-start.php';
   <div class="wrap">
     <div class="pg-cabeca pg-cabeca--centro" data-reveal>
       <span class="pg-filete" aria-hidden="true"></span>
-      <h2 id="como-duvidas" class="t-h2 text-navy">Dúvidas antes de <strong class="font-bold">agendar</strong></h2>
+      <h2 id="como-duvidas" class="t-h2 text-navy">Questions before you <strong class="font-bold">book</strong></h2>
     </div>
     <div class="como-duvidas mt-10" data-reveal data-duvidas>
       <?php foreach ($t['duvidas'] as $i => $d): ?>
@@ -171,7 +171,7 @@ require APP . '/partials/layout-start.php';
   <div class="wrap pg-secao">
     <h2 class="t-h2"><?= e($t['cta']['titulo']) ?></h2>
     <p><?= e($t['cta']['texto']) ?></p>
-    <div class="mt-8 flex justify-center"><?= btn_wa($t['cta']['botao'] ?? 'Pedir orçamento', ['tipo' => 'claro', 'msg' => $t['cta']['mensagem'] ?? SITE['mensagem_wa']]) ?></div>
+    <div class="mt-8 flex justify-center"><?= btn_sms($t['cta']['botao'] ?? SITE['cta_sms'], ['tipo' => 'claro', 'msg' => $t['cta']['mensagem'] ?? SITE['mensagem_sms']]) ?></div>
   </div>
 </section>
 

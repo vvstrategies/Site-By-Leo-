@@ -22,7 +22,7 @@ $a = $r['assinatura'];
       <?php endforeach; ?>
     </ul>
     <?php if (!empty($a['cta']['texto'])): ?>
-      <div class="rg-secao__acao" data-reveal><?= btn_wa($a['cta']['texto'], ['msg' => $a['cta']['whatsapp'] ?? $r['cta']['whatsapp']]) ?></div>
+      <div class="rg-secao__acao" data-reveal><?= btn_sms($a['cta']['texto'], ['msg' => $a['cta']['sms'] ?? $r['cta']['sms']]) ?></div>
     <?php endif; ?>
   </div>
 </section>

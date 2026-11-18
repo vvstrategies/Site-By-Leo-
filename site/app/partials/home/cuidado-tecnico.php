@@ -46,6 +46,6 @@ $partes = $t['destaque'] !== '' && str_contains($t['titulo'], $t['destaque'])
     <?php endforeach; ?>
   </div>
   <?php if (!empty($t['cta'])): ?>
-    <div class="wrap cuidado-tecnico__cta text-center"><?= btn_wa($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?></div>
+    <div class="wrap cuidado-tecnico__cta text-center"><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?></div>
   <?php endif; ?>
 </section>

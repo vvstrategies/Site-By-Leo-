@@ -11,9 +11,9 @@ $r['intro'] = $r['intro'] ?? '';
 $r['faq'] = $r['faq'] ?? [];
 $r['midia'] = ($r['midia'] ?? []) + ['hero' => 'F8', 'contexto' => 'F11', 'video' => 'V15'];
 $r['cta'] = ($r['cta'] ?? []) + [
-    'h2' => 'Peça seu orçamento ' . rg_com_prep($r),
-    'texto' => 'Fale com a PJ pelo WhatsApp, de segunda a sábado, das 8h às 19h.',
-    'whatsapp' => 'Olá! Quero um orçamento de limpeza de sofá ' . rg_com_prep($r) . '.',
+    'h2' => 'Get a free quote ' . rg_com_prep($r),
+    'texto' => 'Text or call Leo at ' . SITE['telefone_label'] . '.',
+    'sms' => 'Hi Leo! I would like a quote for carpet cleaning ' . rg_com_prep($r) . '.',
 ];
 $page = 'areas-atendidas';
 $headerTema = 'escuro';
@@ -27,8 +27,8 @@ $schema = [
         '@context' => 'https://schema.org',
         '@type' => 'Service',
         '@id' => $url . '#servico',
-        'name' => 'Limpeza de sofá ' . rg_com_prep($r),
-        'serviceType' => 'Limpeza e impermeabilização de sofás e estofados',
+        'name' => 'Carpet cleaning ' . rg_com_prep($r),
+        'serviceType' => 'Carpet and upholstery cleaning',
         'description' => $r['meta']['description'],
         'provider' => ['@id' => SITE['url'] . '/#negocio'],
         'areaServed' => $lugar,
@@ -38,8 +38,8 @@ $schema = [
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Início', 'item' => SITE['url'] . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas atendidas', 'item' => SITE['url'] . '/areas-atendidas'],
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => SITE['url'] . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas atendidas', 'item' => SITE['url'] . '/service-areas'],
             ['@type' => 'ListItem', 'position' => 3, 'name' => $r['nome'], 'item' => $url],
         ],
     ],

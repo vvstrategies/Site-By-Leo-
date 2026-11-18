@@ -30,7 +30,7 @@ $pos = ['F8' => '50% 62%', 'F10' => '50% 60%', 'F11' => '50% 88%', 'F7' => '50% 
           $video = str_starts_with($c['midia'], 'V');
       ?>
         <li>
-          <a href="/servicos/<?= e($slug) ?>" class="grade-servicos__card group">
+          <a href="/services/<?= e($slug) ?>" class="grade-servicos__card group">
             <?php if ($m && $video): ?>
               <video class="grade-servicos__midia" data-video-preguicoso muted loop playsinline preload="none" poster="<?= e(asset(ltrim($m['poster'], '/'))) ?>" data-src="<?= e(asset(ltrim($m['src'], '/'))) ?>" aria-hidden="true" tabindex="-1" width="<?= (int) $m['w'] ?>" height="<?= (int) $m['h'] ?>"></video>
             <?php elseif ($m): ?>

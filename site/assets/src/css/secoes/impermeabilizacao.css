@@ -41,7 +41,7 @@
 .imp-cartao--azul li { color: rgba(255, 255, 255, 0.92); }
 .imp-cartao--branco li { color: color-mix(in srgb, var(--color-ink) 78%, transparent); }
 .imp-cartao__ico { flex: none; width: 20px; height: 20px; margin-top: 2px; }
-.imp-cartao--azul .imp-cartao__ico { color: #8fb4ff; }
+.imp-cartao--azul .imp-cartao__ico { color: #c9aa5c; }
 .imp-cartao--branco .imp-cartao__ico { color: var(--color-azul); }
 
 /* botão secundário (vidro branco) some sobre fundo claro: contorno azul */

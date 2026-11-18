@@ -2,10 +2,10 @@
 <section class="rg-hero" data-hero>
   <div class="wrap rg-hero__grid">
     <div class="rg-hero__texto">
-      <nav class="rg-crumbs" aria-label="Você está em" data-hero-item>
+      <nav class="rg-crumbs" aria-label="You are here" data-hero-item>
         <ol>
-          <li><a href="/">Início</a></li>
-          <li><a href="/areas-atendidas">Áreas atendidas</a></li>
+          <li><a href="/">Home</a></li>
+          <li><a href="/service-areas">Áreas atendidas</a></li>
           <li aria-current="page"><?= e($r['nome']) ?></li>
         </ol>
       </nav>
@@ -20,7 +20,7 @@
       <?php endif; ?>
       <div class="rg-hero__acoes" data-hero-item>
         <?php $hb = $r['hero_botao'] ?? null; ?>
-        <?= $hb ? btn_wa($hb['texto'], ['msg' => $hb['whatsapp']]) : btn_wa('Pedir orçamento', ['msg' => $r['cta']['whatsapp']]) ?>
+        <?= $hb ? btn_sms($hb['texto'], ['msg' => $hb['sms']]) : btn_sms(SITE['cta_sms'], ['msg' => $r['cta']['sms']]) ?>
         <?php if ($r['faq']): ?><?= btn('Ver perguntas frequentes', '#duvidas', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?><?php endif; ?>
       </div>
     </div>

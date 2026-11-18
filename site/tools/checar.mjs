@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Gate automático de qualidade (Playwright headless). Sai com código ≠ 0 se algo falhar.
 //
-//   node tools/checar.mjs [--rotas=/,/sobre,...] [--larguras=360,390,768,1440] [--midias] [--layout]
+//   node tools/checar.mjs [--rotas=/,/about,...] [--larguras=360,390,768,1440] [--midias] [--layout]
 //                         [--proibidas=termo1,termo2]
 //                         [--base=http://localhost:8080] [--paralelo=4] [--json=<arquivo>]
 //
@@ -11,13 +11,13 @@
 //   3. nenhuma imagem/vídeo/poster/fonte/CSS/JS com HTTP ≥ 400 (inclui src de <video>/<source>
 //      e poster, testados direto, porque vídeo com preload="none" não é baixado pelo navegador)
 //   4. todo <img> tem atributo alt (alt="" vale para imagem decorativa)
-//   5. nenhum texto "Riveliny" (nem os termos de --proibidas, ex.: nome do cliente anterior) no HTML
+//   5. nenhum texto "Riveliny", "WhatsApp", "wa.me", "PJ Higieniza" (nem os termos de --proibidas) no HTML
 //   6. --layout: AVISOS de vazio (coluna com folga grande ao lado de outra mais cheia) e de mídia vertical
 //      recortada em caixa horizontal. Heurística: cada aviso precisa ser OLHADO no print; não reprova sozinho.
 // A rota de 404 (/__checar-404) também é testada: precisa responder 404 e passar nos itens acima.
 // Rotas: --rotas ou, por padrão, todas as do /sitemap.xml (lista central em app/rotas.php).
 //
-// --midias: lista quais fotos (F<n>) e vídeos (V<n>) do manifesto app/data/midia.php
+// --midias: lista quais fotos (F01–F21) e vídeos (V01–V22) do manifesto app/data/midia.php (chaves 'fotos'/'videos')
 //           não aparecem em nenhuma página (meta da revisão final: zero). Conta como falha.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,7 +32,8 @@ const base = (args.base || BASE_PADRAO).replace(/\/$/, '');
 const larguras = listaLarguras(args.larguras);
 const paralelo = Math.max(1, parseInt(args.paralelo || '4', 10));
 const ROTA_404 = '/__checar-404';
-const PROIBIDAS = ['Riveliny', ...String(args.proibidas || '').split(',').map((t) => t.trim()).filter(Boolean)];
+// sempre proibidos (BY LEO): referência, cliente anterior e canal que o cliente não usa. Mais termos: --proibidas=a,b
+const PROIBIDAS = ['Riveliny', 'WhatsApp', 'wa.me', 'PJ Higieniza', ...String(args.proibidas || '').split(',').map((t) => t.trim()).filter(Boolean)];
 const LAYOUT = Boolean(args.layout);
 
 await exigirServidor(base);
@@ -247,7 +248,9 @@ if (args.midias) {
   } else {
     const php = acharPhp();
     const json = execFileSync(php, ['-r', 'echo json_encode(require $argv[1]);', manifesto], { encoding: 'utf8' });
-    const dados = JSON.parse(json);
+    const bruto = JSON.parse(json);
+    // manifesto aninhado: { fotos: { F01: {...} }, videos: { V01: {...} } } (aceita também o formato plano antigo)
+    const dados = { ...(bruto.fotos || {}), ...(bruto.videos || {}), ...bruto };
     const principais = Object.keys(dados).filter((id) => /^[FV]\d+$/.test(id));
     const sem = (p) => p.replace(/^\/+/, '/').replace(/(-sm)?(-poster)?\.(webp|png|jpe?g|mp4|webm)$/i, '');
     const usadosBase = new Set([...usados].map(sem));

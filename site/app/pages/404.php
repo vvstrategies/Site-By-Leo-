@@ -3,7 +3,7 @@
 $t = data('institucional')['404'];
 $page = '';
 $headerTema = 'escuro';
-$meta = ['title' => 'Página não encontrada', 'noindex' => true];
+$meta = ['title' => 'Page not found', 'noindex' => true];
 require APP . '/partials/layout-start.php';
 ?>
 <section class="pg-hero pg-404" data-hero>
@@ -15,11 +15,11 @@ require APP . '/partials/layout-start.php';
       <h1 class="t-h1 text-navy" data-hero-item data-split="lines"><?= $t['titulo'] ?></h1>
       <p class="pg-hero__intro" data-hero-item><?= e($t['texto']) ?></p>
       <ul class="pagina-links mt-10 grid w-full gap-3 sm:grid-cols-2" data-hero-item>
-        <?php foreach ([['/', 'Voltar ao início'], ['/servicos', 'Nossos serviços'], ['/areas-atendidas', 'Áreas atendidas'], ['/contato', 'Contato e orçamento']] as [$href, $rot]): ?>
+        <?php foreach ([['/', 'Back to home'], ['/services', 'Our services'], ['/service-areas', 'Service areas'], ['/contact', 'Contact and free quote']] as [$href, $rot]): ?>
           <li><a href="<?= e($href) ?>" class="pagina-links__item"><span><?= e($rot) ?></span><?= icon('chevron-sm', 'h-3 w-3 rotate-90 flex-none') ?></a></li>
         <?php endforeach; ?>
       </ul>
-      <div class="mt-8 flex justify-center" data-hero-item><?= btn_wa($t['botao']['texto'] ?? 'Falar no WhatsApp', ['msg' => $t['botao']['mensagem'] ?? SITE['mensagem_wa']]) ?></div>
+      <div class="mt-8 flex justify-center" data-hero-item><?= btn_sms($t['botao']['texto'] ?? SITE['cta_sms'], ['msg' => $t['botao']['mensagem'] ?? SITE['mensagem_sms']]) ?></div>
     </div>
   </div>
 </section>

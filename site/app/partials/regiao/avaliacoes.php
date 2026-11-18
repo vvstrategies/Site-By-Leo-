@@ -20,8 +20,8 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
   <div class="wrap">
     <header class="rg-cabeca rg-cabeca--centro" data-reveal>
       <span class="rg-filete" aria-hidden="true"></span>
-      <h2 id="rg-avaliacoes" class="t-h2 text-navy">Nota <strong class="font-bold text-azul"><?= e($res['nota']) ?></strong> no Google</h2>
-      <p><?= e($r['avaliacoes_intro'] ?? ((int) $res['total'] . ' avaliações de clientes da PJ. Três delas:')) ?></p>
+      <h2 id="rg-avaliacoes" class="t-h2 text-navy">Rated <strong class="font-bold text-azul"><?= e($res['nota']) ?></strong> on Google</h2>
+      <p><?= e($r['avaliacoes_intro'] ?? ((int) $res['total'] . ' reviews from BY LEO customers. Here are three:')) ?></p>
     </header>
     <div class="rg-avaliacoes" data-stagger="0.08">
       <?php foreach ($escolhidas as $n => $a): $longo = mb_strlen($a['texto']) > 230; ?>
@@ -31,7 +31,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
             <span class="avaliacao-card__nome"><?= e($a['nome']) ?></span>
           </header>
           <div class="avaliacao-card__meta">
-            <span class="avaliacao-card__estrelas" role="img" aria-label="<?= (int) $a['estrelas'] ?> de 5 estrelas"><?= str_repeat($estrela, (int) $a['estrelas']) ?></span>
+            <span class="avaliacao-card__estrelas" role="img" aria-label="<?= (int) $a['estrelas'] ?> out of 5 stars"><?= str_repeat($estrela, (int) $a['estrelas']) ?></span>
             <span class="avaliacao-card__data"><?= e($a['mesAno']) ?></span>
           </div>
           <p class="avaliacao-card__texto<?= $longo ? ' rg-av-corte' : '' ?>" id="rg-av-<?= $n ?>"><?= e($a['texto']) ?></p>
@@ -39,7 +39,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
         </article>
       <?php endforeach; ?>
     </div>
-    <div class="mt-10 text-center" data-reveal><?= btn('Ver todas no Google', avaliacoes_perfil_url(), ['external' => true, 'tipo' => 'claro', 'class' => 'btn--contorno']) ?></div>
+    <div class="mt-10 text-center" data-reveal><?= btn('See all on Google', avaliacoes_perfil_url(), ['external' => true, 'tipo' => 'claro', 'class' => 'btn--contorno']) ?></div>
   </div>
 </section>
 <script>

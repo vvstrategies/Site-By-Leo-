@@ -294,7 +294,7 @@ return array (
         ),
         'link' => 
         array (
-          'href' => '/servicos/impermeabilizacao-de-estofados',
+          'href' => '/services/impermeabilizacao-de-estofados',
           'texto' => 'Como funciona a impermeabilização',
         ),
         'midia' => 
@@ -374,7 +374,7 @@ return array (
         ),
         'link' => 
         array (
-          'href' => '/areas-atendidas',
+          'href' => '/service-areas',
           'texto' => 'Ver as áreas atendidas',
         ),
       ),

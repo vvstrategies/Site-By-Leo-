@@ -14,7 +14,7 @@ $page = 'servicos';
 $headerTema = 'escuro';
 $meta = [
     'title' => $sv['meta']['title'] ?? $sv['titulo'],
-    'description' => $sv['meta']['description'] ?? ($sv['resumo'] . ' Osasco e Zona Oeste de São Paulo.'),
+    'description' => $sv['meta']['description'] ?? ($sv['resumo'] . ' Orlando, Kissimmee and Greater Orlando, FL.'),
 ];
 $heroId = $sv['midia']['hero'] ?? ($sv['card']['midia'] ?? '');
 $hero = $heroId ? midia($heroId) : null;
@@ -24,7 +24,7 @@ if ($hero) {
     if (!$meta['image']) { unset($meta['image']); }
 }
 $cta = $sv['cta'] ?? [];
-$msgWa = $cta['mensagem'] ?? SITE['mensagem_wa'];
+$msgSms = $cta['mensagem'] ?? SITE['mensagem_sms'];
 $secoes = array_values((array) ($sv['secoes'] ?? []));
 $irComo = '';
 foreach ($secoes as $b) { if (($b['papel'] ?? '') === 'como-funciona' && !empty($b['id'])) { $irComo = '#' . $b['id']; break; } }
@@ -60,8 +60,8 @@ $grafo = [
     [
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Início', 'item' => SITE['url'] . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Serviços', 'item' => SITE['url'] . '/servicos'],
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => SITE['url'] . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Services', 'item' => SITE['url'] . '/services'],
             ['@type' => 'ListItem', 'position' => 3, 'name' => $sv['nome'], 'item' => $urlPagina],
         ],
     ],
@@ -87,10 +87,10 @@ require APP . '/partials/layout-start.php';
   <section class="sv-hero" data-hero>
     <div class="wrap sv-hero__grade">
       <div class="sv-hero__texto">
-        <nav aria-label="Você está em" class="sv-crumbs" data-hero-item>
+        <nav aria-label="You are here" class="sv-crumbs" data-hero-item>
           <ol>
-            <li><a href="/">Início</a></li>
-            <li><a href="/servicos">Serviços</a></li>
+            <li><a href="/">Home</a></li>
+            <li><a href="/services">Services</a></li>
             <li><span aria-current="page"><?= e($sv['nome']) ?></span></li>
           </ol>
         </nav>
@@ -106,13 +106,13 @@ require APP . '/partials/layout-start.php';
           </ul>
         <?php endif; ?>
         <div class="sv-hero__acoes" data-hero-item>
-          <?= btn_wa($cta['botao'] ?? 'Pedir orçamento', ['msg' => $msgWa]) ?>
+          <?= btn_sms($cta['botao'] ?? SITE['cta_sms'], ['msg' => $msgSms]) ?>
           <?php if ($irComo): ?><?= btn('Ver como funciona', $irComo, ['tipo' => 'claro', 'class' => 'btn--contorno']) ?><?php endif; ?>
         </div>
         <?php if (!empty($sv['apoio'])): ?><p class="sv-hero__apoio" data-hero-item><?= e($sv['apoio']) ?></p><?php endif; ?>
         <p class="sv-hero__selo" data-hero-item>
           <span class="sv-hero__estrelas" aria-hidden="true"><?= str_repeat($estrela, 5) ?></span>
-          <span><strong><?= e($resumo['nota']) ?></strong> no Google · <?= (int) $resumo['total'] ?> avaliações · desde <?= (int) SITE['desde'] ?></span>
+          <span><strong><?= e($resumo['nota']) ?></strong> on Google · <?= (int) $resumo['total'] ?> reviews</span>
         </p>
       </div>
       <?php if ($hero): ?>
@@ -139,14 +139,14 @@ require APP . '/partials/layout-start.php';
       <div class="wrap sv-aval__topo">
         <div class="sv-cabeca sv-cabeca--centro" data-reveal>
           <span class="sv-filete" aria-hidden="true"></span>
-          <p class="t-eyebrow sv-kicker">Avaliações no Google</p>
+          <p class="t-eyebrow sv-kicker">Google reviews</p>
           <h2 id="sv-aval-t" class="t-h2 text-navy">O que clientes dizem, nota <strong class="font-bold text-azul"><?= e($resumo['nota']) ?></strong></h2>
-          <p class="sv-aval__sub"><?= (int) $resumo['total'] ?> avaliações no perfil da PJ. <?= $avalPropria ? 'Aqui, as que falam deste serviço.' : 'Aqui, algumas delas.' ?></p>
+          <p class="sv-aval__sub"><?= (int) $resumo['total'] ?> reviews on our profile. <?= $avalPropria ? 'Here are the ones about this service.' : 'Here are a few of them.' ?></p>
         </div>
       </div>
       <div class="sv-aval__fitas" data-reveal="fade">
         <?php foreach ($fitas as $n => $itens): ?>
-          <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 30 : 34 ?>" tabindex="0" role="group" aria-label="Avaliações de clientes no Google, fileira <?= $n + 1 ?>">
+          <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 30 : 34 ?>" tabindex="0" role="group" aria-label="Customer reviews on Google, row <?= $n + 1 ?>">
             <div class="fita__pista"><div class="fita__trilho" data-fita-trilho>
               <?php foreach ($itens as $a): ?>
                 <article class="avaliacao-card">
@@ -155,7 +155,7 @@ require APP . '/partials/layout-start.php';
                     <span class="avaliacao-card__nome"><?= e($a['nome']) ?></span>
                   </header>
                   <div class="avaliacao-card__meta">
-                    <span class="avaliacao-card__estrelas" role="img" aria-label="<?= (int) $a['estrelas'] ?> de 5 estrelas"><?= str_repeat($estrela, (int) $a['estrelas']) ?></span>
+                    <span class="avaliacao-card__estrelas" role="img" aria-label="<?= (int) $a['estrelas'] ?> out of 5 stars"><?= str_repeat($estrela, (int) $a['estrelas']) ?></span>
                     <span class="avaliacao-card__data"><?= e($a['mesAno']) ?></span>
                   </div>
                   <p class="avaliacao-card__texto"><?= e($a['texto']) ?></p>
@@ -165,7 +165,7 @@ require APP . '/partials/layout-start.php';
           </div>
         <?php endforeach; ?>
       </div>
-      <div class="wrap sv-aval__fim" data-reveal><?= btn('Ver todas no Google', avaliacoes_perfil_url(), ['external' => true, 'tipo' => 'primario']) ?></div>
+      <div class="wrap sv-aval__fim" data-reveal><?= btn('See all on Google', avaliacoes_perfil_url(), ['external' => true, 'tipo' => 'primario']) ?></div>
     </section>
   </div>
       <?php
@@ -194,8 +194,8 @@ require APP . '/partials/layout-start.php';
         'faq_id' => 'duvidas',
         'faq_itens' => $faq,
         'faq_kicker' => 'Perguntas frequentes',
-        'faq_h2' => 'Dúvidas sobre <strong class="font-bold text-azul">' . e(mb_strtolower($sv['nome'])) . '</strong>',
-        'faq_wa_msg' => $msgWa,
+        'faq_h2' => 'Questions about <strong class="font-bold text-azul">' . e(mb_strtolower($sv['nome'])) . '</strong>',
+        'faq_sms_msg' => $msgSms,
         'faq_schema' => false,
     ]); ?>
   </div>
@@ -210,7 +210,7 @@ require APP . '/partials/layout-start.php';
         <div class="sv-cabeca sv-cabeca--centro" data-reveal>
           <span class="sv-filete" aria-hidden="true"></span>
           <p class="t-eyebrow sv-kicker">Na mesma visita</p>
-          <h2 id="sv-outros-t" class="t-h2 text-navy">Outros serviços da PJ</h2>
+          <h2 id="sv-outros-t" class="t-h2 text-navy">Other BY LEO services</h2>
         </div>
       </div>
       <ul class="grade-servicos__grade sv-outros" data-stagger="0.08">
@@ -225,7 +225,7 @@ require APP . '/partials/layout-start.php';
               <span class="grade-servicos__corpo">
                 <span class="t-h3 grade-servicos__titulo"><?= e($c['titulo']) ?></span>
                 <span class="grade-servicos__frase"><?= e($c['frase']) ?></span>
-                <span class="grade-servicos__link">Conhecer o serviço<?= icon('chevron', 'grade-servicos__seta h-[10px] w-[17px]') ?></span>
+                <span class="grade-servicos__link">Learn more<?= icon('chevron', 'grade-servicos__seta h-[10px] w-[17px]') ?></span>
               </span>
             </a>
           </li>
@@ -239,9 +239,9 @@ require APP . '/partials/layout-start.php';
   <section class="sv-cta wrap<?= $alt ? '' : ' sv-cta--pad' ?>" aria-labelledby="sv-cta-t">
     <div class="sv-cta__caixa" data-reveal>
       <span class="sv-filete" aria-hidden="true"></span>
-      <h2 id="sv-cta-t" class="t-h2"><?= e($cta['titulo'] ?? 'Peça seu orçamento pelo WhatsApp') ?></h2>
+      <h2 id="sv-cta-t" class="t-h2"><?= e($cta['titulo'] ?? 'Text Leo for your free quote') ?></h2>
       <?php if (!empty($cta['texto'])): ?><p><?= e($cta['texto']) ?></p><?php endif; ?>
-      <div class="sv-cta__btn"><?= btn_wa($cta['botao'] ?? 'Pedir orçamento', ['msg' => $msgWa, 'tipo' => 'claro']) ?></div>
+      <div class="sv-cta__btn"><?= btn_sms($cta['botao'] ?? SITE['cta_sms'], ['msg' => $msgSms, 'tipo' => 'claro']) ?></div>
     </div>
   </section>
 </div>

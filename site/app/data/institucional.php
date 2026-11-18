@@ -38,7 +38,7 @@ return [
             'titulo' => 'Do WhatsApp à peça limpa, <strong class="font-bold">em cinco passos</strong>',
             'intro' => 'O roteiro é o mesmo em toda casa. O que muda é o tecido, a mancha e o cuidado que cada peça pede.',
             'passos' => [
-                ['icone' => 'whatsapp', 'titulo' => 'Foto pelo WhatsApp', 'texto' => 'Você manda uma foto da peça e conta o tamanho, o bairro e o que incomoda, como mancha, cheiro ou pelos.'],
+                ['icone' => 'sms', 'titulo' => 'Foto pelo WhatsApp', 'texto' => 'Você manda uma foto da peça e conta o tamanho, o bairro e o que incomoda, como mancha, cheiro ou pelos.'],
                 ['icone' => 'gestao', 'titulo' => 'Orçamento sem custo', 'texto' => 'Com a foto e o endereço, passamos o valor e combinamos o dia e o horário, de segunda a sábado, das 8h às 19h.'],
                 ['icone' => 'logistica', 'titulo' => 'Visita no seu endereço', 'texto' => 'A equipe vai até você com o equipamento. A peça é limpa ali mesmo, com o piso forrado com lona.'],
                 ['icone' => 'gota', 'titulo' => 'Limpeza com teste antes', 'texto' => 'O produto é testado num ponto escondido do tecido. Depois vêm a aplicação, a escovação e a extração, que puxa a sujeira de dentro da espuma.'],
@@ -182,43 +182,40 @@ return [
     // ---------------------------------------------------------------- /contato
     'contato' => [
         'meta' => [
-            'title' => 'Orçamento de higienização pelo WhatsApp',
-            'description' => 'Peça o orçamento sem custo de higienização de sofá, colchão, tapete ou impermeabilização: WhatsApp (11) 99402-4408 ou formulário. Osasco e Zona Oeste.',
+            'title' => 'Free Carpet & Upholstery Cleaning Quote in Orlando',
+            'description' => 'Text or call Leo at (407) 473-8876 for a free quote on carpet, upholstery, sectional, area rug and mattress cleaning in Orlando, Kissimmee and Greater Orlando, FL.',
         ],
-        'kicker' => 'Orçamento e contato',
-        'titulo' => 'Peça seu orçamento <strong class="font-bold">sem custo</strong>',
-        'intro' => 'O jeito mais rápido é o WhatsApp: mande uma foto da peça e o seu bairro, e o orçamento é feito por lá. Se preferir, use o formulário abaixo. Atendemos Osasco, a Zona Oeste de São Paulo e cidades vizinhas; outros endereços, sob consulta.',
-        // NOVO (opcional): o que mandar para o orçamento sair mais rápido (lista ao lado dos chips ou acima do formulário).
+        'kicker' => 'Free quote',
+        'titulo' => 'Text Leo for a <strong class="font-bold">free quote</strong>',
+        'intro' => 'The fastest way is a text: send a photo of the carpet or furniture and your neighborhood, and Leo will reply with next steps. A photo also helps confirm the price before the visit. Prefer to talk? Call (407) 473-8876, or use the form below.',
         'o_que_mandar' => [
-            'titulo' => 'Para o orçamento sair mais rápido, mande',
+            'titulo' => 'To get your quote faster, send',
             'itens' => [
-                'Uma foto da peça inteira e outra de perto da mancha ou do ponto que incomoda',
-                'O tamanho da peça ou o número de lugares do sofá',
-                'O seu bairro ou CEP',
-                'O que você quer resolver: manchas, cheiro, pelos ou a impermeabilização',
+                'A photo of the whole piece and a close-up of the stain or problem spot',
+                'The size of the room, rug or sofa (or how many seats)',
+                'Your neighborhood or ZIP code',
+                'What you want to fix: stains, odor, pet hair or a general refresh',
             ],
         ],
-        'assuntos_titulo' => 'Escolha o serviço e a mensagem já vai pronta',
+        'assuntos_titulo' => 'Pick a service and your text is ready to send',
         // rótulo do chip => assunto do formulário (CONTATO_ASSUNTOS; NÃO mudar 'assunto') e mensagem sugerida
         'assuntos' => [
-            ['rotulo' => 'Sofá', 'assunto' => 'Orçamento de sofá', 'msg' => 'Olá! Quero um orçamento de higienização de sofá. Vou mandar a foto.'],
-            ['rotulo' => 'Colchão', 'assunto' => 'Higienização de colchão', 'msg' => 'Olá! Quero um orçamento de higienização de colchão. Vou mandar a foto.'],
-            ['rotulo' => 'Impermeabilização', 'assunto' => 'Impermeabilização', 'msg' => 'Olá! Quero um orçamento de impermeabilização de estofado. Vou mandar a foto.'],
-            ['rotulo' => 'Cadeiras e poltronas', 'assunto' => 'Cadeiras e poltronas', 'msg' => 'Olá! Quero um orçamento de limpeza de cadeiras ou poltronas. Vou mandar a foto.'],
-            ['rotulo' => 'Tapetes e carpetes', 'assunto' => 'Tapetes e carpetes', 'msg' => 'Olá! Quero um orçamento de limpeza de tapete ou carpete. Vou mandar a foto.'],
-            ['rotulo' => 'Persianas e cortinas', 'assunto' => 'Persianas e cortinas', 'msg' => 'Olá! Quero um orçamento de limpeza de persianas ou cortinas. Vou mandar a foto.'],
-            ['rotulo' => 'Para empresas', 'assunto' => 'Atendimento a empresas', 'msg' => 'Olá! Quero um orçamento de higienização para a minha empresa.'],
-            ['rotulo' => 'Outro assunto', 'assunto' => 'Outro assunto', 'msg' => 'Olá! Tenho uma dúvida sobre a higienização e queria falar com a PJ.'],
+            ['rotulo' => 'Carpet', 'assunto' => 'Carpet cleaning', 'msg' => "Hi Leo! I'd like a quote for carpet cleaning. I'll send photos."],
+            ['rotulo' => 'Upholstery', 'assunto' => 'Upholstery cleaning', 'msg' => "Hi Leo! I'd like a quote for upholstery cleaning. I'll send photos."],
+            ['rotulo' => 'Couch or sectional', 'assunto' => 'Couch or sectional cleaning', 'msg' => "Hi Leo! I'd like a quote for cleaning my couch or sectional. I'll send photos."],
+            ['rotulo' => 'Area rug', 'assunto' => 'Area rug cleaning', 'msg' => "Hi Leo! I'd like a quote for area rug cleaning. I'll send photos."],
+            ['rotulo' => 'Mattress', 'assunto' => 'Mattress cleaning', 'msg' => "Hi Leo! I'd like a quote for mattress cleaning. I'll send photos."],
+            ['rotulo' => 'Pet stain and odor', 'assunto' => 'Pet stain and odor treatment', 'msg' => "Hi Leo! I'd like a quote for pet stain and odor treatment. I'll send photos."],
+            ['rotulo' => 'Something else', 'assunto' => 'Something else', 'msg' => "Hi Leo! I have a question about cleaning and I'd like to talk with you."],
         ],
-        'depois_envio' => 'Respondemos de segunda a sábado, das 8h às 19h. Para receber o orçamento mais rápido, chame no WhatsApp e mande a foto da peça.',
+        'depois_envio' => 'Leo will get back to you soon. For the fastest quote, text him a photo of the piece at (407) 473-8876.',
     ],
 
     // ---------------------------------------------------------------- 404
     '404' => [
-        'kicker' => 'Erro 404',
-        'titulo' => 'Não encontramos <strong class="font-bold">esta página</strong>',
-        'texto' => 'O endereço pode ter mudado com o site novo. Escolha um dos caminhos abaixo ou peça seu orçamento direto no WhatsApp:',
-        // NOVO (opcional): botão de WhatsApp (hoje fixo "Falar no WhatsApp").
-        'botao' => ['texto' => 'Pedir orçamento no WhatsApp', 'mensagem' => 'Olá! Vim pelo site e quero um orçamento de higienização.'],
+        'kicker' => 'Error 404',
+        'titulo' => 'We could not find <strong class="font-bold">this page</strong>',
+        'texto' => 'The address may have changed with our new site. Pick one of the links below, or text Leo for a quote.',
+        'botao' => ['texto' => 'Text Leo for a Quote', 'mensagem' => "Hi Leo! I found you on your website and I'd like a free quote."],
     ],
 ];

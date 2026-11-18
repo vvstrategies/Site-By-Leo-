@@ -12,16 +12,16 @@ $schema = [
         '@context' => 'https://schema.org',
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
-            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Início', 'item' => SITE['url'] . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas atendidas', 'item' => SITE['url'] . '/areas-atendidas'],
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => SITE['url'] . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas atendidas', 'item' => SITE['url'] . '/service-areas'],
         ],
     ],
     [
         '@context' => 'https://schema.org',
         '@type' => 'ItemList',
-        'name' => 'Regiões atendidas pela PJ Higienização',
+        'name' => 'Areas served by BY LEO',
         'itemListElement' => array_map(static fn (string $s, int $i): array => [
-            '@type' => 'ListItem', 'position' => $i + 1, 'name' => 'Limpeza de sofá ' . $regioes[$s]['prep'] . ' ' . $regioes[$s]['nome'],
+            '@type' => 'ListItem', 'position' => $i + 1, 'name' => 'Carpet cleaning ' . $regioes[$s]['prep'] . ' ' . $regioes[$s]['nome'],
             'url' => SITE['url'] . url_regiao($s),
         ], array_keys($regioes), array_keys(array_keys($regioes))),
     ],
@@ -41,13 +41,13 @@ require APP . '/partials/layout-start.php';
 $cm = $t['como_funciona'] ?? null;
 $rg = $t['regioes'] ?? [];
 $dm = $t['demais'] ?? null;
-$cta = ($t['cta'] ?? []) + ['h2' => 'Fale com a PJ', 'texto' => '', 'whatsapp' => SITE['mensagem_wa']];
+$cta = ($t['cta'] ?? []) + ['h2' => 'Talk to Leo', 'texto' => '', 'sms' => SITE['mensagem_sms']];
 ?>
 <div class="aa">
   <section class="rg-hero aa-hero" data-hero>
     <div class="wrap aa-hero__corpo">
-      <nav class="rg-crumbs" aria-label="Você está em" data-hero-item>
-        <ol><li><a href="/">Início</a></li><li aria-current="page">Áreas atendidas</li></ol>
+      <nav class="rg-crumbs" aria-label="You are here" data-hero-item>
+        <ol><li><a href="/">Home</a></li><li aria-current="page">Service Areas</li></ol>
       </nav>
       <span class="rg-filete" aria-hidden="true" data-hero-item></span>
       <p class="t-eyebrow rg-kicker" data-hero-item><?= e($t['kicker'] ?? '') ?></p>
@@ -60,8 +60,8 @@ $cta = ($t['cta'] ?? []) + ['h2' => 'Fale com a PJ', 'texto' => '', 'whatsapp' =
       <?php endif; ?>
       <div class="rg-hero__acoes" data-hero-item>
         <?php $hb = $t['hero_botao'] ?? null; ?>
-        <?= $hb ? btn_wa($hb['texto'], ['msg' => $hb['whatsapp']]) : btn_wa('Pedir orçamento', ['msg' => $cta['whatsapp']]) ?>
-        <?= btn('Ver as regiões', '#regioes', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
+        <?= $hb ? btn_sms($hb['texto'], ['msg' => $hb['sms']]) : btn_sms(SITE['cta_sms'], ['msg' => $cta['sms']]) ?>
+        <?= btn('See the areas', '#regioes', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
       </div>
     </div>
   </section>
@@ -83,7 +83,7 @@ $cta = ($t['cta'] ?? []) + ['h2' => 'Fale com a PJ', 'texto' => '', 'whatsapp' =
                 <span class="aa-card__local"><?= e($o['municipio']) ?></span>
                 <span class="t-h3 text-navy"><?= e($o['nome']) ?></span>
                 <span class="aa-card__texto"><?= e($rg['linhas'][$s] ?? ($o['kicker'] ?? '')) ?></span>
-                <span class="aa-card__link">Limpeza de sofá <?= e($o['prep'] . ' ' . $o['nome']) ?><?= icon('chevron', 'aa-card__seta h-[10px] w-[17px]') ?></span>
+                <span class="aa-card__link">Carpet cleaning <?= e($o['prep'] . ' ' . $o['nome']) ?><?= icon('chevron', 'aa-card__seta h-[10px] w-[17px]') ?></span>
               </span>
             </a>
           </li>
@@ -138,7 +138,7 @@ $cta = ($t['cta'] ?? []) + ['h2' => 'Fale com a PJ', 'texto' => '', 'whatsapp' =
         <span class="mb-6 block h-[3px] w-10 bg-vermelho" aria-hidden="true"></span>
         <h2 class="t-h2" data-reveal="lines"><?= e($cta['h2']) ?></h2>
         <p class="mt-5 max-w-[560px] text-white/85" data-reveal><?= e($cta['texto']) ?></p>
-        <div class="mt-9 flex" data-reveal><?= btn_wa($cta['botao'] ?? 'Pedir orçamento no WhatsApp', ['msg' => $cta['whatsapp'], 'tipo' => 'claro']) ?></div>
+        <div class="mt-9 flex" data-reveal><?= btn_sms($cta['botao'] ?? SITE['cta_sms'], ['msg' => $cta['sms'], 'tipo' => 'claro']) ?></div>
       </div>
     </div>
   </section>

@@ -1,6 +1,6 @@
 <?php
 /**
- * Página provisória (esqueleto da Fundação, F0). Hero azul-marinho + bloco branco com links.
+ * Página provisória (esqueleto da Fundação, F0). Hero escura + bloco branco com links.
  * As páginas reais (Fase 3) substituem o uso deste partial.
  * Variáveis: $eyebrow, $titulo (HTML permitido: <strong>), $resumo, $links ([[href, rótulo], ...]),
  * $conteudo (HTML opcional dentro do bloco branco).
@@ -15,7 +15,7 @@ $links = $links ?? [];
       <p class="t-eyebrow mt-6 text-white/75" data-hero-item><?= e($eyebrow ?? '') ?></p>
       <h1 class="t-h1 mt-4" data-hero-item data-split="lines"><?= $titulo ?></h1>
       <?php if (!empty($resumo)): ?><p class="mt-6 max-w-[560px] text-white/90" data-hero-item><?= e($resumo) ?></p><?php endif; ?>
-      <div class="mt-10 flex flex-wrap gap-4" data-hero-item><?= btn_wa('Pedir orçamento') ?></div>
+      <div class="mt-10 flex flex-wrap gap-4" data-hero-item><?= btn_sms() ?></div>
     </div>
   </div>
 </section>

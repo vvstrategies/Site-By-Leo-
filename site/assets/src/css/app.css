@@ -5,32 +5,43 @@
 @source "../js";
 
 /* ------------------------------------------------------------------
-   Tokens da PJ Higienização (base: tokens do Figma da Riveliny)
-   Branco predominante · azul-marinho + azul de apoio · turquesa só como
-   acento sutil · vermelho SÓ em detalhes (filete acima dos títulos, foco, selo).
-   Não use hex soltos em PHP/CSS: use estes tokens (bg-navy, text-azul,
-   border-azul, bg-cream, text-vermelho...) ou var(--color-*).
+   Tokens BY LEO (manual de marca; cliente/MARCA.md)
+   Branco/off-white predominante · preto só em faixas pontuais · dourado só em detalhe.
+   Dourado #C9AA5C vai em fundo escuro, filetes e molduras; sobre fundo claro, TEXTO usa
+   gold-700 (AA). Os nomes antigos (navy, azul, turquesa, vermelho, cream, night...) ficam como
+   apelidos semânticos para o CSS herdado: navy = preto, azul = dourado escuro de texto,
+   vermelho/turquesa = dourado de detalhe. Não use hex soltos: use estes tokens.
    ------------------------------------------------------------------ */
 @theme {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
 
-  /* Marca (logo nova, D3) */
-  --color-navy: #071b48;         /* azul-marinho: fundos escuros, títulos fortes */
-  --color-navy-800: #0e2a66;     /* par do degradê azul-marinho */
-  --color-navy-950: #040e29;     /* mais escuro: rodapé, sombras */
-  --color-azul: #1f5bc1;         /* azul de apoio: botão primário, links, ênfases (AA com branco: 6,3:1) */
-  --color-azul-700: #17469a;     /* hover / pressionado */
-  --color-azul-100: #e6eefa;     /* fundos e bordas suaves */
-  --color-azul-50: #f4f7fc;      /* seções claras (no lugar do creme rosado) */
-  --color-turquesa: #2cbcb5;     /* acento sutil (gota da logo); não usar como texto sobre branco */
-  --color-turquesa-700: #17807b; /* turquesa legível sobre branco (AA) */
-  --color-vermelho: #ed1c23;     /* SÓ detalhes: filete acima dos títulos, foco, selo */
+  /* Paleta do manual */
+  --color-black: #000000;        /* Black: âncora */
+  --color-gold: #c9aa5c;         /* Gold: detalhes, filetes, texto sobre fundo escuro */
+  --color-gold-700: #7d6119;     /* Gold escuro: texto/ícone sobre fundo claro (AA: 5,8:1 no branco) */
+  --color-gold-100: #efe5cc;     /* tinta clara do dourado: fundos e bordas suaves */
+  --color-charcoal: #171717;     /* fundo escuro secundário */
+  --color-offwhite: #f6f0e8;     /* fundo claro / leitura */
+  --color-sand: #ded4c7;         /* apoio */
+  --color-graphite: #2a2624;     /* texto */
+  --color-warmgray: #6b625c;     /* texto secundário */
 
   /* Apelidos semânticos usados pelos componentes herdados */
-  --color-brand: #1f5bc1;        /* = azul; botão primário, seleção de texto */
-  --color-ink: #0e1830;          /* texto padrão (azul quase preto) */
-  --color-cream: #eef2f8;        /* cards neutros */
-  --color-night: #040e29;        /* rodapé (= navy-950) */
+  --color-navy: #000000;         /* títulos fortes e fundos escuros (= preto) */
+  --color-navy-800: #171717;     /* par do degradê escuro (= charcoal) */
+  --color-navy-950: #000000;     /* rodapé, sombras */
+  --color-azul: #7d6119;         /* ênfase/link/ícone sobre fundo claro (= gold-700) */
+  --color-azul-700: #5e4912;     /* hover / pressionado */
+  --color-azul-100: #efe5cc;     /* fundos e bordas suaves (= gold-100) */
+  --color-azul-50: #f6f0e8;      /* seções claras (= off-white) */
+  --color-turquesa: #c9aa5c;     /* acento sutil (= gold) */
+  --color-turquesa-700: #7d6119; /* acento legível sobre branco (= gold-700) */
+  --color-vermelho: #c9aa5c;     /* detalhes: filete acima dos títulos, foco, selo (= gold) */
+  --color-brand: #c9aa5c;        /* botão primário, seleção de texto */
+  --color-ink: #2a2624;          /* texto padrão (graphite) */
+  --color-cream: #f6f0e8;        /* cards neutros (off-white) */
+  --color-night: #000000;        /* rodapé */
 
   /* Estados de formulário (semânticos, não são cor de marca) */
   --color-erro: #b3001b;
@@ -51,21 +62,27 @@
   --breakpoint-3xl: 1800px;
 }
 
+/* Fontes variáveis (latin), servidas localmente */
 @font-face {
-  font-family: "Manrope";
+  font-family: "Montserrat";
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  src: url("/assets/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 100 900;
+  src: url("/assets/fonts/montserrat-latin-wght-normal.woff2") format("woff2-variations");
 }
 @font-face {
-  font-family: "Manrope";
+  font-family: "Playfair Display";
   font-style: normal;
   font-display: swap;
-  font-weight: 200 800;
-  src: url("/assets/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-weight: 400 900;
+  src: url("/assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("/assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2-variations");
 }
 
 /* ------------------------------------------------------------------
@@ -92,11 +109,11 @@
     overflow-wrap: normal;
     word-break: normal;
   }
-  h1, h2, h3, h4 { text-wrap: balance; font-weight: 400; }
+  h1, h2, h3, h4 { text-wrap: balance; font-weight: 400; font-family: var(--font-serif); }
   p { text-wrap: pretty; }
   img, svg, video { display: block; max-width: 100%; }
-  ::selection { background: var(--color-brand); color: #fff; }
-  :focus-visible { outline: 2px solid var(--color-vermelho); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-brand); color: #000; }
+  :focus-visible { outline: 2px solid var(--color-gold-700); outline-offset: 3px; border-radius: 4px; }
 }
 
 /* ------------------------------------------------------------------

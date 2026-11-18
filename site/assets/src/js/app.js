@@ -1,5 +1,5 @@
 /**
- * PJ Higienização: animações e interações do site público (base herdada do site da Riveliny).
+ * BY LEO: animações e interações do site público (base herdada do site da Riveliny).
  * GSAP + ScrollTrigger + SplitText, com Lenis para o scroll suave.
  *
  * Tudo é ativado por atributos data-* no HTML, então as páginas não precisam de JS próprio:
@@ -160,7 +160,7 @@ function initHeader() {
   const setOpen = (open) => {
     html.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menu.setAttribute('aria-hidden', String(!open));
     if (open) {
       lenis?.stop();
@@ -510,7 +510,7 @@ function initPageTransitions() {
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin || url.pathname === location.pathname || a.hasAttribute('download')) return;
     e.preventDefault();
-    try { sessionStorage.setItem('pj-tr', '1'); } catch (err) { /* sem storage: só não haverá a entrada */ }
+    try { sessionStorage.setItem('bl-tr', '1'); } catch (err) { /* sem storage: só não haverá a entrada */ }
     let foi = false;
     const ir = () => { if (!foi) { foi = true; location.href = url.href; } };
     setTimeout(ir, 450); // garantia: navega mesmo se a animação for pausada (aba em segundo plano)
@@ -561,7 +561,7 @@ function initVideos() {
 function initCopyLink() {
   $$('[data-copy-link]').forEach((btn) => btn.addEventListener('click', async () => {
     const label = btn.textContent;
-    try { await navigator.clipboard.writeText(btn.dataset.copyLink); btn.textContent = 'Link copiado!'; } catch { btn.textContent = btn.dataset.copyLink; }
+    try { await navigator.clipboard.writeText(btn.dataset.copyLink); btn.textContent = 'Link copied!'; } catch { btn.textContent = btn.dataset.copyLink; }
     setTimeout(() => { btn.textContent = label; }, 2200);
   }));
 }
@@ -689,7 +689,7 @@ function initA11y() {
   const sync = () => {
     const on = html.classList.contains('a11y-ampliado');
     btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'Desativar leitura ampliada' : 'Ativar leitura ampliada: texto maior e mais contraste');
+    btn.setAttribute('aria-label', on ? 'Turn off large text' : 'Turn on large text and high contrast');
   };
   sync();
   // troca com desfoque: a página desfoca levemente, os tamanhos mudam por baixo
@@ -698,7 +698,7 @@ function initA11y() {
   let tl;
   btn.addEventListener('click', () => {
     const ligar = !html.classList.contains('a11y-ampliado');
-    try { localStorage.setItem('pj-a11y', ligar ? '1' : '0'); } catch (e) { /* sem storage */ }
+    try { localStorage.setItem('bl-a11y', ligar ? '1' : '0'); } catch (e) { /* sem storage */ }
     if (reduced) { html.classList.toggle('a11y-ampliado', ligar); sync(); ScrollTrigger.refresh(); return; }
     tl?.kill();
     tl = gsap.timeline()
@@ -754,7 +754,7 @@ function initFocoCards() {
 /* ------------------------------------------------------------------ Aviso de cookies (LGPD)
    Decisão do cliente: a medição (GTM/GA4, ids em <html data-gtm / data-ga4>) já vem ativa do
    servidor; quem recusa deixa de ser medido na hora (Consent Mode negado + cookies _ga apagados)
-   e, nas próximas páginas, o servidor nem inclui o GTM. A escolha fica no cookie pj_consent
+   e, nas próximas páginas, o servidor nem inclui o GTM. A escolha fica no cookie bl_consent
    ("v1.a1" aceita, "v1.a0" recusa) por 12 meses; ignorar o aviso mantém a medição. */
 function initCookies() {
   const box = document.querySelector('[data-cookie]');
@@ -764,7 +764,7 @@ function initCookies() {
   const ok = box.querySelector('[data-cookie-ok]');
   const recusar = box.querySelector('[data-cookie-recusar]');
   const chk = box.querySelector('[data-cookie-analytics]');
-  const lerEscolha = () => { const m = document.cookie.match(/(?:^|; )pj_consent=v1\.a([01])/); return m ? m[1] === '1' : null; };
+  const lerEscolha = () => { const m = document.cookie.match(/(?:^|; )bl_consent=v1\.a([01])/); return m ? m[1] === '1' : null; };
 
   // o gtag do Google exige o objeto arguments (não um array): usa o do <head> ou cria um igual
   window.dataLayer = window.dataLayer || [];
@@ -805,7 +805,7 @@ function initCookies() {
     recusar.hidden = !on;
     abrir.hidden = on;
     abrir.setAttribute('aria-expanded', String(on));
-    ok.textContent = on ? 'Salvar escolha' : 'Ok';
+    ok.textContent = on ? 'Save choice' : 'OK';
   };
   const mostrar = (config) => {
     chk.checked = lerEscolha() !== false; // medição ativa por padrão (decisão do cliente)
@@ -820,7 +820,7 @@ function initCookies() {
   };
   const salvar = (aceita) => {
     const seguro = location.protocol === 'https:' ? '; Secure' : '';
-    document.cookie = `pj_consent=v1.a${aceita ? 1 : 0}; Max-Age=31536000; path=/; SameSite=Lax${seguro}`;
+    document.cookie = `bl_consent=v1.a${aceita ? 1 : 0}; Max-Age=31536000; path=/; SameSite=Lax${seguro}`;
     if (aceita) carregarMedicao(); else pararMedicao();
     fechar();
   };
@@ -860,7 +860,7 @@ function boot() {
   initVideoPreguicoso({ reduced });
   if (reduced) {
     html.classList.remove('anim');
-    window.__pjReady = true;
+    window.__blReady = true;
     return;
   }
   initPageTransitions();
@@ -871,7 +871,7 @@ function boot() {
   initDraw();
   initCounters();
   initMagnetic();
-  window.__pjReady = true;
+  window.__blReady = true;
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

@@ -103,7 +103,7 @@ $relogio = '<svg class="imp-cartao__ico" viewBox="0 0 24 24" fill="none" stroke=
         </div>
         <?php if ($cta || $botao): ?>
           <div class="imp-faixa__botoes">
-            <?php if ($cta): ?><?= btn_wa($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?><?php endif; ?>
+            <?php if ($cta): ?><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?><?php endif; ?>
             <?php if ($botao): ?><?= btn($botao['texto'], $botao['href'], ['tipo' => $cta ? 'secundario' : 'primario', 'class' => $cta ? 'btn--sobre-claro' : '']) ?><?php endif; ?>
           </div>
         <?php endif; ?>

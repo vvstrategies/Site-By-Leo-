@@ -10,9 +10,9 @@
  *   'titulo' + 'destaque'  O 'destaque' é um trecho EXATO do título que vai em <strong class="font-bold">.
  *                          Em cuidado-tecnico e por-que-a-pj o destaque é o INÍCIO do título (o partial assume isso).
  *   'botao'                ['texto' => string, 'href' => string]  ou, para WhatsApp,
- *                          ['texto' => string, 'whatsapp' => true, 'mensagem' => string]
- *                          (passar em btn_wa($texto, ['msg' => $mensagem])).
- *   'cta'                  CTA de WhatsApp da seção (mesmo formato de 'botao' com 'whatsapp' => true). Campo novo.
+ *                          ['texto' => string, 'sms' => true, 'mensagem' => string]
+ *                          (passar em btn_sms($texto, ['msg' => $mensagem])).
+ *   'cta'                  CTA de WhatsApp da seção (mesmo formato de 'botao' com 'sms' => true). Campo novo.
  *   'midia'                ids de app/data/midia.php (F#, V#, par##), só sugestão.
  *   Os cards da grade de serviços vêm de app/data/servicos.php (chave 'card' de cada serviço).
  * SÓ FATOS REAIS: números permitidos = 5,0 no Google, 52 avaliações, desde 2020. Sem prazo de secagem em horas,
@@ -32,7 +32,7 @@ return [
         'titulo' => 'Higienização de sofá a domicílio que deixa seu estofado limpo e cheiroso de novo',
         'destaque' => 'limpo e cheiroso de novo',
         'subtitulo' => 'Sofás, colchões, tapetes, cadeiras e persianas higienizados no seu endereço, com extração que puxa a sujeira de dentro do tecido e produtos biodegradáveis. Desde 2020.',
-        'botao' => ['texto' => 'Pedir orçamento sem custo', 'whatsapp' => true, 'mensagem' => 'Olá! Vim pelo site e quero um orçamento de higienização.'],
+        'botao' => ['texto' => 'Pedir orçamento sem custo', 'sms' => true, 'mensagem' => 'Olá! Vim pelo site e quero um orçamento de higienização.'],
         'apoio' => 'Mande uma foto da peça pelo WhatsApp. Atendimento de segunda a sábado, das 8h às 19h.',
         'selo' => '5,0 no Google · 52 avaliações',
     ],
@@ -77,7 +77,7 @@ return [
             'pergunta' => 'E se a mancha for antiga?',
             'resposta' => 'Muitas clareiam bastante, e algumas saem por completo, como as manchas de anos que uma cliente achava que nunca mais sairiam. Mande uma foto e a gente diz o que esperar antes de você fechar.',
         ],
-        'cta' => ['texto' => 'Quero esse resultado em casa', 'whatsapp' => true, 'mensagem' => 'Olá! Vi o antes e depois no site e quero um orçamento de higienização.'],
+        'cta' => ['texto' => 'Quero esse resultado em casa', 'sms' => true, 'mensagem' => 'Olá! Vi o antes e depois no site e quero um orçamento de higienização.'],
         'rotulos' => ['antes' => 'Antes', 'depois' => 'Depois'],
         'aria' => 'Arraste para comparar a foto de antes com a de depois',
         'par' => 'par12',
@@ -112,7 +112,7 @@ return [
                 'midia' => 'G3',
             ],
         ],
-        'cta' => ['texto' => 'Tirar uma dúvida pelo WhatsApp', 'whatsapp' => true, 'mensagem' => 'Olá! Antes de agendar, quero tirar uma dúvida sobre a higienização do meu estofado.'],
+        'cta' => ['texto' => 'Tirar uma dúvida pelo WhatsApp', 'sms' => true, 'mensagem' => 'Olá! Antes de agendar, quero tirar uma dúvida sobre a higienização do meu estofado.'],
     ],
 
     // 5. Grade de serviços (Herbo 03, véu azul). Cards: servicos.php['<slug>']['card'].
@@ -121,7 +121,7 @@ return [
         'titulo' => 'Higienização de sofá, colchão, tapete e mais, no seu endereço',
         'destaque' => 'no seu endereço',
         'texto' => 'Cada peça pede um método. Escolha a sua para ver como o serviço é feito, o que esperar do resultado e as dúvidas mais comuns sobre ela.',
-        'botao' => ['texto' => 'Ver todos os serviços', 'href' => '/servicos'],
+        'botao' => ['texto' => 'Ver todos os serviços', 'href' => '/services'],
         'link_card' => 'Ver como é feito',
     ],
 
@@ -131,7 +131,7 @@ return [
         'titulo' => 'Profissionalismo que você percebe. Cuidado que você sente.',
         'destaque' => 'Profissionalismo que você percebe.',
         'texto' => 'Desde 2020, a PJ higieniza estofados em casas e empresas de Osasco e da Zona Oeste de São Paulo. O que os clientes mais elogiam é o que acontece em volta da limpeza: horário cumprido, explicação clara do que vai ser feito e a casa em ordem no fim. Está nas 52 avaliações do Google, com nota 5,0.',
-        'botao' => ['texto' => 'Como trabalhamos', 'href' => '/como-trabalhamos'],
+        'botao' => ['texto' => 'Como trabalhamos', 'href' => '/how-we-work'],
         'midia' => 'V1',
         'cartoes' => [
             [
@@ -147,7 +147,7 @@ return [
                 'texto' => 'Os produtos são biodegradáveis e não tóxicos. O que fica no ambiente é cheiro de limpeza: "a casa ficou extremamente cheirosa", contou uma cliente nas avaliações.',
             ],
         ],
-        'cta' => ['texto' => 'Falar com a PJ no WhatsApp', 'whatsapp' => true, 'mensagem' => 'Olá! Quero agendar uma higienização com a PJ.'],
+        'cta' => ['texto' => 'Falar com a PJ no WhatsApp', 'sms' => true, 'mensagem' => 'Olá! Quero agendar uma higienização com a PJ.'],
     ],
 
     // 7. Impermeabilização. Design e acordeão de vídeos mantidos (print 6); copy no nível da Herbo (print 7):
@@ -197,8 +197,8 @@ return [
             'resposta' => 'Vale mais em sofá de tecido claro, em casa com criança pequena ou com pet que sobe no sofá, e em cadeira de jantar, que recebe respingo em toda refeição. Logo depois da higienização é o melhor momento, porque a proteção ajuda a manter o limpo por mais tempo.',
         ],
         'ressalva' => 'A impermeabilização não deixa o sofá à prova d\'água. Ela dá tempo para agir, e líquido esquecido por muito tempo ou esfregado acaba entrando no tecido.',
-        'cta' => ['texto' => 'Quero higienizar e impermeabilizar', 'whatsapp' => true, 'mensagem' => 'Olá! Quero um orçamento de higienização com impermeabilização do meu sofá.'],
-        'botao' => ['texto' => 'Ver como funciona a impermeabilização', 'href' => '/servicos/impermeabilizacao-de-estofados'],
+        'cta' => ['texto' => 'Quero higienizar e impermeabilizar', 'sms' => true, 'mensagem' => 'Olá! Quero um orçamento de higienização com impermeabilização do meu sofá.'],
+        'botao' => ['texto' => 'Ver como funciona a impermeabilização', 'href' => '/services/impermeabilizacao-de-estofados'],
     ],
 
     // 8. Quem somos (texto gigante vazado "DESDE 2020").
@@ -208,7 +208,7 @@ return [
         'destaque' => 'Desde 2020',
         'texto' => 'A PJ Higienização é de Osasco e leva limpeza, higienização e impermeabilização de estofados a casas, apartamentos e empresas da região. O atendimento é do Paulo e da equipe, com produtos biodegradáveis e não tóxicos. Tem cliente que só faz a higienização do sofá com a PJ e cliente que chegou por indicação da família, depois de ver o colchão da tia como novo.',
         'selos' => ['5,0 no Google', '52 avaliações'],
-        'botao' => ['texto' => 'Conheça a PJ', 'href' => '/sobre'],
+        'botao' => ['texto' => 'Conheça a PJ', 'href' => '/about'],
         'midia' => ['F6', 'F2'],
     ],
 
@@ -219,7 +219,7 @@ return [
         'destaque' => 'todas com cinco estrelas',
         'texto' => 'Pontualidade, cuidado com a casa, o cheiro bom depois do serviço e o sofá "como novo outra vez" são os assuntos que mais aparecem. Os textos estão como os clientes escreveram, sem edição.',
         'botao' => ['texto' => 'Ver todas no Google', 'href' => 'https://www.google.com/maps/place/PJ+Higieniza%C3%A7%C3%A3o+-+Limpeza+e+Impermeabiliza%C3%A7%C3%A3o+de+Estofados/@-23.5049361,-46.7807683,17z/data=!4m8!3m7!1s0x8f9d823dc37b6f5:0x58dbc94723f2276e!8m2!3d-23.5049361!4d-46.7781934!9m1!1b1'],
-        'cta' => ['texto' => 'Pedir o meu orçamento', 'whatsapp' => true, 'mensagem' => 'Olá! Li as avaliações no site e quero um orçamento de higienização.'],
+        'cta' => ['texto' => 'Pedir o meu orçamento', 'sms' => true, 'mensagem' => 'Olá! Li as avaliações no site e quero um orçamento de higienização.'],
     ],
 
     // 10. Regiões atendidas (pílulas com link de app/data/regioes.php).
@@ -235,8 +235,8 @@ return [
             'titulo' => 'Horário de atendimento',
             'texto' => 'Segunda a sábado, das 8h às 19h. O orçamento é feito pelo WhatsApp, sem custo, a partir de uma foto da peça.',
         ],
-        'botao' => ['texto' => 'Ver áreas atendidas', 'href' => '/areas-atendidas'],
-        'cta' => ['texto' => 'Atendem o meu bairro?', 'whatsapp' => true, 'mensagem' => 'Olá! Quero saber se vocês atendem o meu bairro. Moro em: '],
+        'botao' => ['texto' => 'Ver áreas atendidas', 'href' => '/service-areas'],
+        'cta' => ['texto' => 'Atendem o meu bairro?', 'sms' => true, 'mensagem' => 'Olá! Quero saber se vocês atendem o meu bairro. Moro em: '],
     ],
 
     // 11. Mural de vídeos (Herbo 06) + Instagram.
@@ -255,7 +255,7 @@ return [
         'titulo' => 'O que perguntam antes de higienizar o sofá',
         'destaque' => 'antes de higienizar o sofá',
         'texto' => 'Não achou a sua? Pergunte pelo WhatsApp. Respondemos de segunda a sábado, das 8h às 19h.',
-        'botao' => ['texto' => 'Perguntar no WhatsApp', 'whatsapp' => true, 'mensagem' => 'Olá! Tenho uma dúvida sobre a higienização.'],
+        'botao' => ['texto' => 'Perguntar no WhatsApp', 'sms' => true, 'mensagem' => 'Olá! Tenho uma dúvida sobre a higienização.'],
         'perguntas' => [
             [
                 'pergunta' => 'Quanto custa a higienização de sofá?',
@@ -297,7 +297,7 @@ return [
         'titulo' => 'Mande uma foto do seu sofá e receba o orçamento pelo WhatsApp',
         'destaque' => 'receba o orçamento pelo WhatsApp',
         'texto' => 'O orçamento não tem custo. Atendemos Osasco, a Zona Oeste de SP e cidades vizinhas, de segunda a sábado, das 8h às 19h, no seu endereço.',
-        'botao' => ['texto' => 'Pedir orçamento sem custo', 'whatsapp' => true, 'mensagem' => 'Olá! Quero um orçamento de higienização. Vou mandar a foto da peça.'],
+        'botao' => ['texto' => 'Pedir orçamento sem custo', 'sms' => true, 'mensagem' => 'Olá! Quero um orçamento de higienização. Vou mandar a foto da peça.'],
         'assinatura' => 'Seu ambiente. Nosso cuidado.',
     ],
 
@@ -308,7 +308,7 @@ return [
         'destaque' => 'antes e depois',
         'texto' => 'Manchas, encardido e marcas de uso em tipos diferentes de estofado. Se o seu está parecido com algum destes, mande uma foto pelo WhatsApp e veja o que a higienização pode fazer por ele.',
         'rotulos' => ['antes' => 'Antes', 'depois' => 'Depois'],
-        'cta' => ['texto' => 'Mandar a foto do meu estofado', 'whatsapp' => true, 'mensagem' => 'Olá! Vi a galeria de antes e depois no site e quero um orçamento. Vou mandar a foto da peça.'],
+        'cta' => ['texto' => 'Mandar a foto do meu estofado', 'sms' => true, 'mensagem' => 'Olá! Vi a galeria de antes e depois no site e quero um orçamento. Vou mandar a foto da peça.'],
         // Obrigatória enquanto a galeria usar pares do banco (origem banco-terceiros):
         'nota' => 'Algumas imagens são ilustrativas.',
     ],

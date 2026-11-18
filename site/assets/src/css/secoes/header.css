@@ -5,13 +5,13 @@
 
 /* ---------- Logo (D3): mobile sem slogan ~40px; desktop com slogan ~56px ---------- */
 .site-header__logo { display: flex; align-items: center; height: 40px; }
-.site-header__logo picture { display: contents; }
+.site-header__logo picture, .site-header__logo > span { display: contents; }
 .site-header__logo img { display: block; height: 40px; width: auto; max-width: none; }
 @media (width >= 64rem) {
   .site-header__logo { height: 56px; }
   .site-header__logo img { height: 56px; }
 }
-/* tema claro (padrão, hero escura): logo branca; tema escuro: logo colorida */
+/* tema claro (padrão, hero escura): logo dourada; tema escuro: logo preta */
 .site-header__logo-cor img { display: none; }
 [data-header-tema="escuro"] .site-header__logo-branca img { display: none; }
 [data-header-tema="escuro"] .site-header__logo-cor img { display: block; }
@@ -36,7 +36,7 @@
 .lg-ativo [data-header-tema="escuro"] .site-header__glass-tinta,
 .is-scrolled.header-on-light [data-header-tema="escuro"] .site-header__glass-tinta { background: rgba(255, 255, 255, 0.78); }
 
-/* menu mobile aberto (fundo azul-marinho): volta para texto e logo brancos */
+/* menu mobile aberto (fundo azul-marinho): volta para texto branco e logo dourada */
 .menu-open [data-header-tema="escuro"] .site-header__logo-branca img { display: block; }
 .menu-open [data-header-tema="escuro"] .site-header__logo-cor img { display: none; }
 .menu-open [data-header-tema="escuro"] .menu-toggle,

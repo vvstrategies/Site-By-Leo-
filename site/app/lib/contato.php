@@ -2,16 +2,16 @@
 declare(strict_types=1);
 
 /**
- * Formulário de contato: CSRF por sessão, honeypot, limite por IP, validação,
+ * Formulário de contato (EN): CSRF por sessão, honeypot, limite por IP, validação,
  * gravação (MySQL ou fallback em storage/contato/mensagens.jsonl) e aviso por e-mail.
  */
-const CONTATO_ASSUNTOS = ['Orçamento de sofá', 'Higienização de colchão', 'Impermeabilização', 'Cadeiras e poltronas', 'Tapetes e carpetes', 'Persianas e cortinas', 'Atendimento a empresas', 'Outro assunto'];
+const CONTATO_ASSUNTOS = ['Carpet cleaning', 'Upholstery cleaning', 'Couch or sectional cleaning', 'Area rug cleaning', 'Mattress cleaning', 'Pet stain and odor treatment', 'Something else'];
 
 function contato_sessao(): void
 {
     if (session_status() !== PHP_SESSION_ACTIVE) {
         session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS'])]);
-        session_name('pj_sess');
+        session_name('bl_sess');
         session_start();
     }
 }
@@ -63,7 +63,7 @@ function contato_processar(array $post): array
     $erros = [];
 
     if (!hash_equals($_SESSION['csrf_contato'] ?? '', (string) ($post['_csrf'] ?? ''))) {
-        $erros['_form'] = 'Sua sessão expirou. Atualize a página e envie novamente.';
+        $erros['_form'] = 'Your session expired. Please refresh the page and send your message again.';
         return ['ok' => false, 'erros' => $erros, 'dados' => $d];
     }
     // Honeypot: robôs preenchem o campo escondido; fingimos sucesso.
@@ -72,33 +72,33 @@ function contato_processar(array $post): array
     }
     $ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
     if (!contato_rate_ok($ip)) {
-        $erros['_form'] = 'Recebemos muitas mensagens deste endereço. Tente de novo em alguns minutos ou fale pelo WhatsApp.';
+        $erros['_form'] = 'We received too many messages from this address. Please try again in a few minutes, or text or call Leo.';
         return ['ok' => false, 'erros' => $erros, 'dados' => $d];
     }
 
     if (mb_strlen($d['nome']) < 3 || mb_strlen($d['nome']) > 120) {
-        $erros['nome'] = 'Informe seu nome completo.';
+        $erros['nome'] = 'Please enter your full name.';
     }
     if ($d['email'] === '' && $d['telefone'] === '') {
-        $erros['email'] = 'Informe um e-mail ou um telefone para retornarmos.';
+        $erros['email'] = 'Please enter an email or a phone number so we can reach you.';
     }
     if ($d['email'] !== '' && !filter_var($d['email'], FILTER_VALIDATE_EMAIL)) {
-        $erros['email'] = 'Este e-mail não parece válido.';
+        $erros['email'] = 'This email address does not look valid.';
     }
     $digitos = preg_replace('/\D/', '', $d['telefone']);
-    if ($d['telefone'] !== '' && (strlen($digitos) < 10 || strlen($digitos) > 13)) {
-        $erros['telefone'] = 'Informe o telefone com DDD.';
+    if ($d['telefone'] !== '' && (strlen($digitos) < 10 || strlen($digitos) > 11)) {
+        $erros['telefone'] = 'Please enter a 10-digit US phone number, including the area code.';
     }
     if (!in_array($d['assunto'], CONTATO_ASSUNTOS, true)) {
-        $erros['assunto'] = 'Escolha um assunto.';
+        $erros['assunto'] = 'Please choose a topic.';
     }
     if (mb_strlen($d['mensagem']) < 10) {
-        $erros['mensagem'] = 'Escreva sua mensagem (mínimo de 10 caracteres).';
+        $erros['mensagem'] = 'Please write your message (at least 10 characters).';
     } elseif (mb_strlen($d['mensagem']) > 4000) {
-        $erros['mensagem'] = 'A mensagem pode ter até 4.000 caracteres.';
+        $erros['mensagem'] = 'Your message can be up to 4,000 characters.';
     }
     if (!$d['consentimento']) {
-        $erros['consentimento'] = 'Precisamos da sua autorização para responder.';
+        $erros['consentimento'] = 'We need your permission to reply.';
     }
     if ($erros) {
         return ['ok' => false, 'erros' => $erros, 'dados' => $d];
@@ -121,7 +121,7 @@ function contato_processar(array $post): array
             $st = $pdo->prepare('INSERT INTO contact_messages (nome, email, telefone, assunto, mensagem, consentiu, ip_hash, user_agent) VALUES (:nome, :email, :telefone, :assunto, :mensagem, :consentiu, :ip_hash, :user_agent)');
             $salvo = $st->execute($registro);
         } catch (PDOException $e) {
-            error_log('[pj] contato: ' . $e->getMessage());
+            error_log('[bl] contact form: ' . $e->getMessage());
         }
     }
     if (!$salvo) {
@@ -130,17 +130,17 @@ function contato_processar(array $post): array
         $salvo = (bool) file_put_contents($dir . '/mensagens.jsonl', json_encode($registro + ['created_at' => date('c')], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
     }
     if (!$salvo) {
-        return ['ok' => false, 'erros' => ['_form' => 'Não foi possível enviar agora. Por favor, fale com a gente pelo WhatsApp.'], 'dados' => $d];
+        return ['ok' => false, 'erros' => ['_form' => 'We could not send your message right now. Please text or call Leo instead.'], 'dados' => $d];
     }
 
     global $env;
     if (!empty($env['MAIL_TO']) && ($env['APP_ENV'] ?? '') !== 'local') {
-        $corpo = "Nova mensagem pelo site\n\nNome: {$d['nome']}\nE-mail: {$d['email']}\nTelefone: {$d['telefone']}\nAssunto: {$d['assunto']}\n\n{$d['mensagem']}\n";
-        $headers = 'Content-Type: text/plain; charset=UTF-8' . "\r\n" . 'From: Site PJ Higienização <no-reply@' . parse_url(SITE['url'], PHP_URL_HOST) . '>';
+        $corpo = "New message from the website\n\nName: {$d['nome']}\nEmail: {$d['email']}\nPhone: {$d['telefone']}\nTopic: {$d['assunto']}\n\n{$d['mensagem']}\n";
+        $headers = 'Content-Type: text/plain; charset=UTF-8' . "\r\n" . 'From: BY LEO website <no-reply@' . parse_url(SITE['url'], PHP_URL_HOST) . '>';
         if ($d['email'] !== '') {
             $headers .= "\r\nReply-To: " . str_replace(["\r", "\n"], '', $d['email']);
         }
-        @mail($env['MAIL_TO'], '=?UTF-8?B?' . base64_encode('Contato pelo site: ' . $d['assunto']) . '?=', $corpo, $headers);
+        @mail($env['MAIL_TO'], '=?UTF-8?B?' . base64_encode('Website contact: ' . $d['assunto']) . '?=', $corpo, $headers);
     }
     unset($_SESSION['csrf_contato']);
     return ['ok' => true, 'erros' => [], 'dados' => []];

@@ -15,11 +15,17 @@ function asset(string $path): string
     return is_file($file) ? $path . '?v=' . filemtime($file) : $path;
 }
 
-/** Link do WhatsApp oficial, com mensagem opcional. */
-function wa(string $msg = ''): string
+/** Link de SMS com mensagem opcional (iOS/Android: "sms:<número>?&body="). Canal oficial; nunca WhatsApp. */
+function sms(string $msg = ''): string
 {
-    $url = 'https://wa.me/' . SITE['whatsapp'];
-    return $msg === '' ? $url : $url . '?text=' . rawurlencode($msg);
+    $url = 'sms:' . SITE['telefone'];
+    return $msg === '' ? $url : $url . '?&body=' . rawurlencode($msg);
+}
+
+/** Link de ligação: tel:+1... */
+function tel(): string
+{
+    return 'tel:' . SITE['telefone'];
 }
 
 /**
@@ -82,29 +88,36 @@ function img(string $src, string $alt, string $class = '', array $o = []): strin
 
 /**
  * Botão padrão (componente Figma "Botão" 1306:518).
- * $tipo: primario (azul) | secundario (vidro branco 20%) | claro (branco, texto azul-marinho)
+ * $tipo: primario (dourado, texto preto) | secundario (vidro branco 20%) | claro (branco, texto preto)
+ * $o['icone'] = nome de um ícone de public/assets/img/icons (ex.: 'sms', 'phone') ao fim do botão.
  */
 function btn(string $texto, string $href, array $o = []): string
 {
     $tipo = $o['tipo'] ?? 'primario';
-    $wa = !empty($o['whatsapp']);
-    $ext = $wa || !empty($o['external']);
     $cls = trim("btn btn--$tipo " . ($o['class'] ?? ''));
     $attrs = ' href="' . e($href) . '" class="' . e($cls) . '"';
-    if ($ext) {
+    if (!empty($o['external'])) {
         $attrs .= ' target="_blank" rel="noopener"';
     }
     foreach ($o['attrs'] ?? [] as $k => $v) {
         $attrs .= ' ' . $k . '="' . e((string) $v) . '"';
     }
-    $ico = $wa ? icon('whatsapp', 'btn__icon') : '';
+    $ico = !empty($o['icone']) ? icon((string) $o['icone'], 'btn__icon') : '';
     return '<a' . $attrs . '><span class="btn__label">' . e($texto) . '</span>' . $ico . '</a>';
 }
 
-/** Botão de WhatsApp padrão ("Pedir orçamento"). */
-function btn_wa(string $texto = 'Pedir orçamento', array $o = []): string
+/** CTA primário: "Text Leo for a Quote" (SMS). $o['msg'] = mensagem pré-preenchida. */
+function btn_sms(string $texto = '', array $o = []): string
 {
-    return btn($texto, wa($o['msg'] ?? SITE['mensagem_wa']), $o + ['whatsapp' => true]);
+    $texto = $texto !== '' ? $texto : SITE['cta_sms'];
+    return btn($texto, sms($o['msg'] ?? SITE['mensagem_sms']), $o + ['icone' => 'sms']);
+}
+
+/** CTA secundário: "Call (407) 473-8876". */
+function btn_tel(string $texto = '', array $o = []): string
+{
+    $texto = $texto !== '' ? $texto : SITE['cta_tel'];
+    return btn($texto, tel(), $o + ['tipo' => 'claro', 'icone' => 'phone']);
 }
 
 /** Renderiza um partial de app/partials com variáveis. */
@@ -128,10 +141,18 @@ function data(string $name): array
     return $cache[$name];
 }
 
-/** Mídia do manifesto (app/data/midia.php, agente F1) pelo id: midia('F1'), midia('V9'). */
+/**
+ * Mídia do manifesto (app/data/midia.php: 'fotos' F01–F21 e 'videos' V01–V22) pelo id.
+ * Aceita "F1" ou "F01". Devolve null se não existir.
+ */
 function midia(string $id): ?array
 {
-    return data('midia')[$id] ?? null;
+    $id = strtoupper($id);
+    if (preg_match('/^([FV])(\d+)$/', $id, $m)) {
+        $d = data('midia');
+        return $d[$m[1] === 'F' ? 'fotos' : 'videos'][$m[1] . sprintf('%02d', (int) $m[2])] ?? null;
+    }
+    return null;
 }
 
 /** Inclui um partial de seção da home: app/partials/home/<nome>.php */
@@ -147,59 +168,41 @@ function slug(string $s): string
     return trim(preg_replace('/[^a-z0-9]+/', '-', $s), '-');
 }
 
-/** Data por extenso em português: "07 de outubro de 2026". */
+/** Data por extenso em inglês americano: "October 7, 2026". */
 function data_extenso(string $ymd): string
 {
-    static $m = [1 => 'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-    [$y, $mo, $d] = array_map('intval', explode('-', $ymd));
-    return sprintf('%02d de %s de %d', $d, $m[$mo], $y);
+    $d = DateTime::createFromFormat('Y-m-d', $ymd);
+    return $d ? $d->format('F j, Y') : $ymd;
 }
 
 /**
- * JSON-LD do negócio (HomeAndConstructionBusiness), impresso em todas as páginas pelo layout.
- * Só dados reais de SITE. Sem aggregateRating: avaliação do próprio negócio marcada no próprio
- * site não gera estrela no Google e pode ser vista como autoavaliação.
+ * JSON-LD do negócio (LocalBusiness), impresso em todas as páginas pelo layout.
+ * Negócio que atende no endereço do cliente (service-area business): sem endereço, horário, nota ou
+ * data de fundação até o Leo confirmar. Sem aggregateRating (autoavaliação não gera estrela).
  */
 function schema_negocio(): array
 {
-    $area = [['@type' => 'AdministrativeArea', 'name' => 'Zona Oeste de São Paulo']];
+    $area = [];
     foreach (data('regioes') as $r) {
-        $area[] = $r['tipo'] === 'cidade'
-            ? ['@type' => 'City', 'name' => $r['nome']]
-            : ['@type' => 'Place', 'name' => $r['nome'] . ', ' . $r['municipio'] . ' - SP'];
+        $area[] = ['@type' => 'City', 'name' => $r['nome']];
     }
-    $h = SITE['horario_schema'];
-    $end = SITE['endereco_partes'];
-    return [
+    if (!$area) {
+        $area[] = ['@type' => 'City', 'name' => 'Orlando'];
+    }
+    return array_filter([
         '@context' => 'https://schema.org',
-        '@type' => 'HomeAndConstructionBusiness',
-        '@id' => SITE['url'] . '/#negocio',
+        '@type' => 'LocalBusiness',
+        '@id' => SITE['url'] . '/#business',
         'name' => SITE['name'],
-        'alternateName' => SITE['nome_google'],
-        'description' => 'Limpeza, higienização e impermeabilização de sofás, colchões, tapetes, carpetes, cadeiras, poltronas, persianas e cortinas em Osasco e na Zona Oeste de São Paulo.',
+        'alternateName' => SITE['nome_completo'],
+        'description' => 'Carpet, upholstery, sectional, area rug and mattress cleaning, plus pet stain and odor treatment, at your home in Orlando, Kissimmee and Greater Orlando, FL.',
         'url' => SITE['url'] . '/',
-        'logo' => SITE['url'] . '/assets/img/marca/pj-logo-circular-512.png',
-        'image' => [SITE['url'] . '/assets/img/og.jpg', SITE['url'] . '/assets/img/marca/pj-logo-circular-512.png'],
+        'logo' => SITE['url'] . '/favicon-512.png',
+        'image' => [SITE['url'] . '/assets/img/og.jpg'],
         'telephone' => SITE['telefone'],
-        'foundingDate' => (string) SITE['desde'],
         'founder' => ['@type' => 'Person', 'name' => SITE['responsavel']],
-        'address' => [
-            '@type' => 'PostalAddress',
-            'streetAddress' => $end['rua'] . ' - ' . $end['bairro'],
-            'addressLocality' => $end['cidade'],
-            'addressRegion' => $end['uf'],
-            'postalCode' => $end['cep'],
-            'addressCountry' => 'BR',
-        ],
-        'geo' => ['@type' => 'GeoCoordinates', 'latitude' => SITE['geo']['lat'], 'longitude' => SITE['geo']['lng']],
-        'openingHoursSpecification' => [[
-            '@type' => 'OpeningHoursSpecification',
-            'dayOfWeek' => $h['dias'],
-            'opens' => $h['abre'],
-            'closes' => $h['fecha'],
-        ]],
+        'address' => ['@type' => 'PostalAddress', 'addressLocality' => SITE['cidade_base'], 'addressRegion' => SITE['estado'], 'addressCountry' => SITE['pais']],
         'areaServed' => $area,
-        'sameAs' => array_values(array_filter([SITE['instagram'], SITE['facebook']])),
-    ];
+        'sameAs' => array_values(array_filter([SITE['instagram'], SITE['facebook']])) ?: null,
+    ], static fn ($v) => $v !== null);
 }
-

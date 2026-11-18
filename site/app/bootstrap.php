@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
 
-// fuso de São Paulo (UTC-3)
-date_default_timezone_set('America/Sao_Paulo');
+// fuso de Orlando/FL (Eastern Time)
+date_default_timezone_set('America/New_York');
 
 define('ROOT', dirname(__DIR__));
 define('APP', ROOT . '/app');
@@ -17,42 +17,37 @@ if (is_file(ROOT . '/.env')) {
 }
 
 /**
- * Dados da empresa (fonte: _handoff/analise/cliente.md; perfil do Google + site antigo).
- * SÓ FATOS REAIS. Números permitidos: nota 5,0 no Google, 52 avaliações, desde 2020.
+ * Dados da empresa (fonte: cliente/FICHA.md). SÓ FATOS CONFIRMADOS.
+ * Canais: SOMENTE SMS e ligação (nunca WhatsApp). Sem horário, endereço completo, nota, nº de
+ * avaliações, anos de experiência, seguro, licença ou preço até o Leo confirmar (FICHA > pendências).
  */
 define('SITE', [
-    'name'        => 'PJ Higienização',
-    'nome_google' => 'PJ Higienização - Limpeza e Impermeabilização de Estofados',
-    'slogan'      => 'Limpeza e impermeabilização de estofados',
-    // PENDENTE (cliente): domínio definitivo. Defina APP_URL no .env; o padrão abaixo é provisório.
-    'url'         => rtrim((string) (($env['APP_URL'] ?? '') ?: (getenv('APP_URL') ?: 'https://www.pjhigienizacao.com.br')), '/'),
-    'email'       => '',                              // a PJ não informou e-mail: o site usa WhatsApp e formulário
-    'whatsapp'    => '5511994024408',
-    'whatsapp_label' => '(11) 99402-4408',
-    'telefone'    => '+55 11 99402-4408',
-    'instagram'   => 'https://www.instagram.com/pjhigienizacaosp/',
-    'instagram_label' => '@pjhigienizacaosp',
-    'facebook'    => '',                              // não tem
-    // controlador dos dados (páginas legais): MEI
-    'razao_social' => '65.900.368 Paulo Jorge Freitas de Lima',
-    'cnpj'        => '65.900.368/0001-51',
-    'responsavel' => 'Paulo Jorge Freitas de Lima',
-    'endereco'    => 'Rua Manaus, 139, Rochdale, Osasco-SP, CEP 06226-030',
-    'endereco_partes' => [
-        'rua' => 'Rua Manaus, 139',
-        'bairro' => 'Rochdale',
-        'cidade' => 'Osasco',
-        'uf' => 'SP',
-        'cep' => '06226-030',
-    ],
-    'geo'         => ['lat' => -23.5049361, 'lng' => -46.7781934],
-    'horario'     => 'Segunda a sábado, das 8h às 19h', // pendência: o Google diz 24h; usar este (site antigo)
-    'horario_schema' => ['dias' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'abre' => '08:00', 'fecha' => '19:00'],
-    'desde'       => 2020,
-    'nota_google' => '5,0',
-    'total_avaliacoes' => 52,
-    'area'        => 'Osasco e toda a Zona Oeste de São Paulo',
-    'mensagem_wa' => 'Olá! Vim pelo site e gostaria de um orçamento.',
+    'name'        => 'BY LEO',
+    'nome_completo' => 'BY LEO — Carpet & Upholstery Care',
+    'slogan'      => 'Carpet & Upholstery Care',
+    // PENDENTE (cliente): domínio definitivo. Defina APP_URL no .env; vazio = localhost.
+    'url'         => rtrim((string) (($env['APP_URL'] ?? '') ?: (getenv('APP_URL') ?: 'http://localhost:8080')), '/'),
+    'responsavel' => 'Leonardo Barros Guimaraes',
+    'responsavel_curto' => 'Leo',
+    // telefone único: ligação e SMS
+    'telefone'    => '+14074738876',
+    'telefone_label' => '(407) 473-8876',
+    // e-mail legado da Mint; PENDENTE confirmar e-mail BY LEO. Só na página Contact.
+    'email'       => 'carpetcleaning.mint@gmail.com',
+    'instagram'   => '',                              // PENDENTE: perfis atuais da BY LEO
+    'facebook'    => '',
+    'area'        => 'Orlando, Kissimmee and Greater Orlando, FL',
+    'cidade_base' => 'Orlando',
+    'estado'      => 'FL',
+    'pais'        => 'US',
+    // não confirmados: não publicar enquanto estiverem vazios
+    'horario'     => '',
+    'desde'       => null,
+    'nota_google' => '',
+    'total_avaliacoes' => 0,
+    'mensagem_sms' => "Hi Leo! I found you on your website and I'd like a free quote.",
+    'cta_sms'     => 'Text Leo for a Quote',
+    'cta_tel'     => 'Call (407) 473-8876',
 ]);
 
 /** Medição (GTM/GA4) pelo .env/ambiente. Vazio = desligado. */
@@ -69,14 +64,15 @@ define('APP_NOINDEX', (($env['APP_NOINDEX'] ?? '') ?: (getenv('APP_NOINDEX') ?: 
 /**
  * Navegação principal (header e menu mobile): [rota, rótulo, chave $page].
  * A chave deve ser igual ao $page da página para marcar o item atual.
+ * (Os arquivos de app/pages mantêm nomes internos em português; só as URLs são em inglês.)
  */
 const NAV = [
-    ['/', 'Início', 'home'],
-    ['/servicos', 'Serviços', 'servicos'],
-    ['/areas-atendidas', 'Áreas atendidas', 'areas-atendidas'],
-    ['/sobre', 'Sobre', 'sobre'],
-    ['/como-trabalhamos', 'Como trabalhamos', 'como-trabalhamos'],
-    ['/contato', 'Contato', 'contato'],
+    ['/', 'Home', 'home'],
+    ['/services', 'Services', 'servicos'],
+    ['/service-areas', 'Service Areas', 'areas-atendidas'],
+    ['/about', 'About', 'sobre'],
+    ['/how-we-work', 'How We Work', 'como-trabalhamos'],
+    ['/contact', 'Contact', 'contato'],
 ];
 
 require APP . '/helpers.php';

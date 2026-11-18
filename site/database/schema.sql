@@ -1,4 +1,4 @@
--- PJ Higienização: única tabela opcional (formulário de contato). Sem banco, as mensagens vão para storage/contato/mensagens.jsonl.
+-- BY LEO: única tabela opcional (formulário de contato). Sem banco, as mensagens vão para storage/contato/mensagens.jsonl.
 
 CREATE TABLE IF NOT EXISTS contact_messages (
   id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

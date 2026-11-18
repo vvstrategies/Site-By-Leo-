@@ -75,8 +75,8 @@
 }
 /* paleta dos avatares (cor por nome, ver avaliacao_cor() em avaliacoes.php); todas >= 5,9:1 com branco */
 .av-0 { --av: #9a3f12; } /* terracota 6,8 */
-.av-1 { --av: #1f5bc1; } /* azul 6,3 */
-.av-2 { --av: #2c5f8f; } /* azul-aço 6,7 */
+.av-1 { --av: #7d6119; } /* azul 6,3 */
+.av-2 { --av: #7d6119; } /* azul-aço 6,7 */
 .av-3 { --av: #0a6f7a; } /* turquesa escuro 5,9 */
 .av-4 { --av: #3f6b1f; } /* verde-oliva 6,3 */
 .av-5 { --av: #7a2440; } /* vinho 9,8 */

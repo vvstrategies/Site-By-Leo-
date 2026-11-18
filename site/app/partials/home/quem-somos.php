@@ -6,15 +6,15 @@
  */
 $t = data('textos-home')['quem-somos'] ?? [];
 $vazado = $t['vazado'] ?? ('DESDE ' . SITE['desde']);
-$titulo = $t['titulo'] ?? ('Desde ' . SITE['desde'] . ' cuidando dos estofados da sua casa');
+$titulo = $t['titulo'] ?? 'Carpet and upholstery care, done personally by Leo';
 $dest = $t['destaque'] ?? '';
 $tituloHtml = e($titulo);
 if ($dest !== '' && str_contains($titulo, $dest)) {
     $tituloHtml = str_replace(e($dest), '<strong class="font-bold text-azul">' . e($dest) . '</strong>', $tituloHtml);
 }
-$texto = $t['texto'] ?? 'A PJ Higienização é de Osasco e atende casas e empresas da Zona Oeste de São Paulo, com produtos biodegradáveis e não tóxicos.';
-$selos = $t['selos'] ?? [SITE['nota_google'] . ' no Google', SITE['total_avaliacoes'] . ' avaliações'];
-$botao = $t['botao'] ?? ['texto' => 'Conheça a PJ', 'href' => '/sobre'];
+$texto = $t['texto'] ?? 'BY LEO is Leo Barros Guimaraes, who cleans carpet and upholstery at your home in Orlando, Kissimmee and Greater Orlando, FL.';
+$selos = $t['selos'] ?? SITE['nota_google'] !== '' ? [SITE['nota_google'] . ' on Google', SITE['total_avaliacoes'] . ' reviews'] : [];
+$botao = $t['botao'] ?? ['texto' => 'Meet Leo', 'href' => '/about'];
 $f6 = midia('F6');
 $f2 = midia('F2');
 $semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
@@ -36,7 +36,7 @@ $partes = preg_split('/\s+/', trim($vazado)) ?: [$vazado];
           <?= img($semExt($f2), $f2['alt'], 'h-full w-full object-cover object-[28%_22%]', ['sizes' => '(min-width: 1024px) 240px, 44vw']) ?>
         </div>
       <?php endif; ?>
-      <img src="<?= asset('assets/img/marca/pj-logo-circular.svg') ?>" alt="" aria-hidden="true" class="quem-somos__selo" width="120" height="120" loading="lazy">
+      <img src="<?= asset('assets/img/marca/by-leo-quadrada.svg') ?>" alt="" aria-hidden="true" class="quem-somos__selo" width="120" height="120" loading="lazy">
     </div>
     <div class="quem-somos__cartao relative rounded-[32px] bg-white px-6 pb-10 pt-10 shadow-[0_4px_24px_color-mix(in_srgb,var(--color-navy-950)_14%,transparent)] md:px-[64px] md:pb-12 md:pt-14 xl:rounded-xl3" data-reveal="scale">
       <span class="mb-5 block h-[3px] w-10 bg-vermelho max-xl:mx-auto" aria-hidden="true"></span>

@@ -65,7 +65,7 @@ $partes = $t['destaque'] !== '' && str_contains($t['titulo'], $t['destaque']) ? 
           </div>
         <?php endif; ?>
         <?php if ($cta): ?>
-          <div class="antes-e-depois__cta"><?= btn_wa($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?></div>
+          <div class="antes-e-depois__cta"><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?></div>
         <?php endif; ?>
       </div>
     <?php endif; ?>

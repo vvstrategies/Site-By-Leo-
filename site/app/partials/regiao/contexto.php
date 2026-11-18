@@ -8,7 +8,7 @@
         <?php foreach ($r['contexto']['paragrafos'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
       </div>
       <?php if (!empty($r['contexto']['cta']['texto'])): ?>
-        <div class="rg-secao__acao rg-secao__acao--esq" data-reveal><?= btn_wa($r['contexto']['cta']['texto'], ['msg' => $r['contexto']['cta']['whatsapp'] ?? $r['cta']['whatsapp']]) ?></div>
+        <div class="rg-secao__acao rg-secao__acao--esq" data-reveal><?= btn_sms($r['contexto']['cta']['texto'], ['msg' => $r['contexto']['cta']['sms'] ?? $r['cta']['sms']]) ?></div>
       <?php endif; ?>
     </div>
     <figure class="rg-contexto__midia" data-reveal>

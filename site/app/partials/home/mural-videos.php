@@ -17,14 +17,14 @@ if (!empty($t['destaque'])) {
 }
 // Rótulos curtos dos vídeos (o assunto de cada um); fotos com rótulo e object-position (retrato recortado em moldura mais larga).
 $rotulos = [
-    'V1' => 'Serviços em um minuto', 'V2' => 'Extração no sofá', 'V3' => 'Proteção contra líquidos', 'V4' => 'Extração no colchão',
-    'V5' => 'Do início ao acabamento', 'V6' => 'Preparo do equipamento', 'V7' => 'Cadeiras na varanda', 'V8' => 'Sofá retrátil',
-    'V9' => 'Politriz no sofá', 'V10' => 'Raspagem do tecido', 'V11' => 'Extração na chaise', 'V12' => 'Assento de cadeira',
-    'V13' => 'Sofá bege', 'V14' => 'Acabamento com pano', 'V15' => 'Teste da água', 'V16' => 'Enxugando as gotas',
+    'V1' => 'Our services in a minute', 'V2' => 'Couch extraction', 'V3' => 'Liquid protection', 'V4' => 'Mattress extraction',
+    'V5' => 'From start to finish', 'V6' => 'Equipment setup', 'V7' => 'Patio chairs', 'V8' => 'Reclining sofa',
+    'V9' => 'Scrubbing the sofa', 'V10' => 'Brushing the fabric', 'V11' => 'Chaise extraction', 'V12' => 'Chair seat',
+    'V13' => 'Beige sofa', 'V14' => 'Finishing with a cloth', 'V15' => 'Water test', 'V16' => 'Drying the drops',
 ];
 $fotos = [
-    ['F1', 'Higienização de sofá', '50% 55%'], ['F5', 'Persianas e cortinas', '50% 45%'], ['F7', 'Tapetes e carpetes', '50% 50%'],
-    ['F3', 'Sofá com cortina', '50% 60%'], ['F8', 'Sofá capitonê', '50% 50%'], ['F4', 'Chaise', '50% 55%'], ['F11', 'Cadeiras', '50% 55%'],
+    ['F1', 'Carpet cleaning', '50% 55%'], ['F5', 'Upholstery', '50% 45%'], ['F7', 'Area rugs', '50% 50%'],
+    ['F3', 'Staircase', '50% 60%'], ['F8', 'Living room', '50% 50%'], ['F4', 'Bonus room', '50% 55%'], ['F11', 'Stairs', '50% 55%'],
 ];
 // Ordem dos vídeos: primeiro os escolhidos em textos-home, depois os demais (todos os 16 entram).
 $ids = $t['midia'] ?? [];
@@ -72,7 +72,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" 
 
   <div class="mural-videos__fitas mt-10 flex flex-col gap-3 pb-[72px] md:mt-14 md:gap-4 md:pb-[100px]" data-reveal="fade">
     <?php foreach ($fitas as $n => $pecas): ?>
-      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 34 : 38 ?>" tabindex="0" role="group" aria-label="Mural de vídeos e fotos dos atendimentos, fileira <?= $n + 1 ?>">
+      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 34 : 38 ?>" tabindex="0" role="group" aria-label="Videos and photos from our jobs, row <?= $n + 1 ?>">
         <div class="fita__pista">
           <div class="fita__trilho" data-fita-trilho>
             <?php foreach ($pecas as [$tipo, $item]): ?>
@@ -94,7 +94,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" 
                     <span class="avaliacao-card__avatar av-<?= avaliacao_cor($item['nome']) ?>" aria-hidden="true"><?= e($item['iniciais']) ?></span>
                     <span class="mural-peca__quem">
                       <span class="mural-peca__nome"><?= e(avaliacao_nome_exibido($item)) ?> · Google</span>
-                      <span class="mural-peca__estrelas" role="img" aria-label="<?= (int) $item['estrelas'] ?> de 5 estrelas"><?= str_repeat($estrela, (int) $item['estrelas']) ?></span>
+                      <span class="mural-peca__estrelas" role="img" aria-label="<?= (int) $item['estrelas'] ?> out of 5 stars"><?= str_repeat($estrela, (int) $item['estrelas']) ?></span>
                     </span>
                   </div>
                   <blockquote class="mural-peca__citacao"><?= e($item['texto']) ?></blockquote>

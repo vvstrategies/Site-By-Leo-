@@ -24,7 +24,7 @@ return array (
     'hero_botao' => 
     array (
       'texto' => 'Orçar sem custo em Alphaville',
-      'whatsapp' => 'Olá! Vi a página de Alphaville e quero um orçamento de limpeza de sofá. Meu residencial é: ',
+      'sms' => 'Olá! Vi a página de Alphaville e quero um orçamento de limpeza de sofá. Meu residencial é: ',
     ),
     'angulo' => 'Logística de condomínio fechado (portaria, associação, horários) + casa de vidro com sala clara e integrada: sol no tecido, área gourmet, impermeabilização de sofá novo. Venda: "você autoriza uma vez e a equipe chega liberada" + casa inteira num orçamento.',
     'assinatura' => 
@@ -68,7 +68,7 @@ return array (
       'cta' => 
       array (
         'texto' => 'Mandar o nome do meu residencial',
-        'whatsapp' => 'Olá! Quero agendar a limpeza de sofá em Alphaville. Meu residencial (ou condomínio) é: ',
+        'sms' => 'Olá! Quero agendar a limpeza de sofá em Alphaville. Meu residencial (ou condomínio) é: ',
       ),
     ),
     'contexto' => 
@@ -84,7 +84,7 @@ return array (
       'cta' => 
       array (
         'texto' => 'Quero limpar e impermeabilizar',
-        'whatsapp' => 'Olá! Moro em Alphaville e quero orçar a limpeza com impermeabilização do meu sofá.',
+        'sms' => 'Olá! Moro em Alphaville e quero orçar a limpeza com impermeabilização do meu sofá.',
       ),
     ),
     'servicos_h2' => 'Da sala de vidro à área gourmet, cada estofado num pedido só',
@@ -169,7 +169,7 @@ return array (
     array (
       'h2' => 'Receba pelo WhatsApp o orçamento da sua casa em Alphaville',
       'texto' => 'Mande o número do residencial ou o nome do condomínio, as peças e uma foto de cada. A gente responde com o orçamento sem custo, as datas livres e o que a portaria vai precisar.',
-      'whatsapp' => 'Olá! Quero um orçamento de limpeza de sofá em Alphaville. Meu residencial é: ',
+      'sms' => 'Olá! Quero um orçamento de limpeza de sofá em Alphaville. Meu residencial é: ',
       'botao' => 'Quero orçar minha casa em Alphaville',
     ),
     'midia' => 

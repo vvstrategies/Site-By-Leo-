@@ -36,6 +36,6 @@ function db(): ?PDO
             }
         }
     }
-    error_log('[pj] DB indisponível: ' . $e->getMessage());
+    error_log('[bl] DB unavailable: ' . $e->getMessage());
     return $pdo;
 }

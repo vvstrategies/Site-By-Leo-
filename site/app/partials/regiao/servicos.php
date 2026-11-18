@@ -5,8 +5,8 @@ $servicos = data('servicos');
   <div class="wrap">
     <header class="rg-cabeca rg-cabeca--centro" data-reveal>
       <span class="rg-filete" aria-hidden="true"></span>
-      <h2 id="rg-servicos" class="t-h2 text-navy"><?= e($r['servicos_h2'] ?? 'O que mais pedem ' . rg_com_prep($r)) ?></h2>
-      <p><?= e($r['servicos_intro'] ?? 'Serviços da PJ que fazem diferença nessa região. Todos feitos na sua casa.') ?></p>
+      <h2 id="rg-servicos" class="t-h2 text-navy"><?= e($r['servicos_h2'] ?? 'What neighbors ask for most ' . rg_com_prep($r)) ?></h2>
+      <p><?= e($r['servicos_intro'] ?? 'Services that matter most in this area. All done at your home.') ?></p>
     </header>
     <ul class="grade-servicos__grade rg-servicos__grade" data-stagger="0.08">
       <?php foreach ($r['servicos_destaque'] as $d):
@@ -26,7 +26,7 @@ $servicos = data('servicos');
             <span class="grade-servicos__corpo">
               <span class="t-h3 grade-servicos__titulo"><?= e($c['titulo']) ?></span>
               <span class="grade-servicos__frase"><?= e($d['texto'] ?? $c['frase']) ?></span>
-              <span class="grade-servicos__link">Ver o serviço<?= icon('chevron', 'grade-servicos__seta h-[10px] w-[17px]') ?></span>
+              <span class="grade-servicos__link">View service<?= icon('chevron', 'grade-servicos__seta h-[10px] w-[17px]') ?></span>
             </span>
           </a>
         </li>

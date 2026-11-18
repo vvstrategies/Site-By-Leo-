@@ -1,24 +1,25 @@
 <?php
-/** /politica-de-privacidade — LGPD, formulário, WhatsApp e cookies. Dono: P4 (Fase 3).
- *  Controladora: MEI (SITE['razao_social'], CNPJ). Âncoras #finalidades e #cookies usadas pelo formulário e pelo aviso de cookies.
- *  Data de atualização: 16/11/2026 (revisar a cada mudança no site: medição, formulário, novos serviços de terceiros). */
+/** /privacy-policy — formulário, SMS/ligação e cookies (EN-US). Dono: B4.
+ *  RASCUNHO B1a: texto base em inglês; REVISAR com o Leo (razão social, e-mail, prazos de guarda) antes de publicar.
+ *  Âncoras #how-we-use-it e #cookies usadas pelo formulário e pelo aviso de cookies.
+ *  Data de atualização: revisar a cada mudança no site (medição, formulário, novos serviços de terceiros). */
 $page = '';
 $headerTema = 'escuro';
-$atualizacao = '2026-11-16';
+$atualizacao = '2026-11-18';
 $meta = [
-    'title' => 'Política de privacidade',
-    'description' => 'Como a PJ Higienização trata seus dados pessoais no site, no formulário e no WhatsApp, o que são os cookies que usamos e como exercer seus direitos pela LGPD.',
+    'title' => 'Privacy Policy',
+    'description' => 'How BY LEO handles the personal information you share through this website, by text message or by phone, what cookies we use, and how to reach us about your privacy.',
 ];
 $secoes = [
-    'quem-somos' => 'Quem é a controladora',
-    'dados' => 'Dados que coletamos',
-    'finalidades' => 'Para que usamos',
-    'whatsapp' => 'WhatsApp e Instagram',
-    'cookies' => 'Cookies e medição',
-    'compartilhamento' => 'Compartilhamento',
-    'guarda' => 'Guarda e segurança',
-    'direitos' => 'Seus direitos',
-    'contato-lgpd' => 'Contato sobre privacidade',
+    'who-we-are' => 'Who we are',
+    'what-we-collect' => 'What we collect',
+    'how-we-use-it' => 'How we use it',
+    'text-and-calls' => 'Text messages and calls',
+    'cookies' => 'Cookies and analytics',
+    'sharing' => 'Sharing',
+    'retention' => 'Retention and security',
+    'your-choices' => 'Your choices',
+    'contact-privacy' => 'Contact us about privacy',
 ];
 require APP . '/partials/layout-start.php';
 ?>
@@ -27,81 +28,76 @@ require APP . '/partials/layout-start.php';
   <div class="wrap">
     <div class="pg-hero__texto">
       <span class="pg-filete" aria-hidden="true" data-hero-item></span>
-      <p class="t-eyebrow pg-kicker" data-hero-item>Privacidade e LGPD</p>
-      <h1 class="t-h1 text-navy" data-hero-item data-split="lines">Política de <strong class="font-bold">privacidade</strong></h1>
-      <p class="pg-hero__intro" data-hero-item>Aqui explicamos, sem juridiquês, quais dados o site da PJ Higienização recebe, para que usamos e como você controla tudo isso.</p>
-      <p class="t-small mt-4 text-ink/60" data-hero-item>Atualizada em <?= e(data_extenso($atualizacao)) ?>.</p>
+      <p class="t-eyebrow pg-kicker" data-hero-item>Privacy</p>
+      <h1 class="t-h1 text-navy" data-hero-item data-split="lines">Privacy <strong class="font-bold">Policy</strong></h1>
+      <p class="pg-hero__intro" data-hero-item>In plain language: what information this website receives, why we use it, and how you stay in control.</p>
+      <p class="t-small mt-4 text-ink/60" data-hero-item>Last updated <?= e(data_extenso($atualizacao)) ?>.</p>
     </div>
   </div>
 </section>
 
 <section class="pg-secao bg-white" data-light>
   <div class="wrap legal">
-    <nav class="legal__indice" aria-label="Nesta página">
-      <p class="t-eyebrow text-azul">Nesta página</p>
+    <nav class="legal__indice" aria-label="On this page">
+      <p class="t-eyebrow text-azul">On this page</p>
       <ol>
         <?php foreach ($secoes as $id => $rot): ?><li><a href="#<?= $id ?>"><?= e($rot) ?></a></li><?php endforeach; ?>
       </ol>
     </nav>
 
     <article class="legal__texto">
-      <h2 id="quem-somos" class="t-h3">Quem é a controladora</h2>
-      <p>A controladora dos dados tratados neste site é a <strong><?= e(SITE['razao_social']) ?></strong>, microempreendedora individual (MEI), CNPJ <?= e(SITE['cnpj']) ?>, nome fantasia PJ Higienização, com sede na <?= e(SITE['endereco']) ?>. O responsável é <?= e(SITE['responsavel']) ?>.</p>
+      <h2 id="who-we-are" class="t-h3">Who we are</h2>
+      <p>This website is operated by <strong><?= e(SITE['nome_completo']) ?></strong>, a carpet and upholstery cleaning service in <?= e(SITE['area']) ?>. The person responsible for your information is <?= e(SITE['responsavel']) ?> (Leo).</p>
 
-      <h2 id="dados" class="t-h3">Dados que coletamos</h2>
-      <p>Coletamos o mínimo necessário, e só quando você nos envia ou quando o navegador informa.</p>
+      <h2 id="what-we-collect" class="t-h3">What we collect</h2>
+      <p>We collect only what we need, and only when you send it to us or your browser provides it.</p>
       <ul>
-        <li><strong>Formulário de contato:</strong> nome, e-mail (opcional), telefone (opcional), assunto, a mensagem que você escrever e a confirmação de que concorda com esta política.</li>
-        <li><strong>Segurança do formulário:</strong> um código criado a partir do seu endereço de IP (o IP em si não é guardado) e o tipo de navegador, usados para barrar envios automáticos e abusos.</li>
-        <li><strong>Cookies e dados do navegador:</strong> descritos na seção de cookies abaixo.</li>
-        <li><strong>WhatsApp:</strong> se você nos chamar por lá, recebemos o seu número e o que escrever. Veja a seção sobre WhatsApp.</li>
+        <li><strong>Contact form:</strong> your name, email (optional), phone number (optional), the topic you pick, your message, and your confirmation that you agree to be contacted.</li>
+        <li><strong>Form security:</strong> a code created from your IP address (we do not store the IP address itself) and your browser type, used to block automated spam.</li>
+        <li><strong>Text messages and calls:</strong> if you text or call Leo, we receive your phone number and whatever you choose to send, such as photos of the carpet or furniture.</li>
+        <li><strong>Cookies and browser data:</strong> described in the cookies section below.</li>
       </ul>
-      <p>Não pedimos dados sensíveis, como saúde, religião ou documentos. Se algo assim for mencionado em uma mensagem, será usado apenas para entender o seu pedido.</p>
+      <p>We do not ask for sensitive information such as financial account numbers, health details or government IDs.</p>
 
-      <h2 id="finalidades" class="t-h3">Para que usamos</h2>
-      <p>Usamos seus dados apenas para:</p>
+      <h2 id="how-we-use-it" class="t-h3">How we use it</h2>
       <ul>
-        <li>responder ao seu contato e enviar o orçamento que você pediu (base legal: consentimento e procedimentos preliminares a um contrato);</li>
-        <li>combinar e realizar o serviço, se você o contratar (execução de contrato);</li>
-        <li>proteger o formulário contra spam e uso indevido (legítimo interesse);</li>
-        <li>entender, de forma agregada, como o site é usado e melhorá-lo, por meio da medição de audiência, que vem ativada e pode ser desligada por você a qualquer momento (veja a seção de cookies);</li>
-        <li>cumprir obrigações legais, como as fiscais, quando houver um serviço contratado.</li>
+        <li>to reply to you and prepare the quote you asked for;</li>
+        <li>to schedule and perform the cleaning, if you hire us;</li>
+        <li>to protect the form from spam and misuse;</li>
+        <li>to understand, in aggregate, how the website is used so we can improve it.</li>
       </ul>
-      <p>Não vendemos seus dados e não os usamos para enviar propaganda que você não pediu.</p>
+      <p>We do not sell your personal information, and we do not use it to send marketing you did not ask for.</p>
 
-      <h2 id="whatsapp" class="t-h3">WhatsApp e Instagram</h2>
-      <p>Os botões do site abrem uma conversa no WhatsApp (<?= e(SITE['whatsapp_label']) ?>) e há um link para o Instagram da PJ (<?= e(SITE['instagram_label']) ?>). Ao clicar, você sai do nosso site e passa a seguir os termos e a política de privacidade da Meta, dona dessas plataformas. As conversas no WhatsApp ficam no aparelho de quem atende e são usadas só para o atendimento.</p>
+      <h2 id="text-and-calls" class="t-h3">Text messages and calls</h2>
+      <p>The buttons on this site open a text message or a phone call to <?= e(SITE['telefone_label']) ?>. When you tap one, your phone's messaging or calling app takes over, and your carrier's terms apply. We use your number only to answer you and to coordinate your appointment. Message and data rates may apply. To stop receiving texts from us, reply STOP or tell Leo.</p>
 
-      <h2 id="cookies" class="t-h3">Cookies e medição</h2>
-      <p>Cookies são pequenos arquivos guardados no seu navegador. Usamos:</p>
+      <h2 id="cookies" class="t-h3">Cookies and analytics</h2>
+      <p>Cookies are small files stored in your browser. We use:</p>
       <ul>
-        <li><strong>Necessários (sempre ativos):</strong> o cookie de sessão <code>pj_sess</code>, que protege o formulário contra envios forjados, e o <code>pj_consent</code>, que guarda a sua escolha no aviso de cookies. Sem eles o formulário não funciona direito.</li>
-        <li><strong>Preferências:</strong> o modo de leitura ampliada e a transição entre páginas ficam salvos no próprio navegador (armazenamento local), sem sair do seu aparelho.</li>
-        <li><strong>Medição de audiência:</strong> quando o site tem a medição configurada, ela <strong>vem ativada por padrão</strong>: usamos o Google Analytics e o Google Tag Manager para contar visitas, páginas vistas e origem do acesso, de forma agregada. Esses serviços do Google gravam cookies próprios e podem tratar dados fora do Brasil. Se o site passar a usar também ferramentas de anúncios do Google (como remarketing), elas seguirão a mesma escolha que você fizer no aviso de cookies e serão descritas aqui.</li>
+        <li><strong>Necessary (always on):</strong> a session cookie (<code>bl_sess</code>) that protects the contact form from forged submissions, and <code>bl_consent</code>, which remembers your choice in the cookie notice.</li>
+        <li><strong>Preferences:</strong> the large-text display option and the page transition setting are saved in your browser's local storage and never leave your device.</li>
+        <li><strong>Analytics:</strong> when analytics is configured for the site, we use Google Analytics and Google Tag Manager to count visits, pages viewed and traffic sources in aggregate. Google sets its own cookies for this.</li>
       </ul>
-      <p>Você pode desligar a medição em <strong>Configurações</strong>, no aviso de cookies que aparece na primeira visita, ou depois, em <strong>Preferências de cookies</strong>, no rodapé do site. Quem ignora o aviso continua sendo medido; quem recusa deixa de receber os scripts de medição nas páginas seguintes, e a escolha vale por 12 meses. Recusar não impede o uso do site. Também é possível apagar ou bloquear cookies nas configurações do navegador.</p>
+      <p>You can turn analytics off under <strong>Settings</strong> in the cookie notice that appears on your first visit, or later under <strong>Cookie preferences</strong> in the footer.</p>
 
-      <h2 id="compartilhamento" class="t-h3">Compartilhamento</h2>
-      <p>Seus dados podem ser acessados por prestadores que mantêm o site no ar (hospedagem e envio de e-mail), pelo Google (quando a medição estiver configurada) e pela Meta (se você usar o WhatsApp ou o Instagram). Também podemos informar dados a autoridades quando a lei exigir. Fora isso, não repassamos suas informações.</p>
+      <h2 id="sharing" class="t-h3">Sharing</h2>
+      <p>Your information may be handled by the providers that keep this website running (hosting and email delivery) and by Google, when analytics is on. We may also disclose information when the law requires it. Other than that, we do not share your information with anyone.</p>
 
-      <h2 id="guarda" class="t-h3">Guarda e segurança</h2>
-      <p>Guardamos as mensagens do formulário pelo tempo necessário para atender o seu pedido e para cumprir obrigações legais. Depois, apagamos ou anonimizamos. Você pode pedir a exclusão antes disso. Usamos conexão segura (HTTPS), proteção contra envios forjados e acesso restrito aos dados. Nenhum sistema é totalmente imune: se houver um incidente que afete seus dados, avisaremos você e a Autoridade Nacional de Proteção de Dados (ANPD), como a lei determina.</p>
+      <h2 id="retention" class="t-h3">Retention and security</h2>
+      <p>We keep form messages for as long as needed to handle your request and to meet legal obligations, then delete them. You can ask us to delete them sooner. The site uses a secure connection (HTTPS), protection against forged submissions and restricted access to the data. No system is completely secure, but we work to protect yours.</p>
 
-      <h2 id="direitos" class="t-h3">Seus direitos</h2>
-      <p>A Lei Geral de Proteção de Dados (Lei 13.709/2018) garante que você pode, a qualquer momento:</p>
+      <h2 id="your-choices" class="t-h3">Your choices</h2>
+      <p>You can ask us at any time to:</p>
       <ul>
-        <li>confirmar se tratamos seus dados e ter acesso a eles;</li>
-        <li>corrigir dados incompletos, inexatos ou desatualizados;</li>
-        <li>pedir anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desacordo com a lei;</li>
-        <li>pedir a portabilidade dos dados;</li>
-        <li>saber com quem os compartilhamos;</li>
-        <li>revogar o consentimento e pedir a eliminação dos dados tratados com base nele;</li>
-        <li>reclamar à ANPD (<a href="https://www.gov.br/anpd" target="_blank" rel="noopener">gov.br/anpd</a>).</li>
+        <li>tell you what personal information we hold about you;</li>
+        <li>correct information that is wrong or out of date;</li>
+        <li>delete your information;</li>
+        <li>stop contacting you.</li>
       </ul>
 
-      <h2 id="contato-lgpd" class="t-h3">Contato sobre privacidade</h2>
-      <p>Para exercer qualquer direito ou tirar dúvidas, fale com <?= e(SITE['responsavel']) ?> pelo <a href="<?= e(wa('Olá! Tenho uma dúvida sobre privacidade e meus dados.')) ?>" target="_blank" rel="noopener">WhatsApp <?= e(SITE['whatsapp_label']) ?></a> ou pelo <a href="/contato#formulario">formulário de contato</a>. Respondemos de segunda a sábado, das 8h às 19h. Podemos pedir uma confirmação de identidade antes de atender o pedido, para proteger você.</p>
-      <p class="legal__nota">Esta política pode mudar quando o site ou a lei mudarem. A data da última atualização fica sempre no topo da página. Atualizada em <?= e(data_extenso($atualizacao)) ?>.</p>
+      <h2 id="contact-privacy" class="t-h3">Contact us about privacy</h2>
+      <p>To make a request or ask a question, text or call <?= e(SITE['responsavel_curto']) ?> at <a href="<?= e(sms('Hi Leo! I have a question about privacy and my information.')) ?>"><?= e(SITE['telefone_label']) ?></a>, or use the <a href="/contact#form">contact form</a>.</p>
+      <p class="legal__nota">This policy may change when the website or the law changes. The date of the latest update is always shown at the top of the page. Last updated <?= e(data_extenso($atualizacao)) ?>.</p>
     </article>
   </div>
 </section>

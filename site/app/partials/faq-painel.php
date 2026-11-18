@@ -9,11 +9,11 @@
  *   $faq_itens  (obrigatória)  lista de ['pergunta' => string, 'resposta' => string] (texto puro; escapado aqui)
  *   $faq_id     (padrão 'faq') id da <section> e prefixo dos ids internos; único por instância na página
  *   $faq_kicker (padrão '')    sobretítulo (eyebrow)
- *   $faq_h2     (padrão 'Perguntas frequentes') HTML do título JÁ escapado (aceita <strong class="font-bold text-azul">)
+ *   $faq_h2     (padrão 'Frequently asked questions') HTML do título JÁ escapado (aceita <strong class="font-bold text-azul">)
  *   $faq_texto  (padrão '')    parágrafo sob o título (só mobile; no desktop o texto do rodapé do painel o substitui)
- *   $faq_wa_msg (padrão mensagem padrão do site) mensagem do WhatsApp; $faq_wa_texto (padrão 'Perguntar no WhatsApp')
- *   $faq_rodape_titulo (padrão 'Ainda com dúvida?'), $faq_rodape_texto (padrão '') frase sob o título do rodapé do painel
- *   $faq_selo   (padrão true)  selo "5,0 no Google · 52 avaliações" (dados de SITE)
+ *   $faq_sms_msg (padrão mensagem padrão do site) mensagem do SMS; $faq_sms_texto (padrão SITE['cta_sms'])
+ *   $faq_rodape_titulo (padrão 'Still have a question?'), $faq_rodape_texto (padrão '') frase sob o título do rodapé do painel
+ *   $faq_selo   (padrão false) selo "5.0 on Google · N reviews" (só liga depois que o Leo confirmar a nota)
  *   $faq_schema (padrão false) emite JSON-LD FAQPage destas perguntas (use em UMA só instância por página)
  */
 $faq_itens = $faq_itens ?? [];
@@ -22,13 +22,13 @@ if (!$faq_itens) {
 }
 $faq_id = $faq_id ?? 'faq';
 $faq_kicker = $faq_kicker ?? '';
-$faq_h2 = $faq_h2 ?? 'Perguntas frequentes';
+$faq_h2 = $faq_h2 ?? 'Frequently asked questions';
 $faq_texto = $faq_texto ?? '';
-$faq_wa_msg = $faq_wa_msg ?? SITE['mensagem_wa'];
-$faq_wa_texto = $faq_wa_texto ?? 'Perguntar no WhatsApp';
-$faq_rodape_titulo = $faq_rodape_titulo ?? 'Ainda com dúvida?';
+$faq_sms_msg = $faq_sms_msg ?? SITE['mensagem_sms'];
+$faq_sms_texto = $faq_sms_texto ?? SITE['cta_sms'];
+$faq_rodape_titulo = $faq_rodape_titulo ?? 'Still have a question?';
 $faq_rodape_texto = $faq_rodape_texto ?? '';
-$faq_selo = $faq_selo ?? true;
+$faq_selo = $faq_selo ?? false;
 $faq_schema = $faq_schema ?? false;
 $ld = [
     '@context' => 'https://schema.org',
@@ -75,13 +75,13 @@ $ld = [
           <?php endforeach; ?>
         </div>
         <div class="faq__rodape">
-          <?php if ($faq_selo): ?><p class="faq__prova"><span class="faq__estrelas" aria-hidden="true"><?php for ($k = 0; $k < 5; $k++): ?><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><?php endfor; ?></span><span><strong><?= e(SITE['nota_google']) ?> no Google</strong> · <?= (int) SITE['total_avaliacoes'] ?> avaliações</span></p><?php endif; ?>
+          <?php if ($faq_selo): ?><p class="faq__prova"><span class="faq__estrelas" aria-hidden="true"><?php for ($k = 0; $k < 5; $k++): ?><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><?php endfor; ?></span><span><strong><?= e(SITE['nota_google']) ?> on Google</strong> · <?= (int) SITE['total_avaliacoes'] ?> reviews</span></p><?php endif; ?>
           <p class="t-h3 text-navy"><?= e($faq_rodape_titulo) ?></p>
           <?php if ($faq_rodape_texto !== ''): ?><p class="mt-2 text-ink/72"><?= e($faq_rodape_texto) ?></p><?php endif; ?>
-          <div class="mt-5"><?= btn_wa($faq_wa_texto, ['msg' => $faq_wa_msg]) ?></div>
+          <div class="mt-5"><?= btn_sms($faq_sms_texto, ['msg' => $faq_sms_msg]) ?></div>
         </div>
       </div>
-      <div class="mt-8 flex justify-center lg:hidden" data-reveal><?= btn_wa($faq_wa_texto, ['msg' => $faq_wa_msg]) ?></div>
+      <div class="mt-8 flex justify-center lg:hidden" data-reveal><?= btn_sms($faq_sms_texto, ['msg' => $faq_sms_msg]) ?></div>
     </div>
   </div>
   <?php if ($faq_schema): ?><script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script><?php endif; ?>

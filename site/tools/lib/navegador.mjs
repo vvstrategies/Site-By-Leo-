@@ -43,11 +43,11 @@ export async function novoContexto(browser, largura, base) {
   });
   // Esconde o aviso de cookies nos prints (escolha já salva).
   const url = new URL(base);
-  await ctx.addCookies(['pj_consent'].map((name) => ({ name, value: 'v1.a1', domain: url.hostname, path: '/' })));
+  await ctx.addCookies(['bl_consent'].map((name) => ({ name, value: 'v1.a1', domain: url.hostname, path: '/' })));
   return ctx;
 }
 
-/** Desfaz a conversão de caminho do Git Bash (MSYS): "/sobre" vira "C:/Program Files/Git/sobre". */
+/** Desfaz a conversão de caminho do Git Bash (MSYS): "/about" vira "C:/Program Files/Git/about". */
 export function normalizarRota(rota) {
   return String(rota).replace(/\\/g, '/').replace(/^[A-Za-z]:\/.*?\/Git(?=\/|$)/i, '') || '/';
 }
@@ -102,7 +102,7 @@ export async function esperarImagens(page, timeout = 15000) {
     .catch(() => {});
 }
 
-/** Nome de arquivo seguro a partir da rota: "/" → "home", "/servicos/x" → "servicos-x". */
+/** Nome de arquivo seguro a partir da rota: "/" → "home", "/services/x" → "services-x". */
 export function slugRota(rota) {
   let r = normalizarRota(rota).replace(/^https?:\/\/[^/]+/, '');
   const [p, q] = r.split('?');

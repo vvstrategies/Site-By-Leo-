@@ -3,8 +3,8 @@
  *
  * Contrato (genérico, qualquer seção):
  *   <video data-video-preguicoso muted playsinline loop preload="none"
- *          poster="/assets/video/pj/xx-poster.webp"
- *          data-src="/assets/video/pj/xx.mp4"></video>
+ *          poster="/assets/video/home/xx-poster.webp"
+ *          data-src="/assets/video/home/xx.mp4"></video>
  *
  * Comportamento:
  *  - O src só é atribuído quando o vídeo chega perto da tela (IntersectionObserver, margem 200px);

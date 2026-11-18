@@ -23,16 +23,16 @@ if (!function_exists('rg_img')) {
         return preg_replace('/' . preg_quote(e($nome), '/') . '([,.;:!?]?)/u', '<span class="whitespace-nowrap"><strong class="font-bold">' . e($nome) . '</strong>$1</span>', $h, 1);
     }
 
-    /** Preposição + nome: "na Lapa". */
+    /** Preposição + nome: "in Orlando". */
     function rg_com_prep(array $r): string
     {
         return $r['prep'] . ' ' . $r['nome'];
     }
 
-    /** "de/da/do + nome" a partir da preposição "em/na/no". */
+    /** "<nome>" com a preposição de proximidade em inglês: "Orlando" (usado após "near"). */
     function rg_de(array $r): string
     {
-        return strtr($r['prep'], ['em' => 'de', 'na' => 'da', 'no' => 'do']) . ' ' . $r['nome'];
+        return $r['nome'];
     }
 
     /** Mapa nome => slug das regiões, para linkar bairros próximos que têm página. */

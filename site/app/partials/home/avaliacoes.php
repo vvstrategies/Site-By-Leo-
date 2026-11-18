@@ -32,7 +32,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
 
   <div class="avaliacoes__fitas mt-10 flex flex-col gap-3 md:mt-14 md:gap-4" data-reveal="fade">
     <?php foreach ($fitas as $n => $itens): ?>
-      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 32 : 36 ?>" tabindex="0" role="group" aria-label="Avaliações de clientes no Google, fileira <?= $n + 1 ?>">
+      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 32 : 36 ?>" tabindex="0" role="group" aria-label="Customer reviews on Google, row <?= $n + 1 ?>">
         <div class="fita__pista">
           <div class="fita__trilho" data-fita-trilho>
             <?php foreach ($itens as $k => $a): ?>
@@ -42,7 +42,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
                   <span class="avaliacao-card__nome"><?= e(avaliacao_nome_exibido($a)) ?></span>
                 </header>
                 <div class="avaliacao-card__meta">
-                  <span class="avaliacao-card__estrelas" role="img" aria-label="<?= (int) $a['estrelas'] ?> de 5 estrelas"><?= str_repeat($estrela, (int) $a['estrelas']) ?></span>
+                  <span class="avaliacao-card__estrelas" role="img" aria-label="<?= (int) $a['estrelas'] ?> out of 5 stars"><?= str_repeat($estrela, (int) $a['estrelas']) ?></span>
                   <span class="avaliacao-card__data"><?= e($a['mesAno']) ?></span>
                 </div>
                 <p class="avaliacao-card__texto"><?= e($a['texto']) ?></p>
@@ -56,7 +56,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
 
   <div class="wrap pb-[72px] pt-10 text-center md:pb-[100px]" data-reveal>
     <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
-      <?php if (!empty($t['cta'])): ?><?= btn_wa($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?><?php endif; ?>
+      <?php if (!empty($t['cta'])): ?><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?><?php endif; ?>
       <?= btn($t['botao']['texto'], $t['botao']['href'], ['external' => true, 'tipo' => 'primario', 'class' => '!bg-transparent !text-azul border border-azul hover:!bg-azul-50']) ?>
     </div>
   </div>

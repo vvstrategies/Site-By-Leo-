@@ -41,7 +41,7 @@ $pos = '50% 40%';
 
   <div class="galeria-antes-depois__fitas mt-10 flex flex-col gap-6 md:mt-14 md:gap-8" data-reveal="fade">
     <?php foreach ($fitas as $n => $ids): ?>
-      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 30 : 34 ?>" tabindex="0" role="group" aria-label="Galeria de antes e depois, fileira <?= $n + 1 ?>">
+      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 30 : 34 ?>" tabindex="0" role="group" aria-label="Before and after gallery, row <?= $n + 1 ?>">
         <div class="fita__pista">
           <div class="fita__trilho" data-fita-trilho>
             <?php foreach ($ids as $i => $id): if (!isset($pares[$id])) { continue; } $p = $pares[$id]; ?>
@@ -66,7 +66,7 @@ $pos = '50% 40%';
   </div>
 
   <?php if (!empty($t['cta'])): ?>
-    <div class="wrap pt-10 text-center md:pt-12" data-reveal><?= btn_wa($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?></div>
+    <div class="wrap pt-10 text-center md:pt-12" data-reveal><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?></div>
   <?php endif; ?>
   <?php if (!empty($t['nota'])): ?>
     <p class="wrap pt-6 text-center text-[13px] leading-5 text-ink/65 pb-8 md:pb-12"><?= e($t['nota']) ?></p>

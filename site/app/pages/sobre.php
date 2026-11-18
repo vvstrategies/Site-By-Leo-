@@ -21,8 +21,8 @@ require APP . '/partials/layout-start.php';
       <h1 class="t-h1 text-navy" data-hero-item data-split="lines"><?= $t['titulo'] ?></h1>
       <p class="pg-hero__intro" data-hero-item><?= e($t['intro']) ?></p>
       <div class="mt-8 flex flex-wrap gap-4 max-lg:justify-center" data-hero-item>
-        <?= btn_wa($t['botao']['texto'] ?? 'Pedir orçamento', ['msg' => $t['botao']['mensagem'] ?? SITE['mensagem_wa']]) ?>
-        <?= btn('Como trabalhamos', '/como-trabalhamos', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
+        <?= btn_sms($t['botao']['texto'] ?? SITE['cta_sms'], ['msg' => $t['botao']['mensagem'] ?? SITE['mensagem_sms']]) ?>
+        <?= btn('Como trabalhamos', '/how-we-work', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
       </div>
     </div>
     <?php if ($f1): ?>
@@ -79,7 +79,7 @@ require APP . '/partials/layout-start.php';
         <div class="pg-card pg-card--cta">
           <h3 class="t-h3"><?= e($mc['titulo']) ?></h3>
           <p><?= e($mc['texto']) ?></p>
-          <div class="mt-5 flex justify-center"><?= btn_wa($mc['botao'], ['tipo' => 'claro', 'msg' => $mc['mensagem']]) ?></div>
+          <div class="mt-5 flex justify-center"><?= btn_sms($mc['botao'], ['tipo' => 'claro', 'msg' => $mc['mensagem']]) ?></div>
         </div>
       </li>
     </ol>
@@ -121,7 +121,7 @@ require APP . '/partials/layout-start.php';
         <?php foreach ($t['equipe']['citacoes'] as $c): ?>
           <figure class="sobre-citacao">
             <blockquote>“<?= e($c['texto']) ?>”</blockquote>
-            <figcaption class="t-small">— <?= e($c['nome']) ?>, avaliação no Google</figcaption>
+            <figcaption class="t-small">— <?= e($c['nome']) ?>, Google review</figcaption>
           </figure>
         <?php endforeach; ?>
       </div>
@@ -134,7 +134,7 @@ require APP . '/partials/layout-start.php';
   <div class="wrap pg-secao">
     <h2 class="t-h2"><?= e($t['cta']['titulo']) ?></h2>
     <p><?= e($t['cta']['texto']) ?></p>
-    <div class="mt-8 flex justify-center"><?= btn_wa($t['cta']['botao'] ?? 'Pedir orçamento', ['tipo' => 'claro', 'msg' => $t['cta']['mensagem'] ?? SITE['mensagem_wa']]) ?></div>
+    <div class="mt-8 flex justify-center"><?= btn_sms($t['cta']['botao'] ?? SITE['cta_sms'], ['tipo' => 'claro', 'msg' => $t['cta']['mensagem'] ?? SITE['mensagem_sms']]) ?></div>
   </div>
 </section>
 

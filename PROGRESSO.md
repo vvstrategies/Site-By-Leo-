@@ -21,6 +21,8 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 
 **18/11 — Coleta Mint concluída** (`_handoff/dados/mint.md`, foto do Leo em `_handoff/dados/leo-about-mint.jpg`; FICHA atualizada; sem tela de senha). B1-mídia (Haiku) em andamento; depois B1a/B1b.
 
+**18/11 — B1a concluído** (fundação EN, tokens, logos, rotas, SMS/ligação; relatório `_handoff/entregas/B1a.md`). Próximo: B1b (header + hero, 2 variantes) com servidor e watchers.
+
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
 

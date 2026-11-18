@@ -65,7 +65,7 @@ if (!function_exists('sv_midia')) {
         }
         if (!empty($b['link']['href'])) { $h .= '<p class="sv-link"><a href="' . e($b['link']['href']) . '">' . e($b['link']['texto'] ?? 'Saiba mais') . sv_ico('seta') . '</a></p>'; }
         if (!empty($b['cta']['texto'])) {
-            $h .= '<div class="sv-cta-bloco">' . btn_wa($b['cta']['texto'], ['msg' => $b['cta']['mensagem'] ?? SITE['mensagem_wa']]) . '</div>';
+            $h .= '<div class="sv-cta-bloco">' . btn_sms($b['cta']['texto'], ['msg' => $b['cta']['mensagem'] ?? SITE['mensagem_sms']]) . '</div>';
         }
         return $h === '' ? '' : '<div class="sv-rodape" data-reveal>' . $h . '</div>';
     }

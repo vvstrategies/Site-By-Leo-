@@ -7,7 +7,7 @@ $t = data('textos-home')['faq'] ?? [];
 if (empty($t['perguntas'])) {
     return;
 }
-$titulo = $t['titulo'] ?? 'Perguntas frequentes';
+$titulo = $t['titulo'] ?? 'Frequently asked questions';
 $dest = $t['destaque'] ?? '';
 $h2 = e($titulo);
 if ($dest !== '' && str_contains($titulo, $dest)) {
@@ -18,9 +18,9 @@ partial('faq-painel', [
     'faq_kicker' => $t['kicker'] ?? '',
     'faq_h2' => $h2,
     'faq_texto' => $t['texto'] ?? '',
-    'faq_rodape_texto' => trim((string) preg_replace('/^Não achou a sua\?\s*/u', '', $t['texto'] ?? '')),
+    'faq_rodape_texto' => trim((string) preg_replace('/^Did not find yours\?\s*/u', '', $t['texto'] ?? '')),
     'faq_itens' => $t['perguntas'],
-    'faq_wa_texto' => $t['botao']['texto'] ?? 'Perguntar no WhatsApp',
-    'faq_wa_msg' => $t['botao']['mensagem'] ?? 'Olá! Tenho uma dúvida sobre a higienização.',
+    'faq_sms_texto' => $t['botao']['texto'] ?? SITE['cta_sms'],
+    'faq_sms_msg' => $t['botao']['mensagem'] ?? 'Hi Leo! I have a question about cleaning.',
     'faq_schema' => true,
 ]);

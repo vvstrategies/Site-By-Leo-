@@ -36,7 +36,7 @@ $icones = [
       <h2 class="t-h2 <?= !empty($t['kicker']) ? 'mt-3' : '' ?>" data-reveal="lines"><?= $titulo ?></h2>
       <p class="mt-6 max-w-[580px] text-white/90" data-reveal><?= e($t['texto']) ?></p>
       <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap lg:items-start" data-reveal>
-        <?php $cta = $t['cta'] ?? null; if ($cta): ?><?= btn_wa($cta['texto'], ['msg' => $cta['mensagem'] ?? '', 'tipo' => 'claro']) ?><?php endif; ?>
+        <?php $cta = $t['cta'] ?? null; if ($cta): ?><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '', 'tipo' => 'claro']) ?><?php endif; ?>
         <?= btn($t['botao']['texto'], $t['botao']['href'], ['tipo' => $cta ? 'secundario' : 'primario']) ?>
       </div>
     </div>

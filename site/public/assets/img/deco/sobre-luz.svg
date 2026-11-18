@@ -9,8 +9,8 @@
 <feGaussianBlur stdDeviation="32.5" result="effect1_foregroundBlur_0_231"/>
 </filter>
 <radialGradient id="paint0_radial_0_231" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(579 91) scale(514 26)">
-<stop stop-color="#3D7FE6"/>
-<stop offset="1" stop-color="#3D7FE6" stop-opacity="0"/>
+<stop stop-color="#C9AA5C"/>
+<stop offset="1" stop-color="#C9AA5C" stop-opacity="0"/>
 </radialGradient>
 </defs>
 </svg>

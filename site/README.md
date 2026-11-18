@@ -1,33 +1,30 @@
-# PJ Higienização: site público
+# BY LEO: site público (Carpet & Upholstery Care, Orlando/FL)
 
 PHP 8 + Tailwind 4 (compilado) + GSAP/ScrollTrigger + Lenis. Sem framework, sem banco obrigatório.
-Base: cópia enxuta do site da Riveliny (`PJ/export`, que fica intacto como referência).
+Site em **inglês americano**; canais **só SMS e ligação** (nunca WhatsApp). Marca: `../cliente/MARCA.md`.
 
 ## Rodar localmente (Windows)
+Ver `../docs/ambiente.md` (o orquestrador sobe servidor e watchers; subagentes não).
 ```powershell
 npm install                     # só na primeira vez
 npx playwright install chromium # só na primeira vez (scripts de verificação)
 npm run build                   # gera public/assets/dist (CSS e JS)
 npm run serve                   # http://localhost:8080 (precisa do php no PATH)
 ```
-Durante o desenvolvimento: `npm run watch:css` e `npm run watch:js` em terminais separados.
-Prévia mobile (390px): http://localhost:8080/dev-mobile.html?u=/sobre (não vai para produção).
-Verificação visual e gate de qualidade: ver `tools/LEIA-ME.md`.
+Verificação visual e gate de qualidade: `tools/LEIA-ME.md`.
 
 ## Estrutura
-- `public/` — raiz web (`index.php` = roteador + sitemap/robots, `.htaccess`, assets, `assets/dist` compilado).
-- `app/bootstrap.php` — dados da PJ (`SITE`), menu (`NAV`). `app/rotas.php` — lista central de rotas (sitemap).
-- `app/pages/` — uma página por rota (`servico.php` e `regiao.php` são as rotas dinâmicas).
+- `public/` — raiz web (`index.php` = roteador + 301 + sitemap/robots, `.htaccess`, assets, `assets/dist` compilado).
+- `app/bootstrap.php` — dados da empresa (`SITE`), menu (`NAV`). `app/rotas.php` — lista central de rotas (sitemap).
+- `app/pages/` — uma página por rota (nomes de arquivo internos em português; `servico.php` e `regiao.php` são as dinâmicas).
 - `app/partials/` — header, rodapé, layout; `app/partials/home/<secao>.php` — uma por seção da home.
-- `app/data/` — `servicos.php`, `regioes.php`, `avaliacoes.php`, `midia.php` (manifesto das fotos/vídeos).
-- `app/helpers.php` — `img()`, `btn()`, `btn_wa()`, `icon()`, `wa()`, `data()`, `midia()`, `secao()`, `schema_negocio()`.
-- `assets/src/css/app.css` — tokens (cores da PJ); `components.css`; `secoes/<secao>.css`; `pages/*.css`.
+- `app/data/` — `servicos.php`, `regioes.php`, `avaliacoes.php`, `midia.php` (manifesto: `fotos` F01–F21, `videos` V01–V22), textos.
+- `app/helpers.php` — `img()`, `btn()`, `btn_sms()`, `btn_tel()`, `icon()`, `sms()`, `tel()`, `data()`, `midia()`, `secao()`, `schema_negocio()`.
+- `assets/src/css/app.css` — tokens (preto + dourado `#C9AA5C`, Playfair Display + Montserrat); `components.css`; `secoes/`; `pages/`.
 - `assets/src/js/app.js` — animações por atributo (`data-reveal`, `data-marquee`...); `modulos/*.js` por seção.
 - `app/lib/contato.php` + `database/schema.sql` — formulário de contato (MySQL opcional; sem banco grava em `storage/contato/`).
 
-## Rotas
-`/`, `/servicos`, `/servicos/<slug>` (6), `/areas-atendidas`, `/limpeza-de-sofa-<regiao>` (11), `/sobre`,
-`/como-trabalhamos`, `/contato`, `/politica-de-privacidade`, 404. Tudo no `/sitemap.xml`.
-
-## Publicação
-O domínio deve apontar para `public/`. Copie `.env.example` para `.env` (`APP_URL`, `APP_NOINDEX=0` em produção).
+## Rotas (URLs em inglês)
+`/`, `/services`, `/services/<slug>` (6), `/service-areas`, `/carpet-cleaning-<city>` (6), `/about`, `/how-we-work`,
+`/contact`, `/privacy-policy`, 404. 301 dos slugs antigos da Mint (`/carpetcleaningfl` etc.) em `public/index.php`.
+Tudo no `/sitemap.xml`. `.env` com `APP_NOINDEX=1` em teste.

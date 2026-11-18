@@ -9,14 +9,14 @@
  *   'titulo'        => string  H1
  *   'intro'         => [string, ...]  parágrafos do topo
  *   'beneficios'    => [string, string, string]  OPCIONAL (novo): 3 benefícios curtos com marcador, abaixo da intro (como nas regiões).
- *   'hero_botao'    => ['texto' => string, 'whatsapp' => string]  OPCIONAL (novo): botão principal da hero. Sem ele, usa cta.whatsapp.
+ *   'hero_botao'    => ['texto' => string, 'sms' => string]  OPCIONAL (novo): botão principal da hero. Sem ele, usa cta.whatsapp.
  *   'como_funciona' => ['h2' => string, 'intro' => string, 'passos' => [['titulo' => string, 'texto' => string], ...]]
  *   'regioes'       => ['h2' => string, 'intro' => string, 'linhas' => [slug => string]]  uma linha por região
  *                      (slugs de app/data/regioes.php; o template monta o link com url_regiao($slug) e o nome de lá)
  *   'demais'        => ['h2' => string, 'paragrafos' => [string, ...], 'cidades' => [string, ...], 'bairros_sp' => [string, ...]]
  *   'faq'           => ['h2' => string, 'itens' => [['pergunta' => string, 'resposta' => string], ...]]  OPCIONAL (novo):
  *                      objeções gerais de atendimento (visível + FAQPage no JSON-LD). Fica antes do CTA final.
- *   'cta'           => ['h2' => string, 'texto' => string, 'whatsapp' => string, 'botao' => string (OPCIONAL, novo)]
+ *   'cta'           => ['h2' => string, 'texto' => string, 'sms' => string, 'botao' => string (OPCIONAL, novo)]
  * SÓ FATOS REAIS. Números da PJ permitidos: 5,0 no Google, 52 avaliações, desde 2020.
  * Barueri, Alphaville, Santana de Parnaíba e Granja Viana são cidades vizinhas, nunca "Zona Oeste".
  */
@@ -36,7 +36,7 @@ return [
         'Portaria e elevador combinados com antecedência',
         'Nota 5,0 no Google, nas 52 avaliações de clientes',
     ],
-    'hero_botao' => ['texto' => 'Atendem o meu endereço?', 'whatsapp' => 'Olá! Vi as áreas atendidas no site. Vocês atendem o meu endereço? Meu CEP é: '],
+    'hero_botao' => ['texto' => 'Atendem o meu endereço?', 'sms' => 'Olá! Vi as áreas atendidas no site. Vocês atendem o meu endereço? Meu CEP é: '],
     'como_funciona' => [
         'h2' => 'Do WhatsApp à sala em ordem, em quatro passos',
         'intro' => 'Tudo é combinado antes, para a visita render e ninguém ser pego de surpresa no dia.',
@@ -87,7 +87,7 @@ return [
     'cta' => [
         'h2' => 'Mande as fotos das peças e receba o orçamento sem custo',
         'texto' => 'Diga o bairro e o que quer limpar. Respondemos no horário de atendimento, de segunda a sábado, com o valor e os dias disponíveis. As 52 avaliações no Google dão nota 5,0 à PJ. WhatsApp (11) 99402-4408.',
-        'whatsapp' => 'Olá! Vi as áreas atendidas no site e quero um orçamento. Meu bairro é: ',
+        'sms' => 'Olá! Vi as áreas atendidas no site e quero um orçamento. Meu bairro é: ',
         'botao' => 'Quero meu orçamento sem custo',
     ],
 ];

@@ -7,9 +7,9 @@
 $page = 'home';
 $tMeta = data('textos-home')['meta'] ?? [];
 $meta = [
-    // o layout acrescenta " | PJ Higienização": tira a marca se o texto já a trouxer
-    'title' => isset($tMeta['title']) ? preg_replace('/\s*\|\s*PJ Higieniza\x{00E7}\x{00E3}o\s*$/u', '', $tMeta['title']) : SITE['name'],
-    'description' => $tMeta['description'] ?? 'Limpeza e impermeabilização de sofás, colchões, tapetes e estofados em Osasco e na Zona Oeste de São Paulo. Desde 2020, nota 5,0 no Google com 52 avaliações.',
+    // o layout acrescenta " | BY LEO": tira a marca se o texto já a trouxer
+    'title' => isset($tMeta['title']) ? preg_replace('/\s*\|\s*BY LEO\s*$/u', '', $tMeta['title']) : SITE['name'],
+    'description' => $tMeta['description'] ?? 'Carpet, upholstery, sectional, area rug and mattress cleaning at your home in Orlando, Kissimmee and Greater Orlando, FL. Text Leo for a free quote.',
 ];
 $headerTema = 'escuro'; // hero branca (D4): texto escuro e logo colorida no topo
 require APP . '/partials/layout-start.php';

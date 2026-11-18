@@ -5,11 +5,11 @@
 <g id="Group 108">
 <g id="icon-precisao-s3">
 <g id="Group">
-<path id="Vector" d="M5.30961 28.1375C4.09783 23.229 6.8129 18.0995 11.6815 16.409L12.4769 16.1328" stroke="#3D7FE6" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector_2" d="M13.7841 20.0195L13.0264 20.2826C10.2695 21.2399 8.69046 24.078 9.22604 26.8635" stroke="#3D7FE6" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<circle id="Ellipse" cx="16.0173" cy="17.101" r="0.866627" fill="#3D7FE6"/>
-<path id="Vector_3" d="M19.5797 30.837C18.2846 30.837 17.2347 29.7872 17.2347 28.492V27.1113H28.6523V28.492C28.6523 29.7872 27.6024 30.837 26.3073 30.837" stroke="#3D7FE6" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path id="Vector_4" d="M27.0095 17.7578L29.1388 19.887C29.4482 20.1965 29.4482 20.6982 29.1388 21.0076L27.1876 22.9588C26.8781 23.2682 26.3764 23.2682 26.067 22.9588L23.9258 20.8176" stroke="#3D7FE6" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector" d="M5.30961 28.1375C4.09783 23.229 6.8129 18.0995 11.6815 16.409L12.4769 16.1328" stroke="#C9AA5C" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_2" d="M13.7841 20.0195L13.0264 20.2826C10.2695 21.2399 8.69046 24.078 9.22604 26.8635" stroke="#C9AA5C" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<circle id="Ellipse" cx="16.0173" cy="17.101" r="0.866627" fill="#C9AA5C"/>
+<path id="Vector_3" d="M19.5797 30.837C18.2846 30.837 17.2347 29.7872 17.2347 28.492V27.1113H28.6523V28.492C28.6523 29.7872 27.6024 30.837 26.3073 30.837" stroke="#C9AA5C" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_4" d="M27.0095 17.7578L29.1388 19.887C29.4482 20.1965 29.4482 20.6982 29.1388 21.0076L27.1876 22.9588C26.8781 23.2682 26.3764 23.2682 26.067 22.9588L23.9258 20.8176" stroke="#C9AA5C" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <g id="Group_2">
 <path id="Vector_5" d="M13.3065 14.6265L12.3998 13.7198C11.9811 13.301 11.9811 12.6221 12.3998 12.2034L18.381 6.22226C18.7997 5.80352 19.4786 5.80352 19.8973 6.22226L28.4145 14.7395C28.8333 15.1582 28.8333 15.8371 28.4145 16.2558L22.4334 22.237C22.0146 22.6557 21.3358 22.6557 20.917 22.237L18.4972 19.8172" stroke="black" stroke-width="1.73325" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>

@@ -7,7 +7,7 @@ $vid = midia($r['midia']['video']);
       <span class="mb-6 block h-[3px] w-10 bg-vermelho" aria-hidden="true"></span>
       <h2 class="t-h2" data-reveal="lines"><?= e($r['cta']['h2']) ?></h2>
       <p class="mt-5 max-w-[520px] text-white/85" data-reveal><?= e($r['cta']['texto']) ?></p>
-      <div class="mt-9 flex" data-reveal><?= btn_wa($r['cta']['botao'] ?? 'Pedir orçamento no WhatsApp', ['msg' => $r['cta']['whatsapp'], 'tipo' => 'claro']) ?></div>
+      <div class="mt-9 flex" data-reveal><?= btn_sms($r['cta']['botao'] ?? SITE['cta_sms'], ['msg' => $r['cta']['sms'], 'tipo' => 'claro']) ?></div>
     </div>
     <?php if ($vid): ?>
       <div class="rg-cta__video" aria-hidden="true">
