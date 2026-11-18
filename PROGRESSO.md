@@ -10,7 +10,7 @@ Cliente: **BY LEO** (ex-Mint Carpet & Upholstery Cleaning, Greater Orlando/FL) �
 - [x] **B3** Seções da home (B3a ∥ B3b Sonnet; checar 4/4, 0 avisos de layout; montagem 390 olhada 18/11) — `B3.md`
 - [x] **B4** Serviços, hub e institucionais (1 Sonnet; checar 13 rotas ok, avisos de layout = recortes de cards olhados e aprovados 18/11) — `B4.md`
 - [x] **B5** Regiões e hub (1 Sonnet; checar 80/80, avisos = recortes de card já aceitos; montagens 390 Orlando + hub olhadas 18/11) — `B5.md`
-- [ ] **B6** Revisão final + correções (≤ 2 rodadas) — `B6.md`
+- [x] **B6** Revisão final + correções (Opus reprovou → 1 rodada Sonnet resolveu tudo; interação ok, 2 bugs de menu corrigidos; checar 80/80) — `B6.md`
 - [ ] **B7** SEO e entrega — `B7.md`
 
 ## Plano (B0)
@@ -53,7 +53,9 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 **18/11 — B6 iniciado.** Passo 1 (mecânico): `checar` completo 5 larguras + proibidas → `_handoff/b6-checar.txt`. Grep: 32 arquivos com sobras só no código (comentários Riveliny/PJ/WhatsApp; classes `por-que-a-pj`, `prose-pj`, `como-cmp__lado--pj`, `origem 'pj'`); `public/assets/img/deco/` com SVGs Riveliny (ver quais são usados). E-mail `carpetcleaning.mint@gmail.com` = legado, pendência do cliente. Próximo: 1 Sonnet limpa sobras → revisor Opus.
 - **Passo 1 FEITO e commitado** (7859f4c): classes renomeadas (`por-que`, `prose-plain`, `--destaque`, origem `real`), 11 SVGs deco arquivados, 0 sobras no código, 19 rotas 200, checar 80/80 (só falso positivo "V4" no path SVG). Relatório `_handoff/entregas/B6-limpeza.md`.
 - **Passo 2 FEITO:** revisor Opus REPROVOU (2 bloqueiam: legenda trocada no /about; F23 gerada sem nota fora da página mattress; 9 deveriam: title duplicado, og.jpg 404, etc.) → `_handoff/entregas/B6.md`.
-- **Passo 3 rodada 1 em andamento:** 1 Sonnet corretor → `_handoff/entregas/B6-correcao1.md`.
+- **Passo 3 rodada 1 FEITA e commitada** (baa1f15): todos bloqueia/deveria aplicados; orquestrador conferiu grade (nota F23), galeria 2×2, /about, og 200, titles; subtítulo da galeria ajustado aos 4 pares. Decisão: sem 2ª rodada. Pendência p/ Leo: par03 (V13→V14) "after" parece mais escuro → confirmar ordem; GBP "Temporarily closed"; JSON-LD Kissimmee 34741 sem rua, `founder` removido.
+- **Passo 4 FEITO:** interações ok em 390/1440 (menu, header, comparador, FAQ, fitas, vídeos, 114 links sms/tel com +14074738876, form, 404, console limpo). Corrigidos: foco do menu (app.js) e botão Call cinza no menu (components.css). Órfão: `partials/servico/bloco-comparador.php` (remover no B7). Relatório `_handoff/entregas/B6-interacao.md`.
+- **B6 FECHADO e commitado.** Próximo: **B7** (SEO e entrega).
 
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
@@ -68,3 +70,4 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 | B3 | 2 × Sonnet (B3a ~189k, B3b ~181k) | 0 | Orquestrador: montagem 390 + 1 print; ajuste de copy da galeria |
 | B4 | 1 × Sonnet (~182k) | 0 | Orquestrador: hero mattress 390 + cards carpet 1440; checar 13 rotas |
 | B5 | 1 × Sonnet (~103k) | 0 | Orquestrador: montagens 390 Orlando + hub; checar 20 rotas (80/80) |
+| B6 | Sonnet limpeza (~75k) + Opus revisor (~222k) + Sonnet corretor (~142k) + Sonnet interação (~114k) | 1 | Orquestrador: amostra de prints + subtítulo galeria |

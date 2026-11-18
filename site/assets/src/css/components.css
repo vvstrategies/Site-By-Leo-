@@ -250,6 +250,9 @@
 }
 .btn--secundario::before { background: rgba(255, 255, 255, 0.14); }
 .btn--secundario:hover { box-shadow: none; }
+/* menu tela cheia (fundo preto): botão de ligar em contorno claro, texto branco (antes saía cinza escuro sobre cinza) */
+.mobile-menu .btn--secundario { --btn-bg: transparent; --btn-fg: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.mobile-menu .btn--secundario:hover { box-shadow: inset 0 0 0 1.5px #fff; }
 .btn--claro { --btn-bg: #fff; --btn-fg: var(--color-navy); }
 .btn--claro::before { background: color-mix(in srgb, var(--color-navy) 8%, transparent); }
 

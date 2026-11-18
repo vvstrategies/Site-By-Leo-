@@ -172,12 +172,16 @@ function initHeader() {
     if (open) {
       lenis?.stop();
       if (!reduced) gsap.fromTo(items, { y: 32, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: EASE, stagger: 0.04, delay: 0.05 });
+      // foco entra no menu (teclado/leitor de tela); o primeiro link recebe foco sem rolar
+      // (espera o gsap liberar a visibilidade dos itens; foco em elemento visibility:hidden não pega)
+      setTimeout(() => { if (html.classList.contains('menu-open')) menu.querySelector('a')?.focus({ preventScroll: true }); }, 120);
     } else {
       lenis?.start();
+      if (menu.contains(document.activeElement)) toggle.focus({ preventScroll: true });
     }
   };
   toggle.addEventListener('click', () => setOpen(!html.classList.contains('menu-open')));
-  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && html.classList.contains('menu-open') && setOpen(false));
   items.forEach((a) => a.addEventListener('click', () => setOpen(false)));
 }
 
