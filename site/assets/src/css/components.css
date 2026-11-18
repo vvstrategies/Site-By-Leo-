@@ -1,0 +1,655 @@
+/* ==================================================================
+   Componentes compartilhados (Figma v2, seção 1305:12)
+   Ordem: animações → header → botões → carrosséis → cards → acordeão
+   → rodapé → artigo → transição → vidro → leitura ampliada → mobile
+   ================================================================== */
+
+/* ---------- Estados iniciais das animações ----------
+   Só escondemos quando o JS está ativo e o usuário aceita movimento
+   (classe .anim no <html>). Sem JS, tudo aparece normalmente. */
+.anim [data-reveal],
+.anim [data-hero-item],
+.anim [data-stagger] > * {
+  visibility: hidden;
+}
+
+/* Redução de movimento: nada de transições decorativas */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==================================================================
+   Header (1305:45): topo transparente → pílula de vidro
+   ================================================================== */
+.site-header {
+  position: fixed;
+  inset: 16px 0 auto 0;
+  z-index: 50;
+  padding-inline: 16px;
+  pointer-events: none;
+  @media (width >= 64rem) { padding-inline: 40px; }
+}
+.site-header__bar {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  max-width: 1840px;
+  margin-inline: auto;
+  padding: 12px 8px 12px 12px;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0);
+  /* sem backdrop-filter aqui: no Safari um filtro (mesmo blur(0)) na barra impede o vidro
+     de dentro (.site-header__glass-efeito) de enxergar a página atrás */
+  isolation: isolate;
+  transition-property: max-width, border-radius, background-color, box-shadow, padding;
+  transition-duration: 0.2s;
+  transition-timing-function: var(--ease-qoves);
+  @media (width >= 64rem) { padding: 12px 16px; }
+}
+.is-scrolled .site-header__bar,
+.menu-open .site-header__bar {
+  max-width: 1360px;
+  border-radius: 9999px;
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1), 0 24px 60px rgba(0, 0, 0, 0.25);
+  padding: 12px 14px 12px 22px;
+}
+.menu-open .site-header__bar { box-shadow: none; }
+
+/* Liquid glass do header (referência: ruri.design/glass)
+   Camadas: efeito → tinta → brilho (aro de luz). O efeito usa o backdrop-filter
+   inline do header.php (vidro fosco: Safari/Firefox e a prévia na porta 8081);
+   no Chromium o JS troca por um filtro SVG de refração (initLiquidGlass). */
+.site-header__glass {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-qoves);
+}
+.site-header__glass > span { position: absolute; inset: 0; border-radius: inherit; }
+/* tinta: no exemplo é branco 50% com texto preto; aqui o texto é branco, então a tinta é leve */
+.site-header__glass-tinta {
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.1) 100%);
+  transition: background-color 0.3s var(--ease-qoves);
+}
+.lg-ativo .site-header__glass-tinta { background: rgba(255, 255, 255, 0.08); }
+.site-header__glass-brilho {
+  box-shadow: inset 1px 1px 0.5px 0 rgba(255, 255, 255, 0.45), inset -1px -1px 0.5px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 0.5px rgba(255, 255, 255, 0.2);
+}
+.is-scrolled .site-header__glass { opacity: 1; }
+.menu-open .site-header__glass { opacity: 0; }
+/* sobre fundos claros (JS: .header-on-light): tinta escura para os links brancos seguirem legíveis (AA) */
+.is-scrolled.header-on-light .site-header__glass-tinta { background: color-mix(in srgb, var(--color-navy) 42%, transparent); }
+
+.site-header__side { display: flex; align-items: center; height: 40px; }
+@media (width >= 64rem) { .site-header__side { width: 320px; } }
+/* logo: tamanhos e troca branca/colorida em secoes/header.css */
+
+/* Links */
+.site-nav { display: none; gap: 32px; align-items: center; }
+@media (width >= 64rem) { .site-nav { display: flex; } }
+.site-nav a {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+  text-shadow: 0 0 0 rgba(0, 0, 0, 0), 0 0 0 rgba(0, 0, 0, 0);
+  transition: color 0.2s var(--ease-qoves), text-shadow 0.5s var(--ease-qoves);
+  position: relative;
+}
+.site-nav a:hover { color: #fff; }
+.site-nav a[aria-current="page"] { color: #fff; font-weight: 700; }
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+.site-nav a:hover::after { transform: scaleX(1); transform-origin: left; }
+/* link sobre área branca (JS: .sobre-claro): sombra localizada, entra e sai suave */
+.site-nav a.sobre-claro { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 14px rgba(0, 0, 0, 0.4); }
+
+/* Botão "Leitura ampliada" */
+.a11y-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 8px;
+  flex: none;
+  border-radius: 9999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease-qoves), color 0.3s var(--ease-qoves), transform 0.3s var(--ease-out-expo);
+}
+.a11y-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+.a11y-btn[aria-pressed="true"] { background: #fff; color: var(--color-navy); }
+.a11y-btn.sobre-claro:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--color-navy) 42%, transparent); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 4px 14px rgba(0, 0, 0, 0.2); }
+
+/* CTA "Consultar especialista" */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 8px 20px;
+  border-radius: 9999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  background: #fff;
+  color: var(--color-navy);
+  transition: background-color 0.2s var(--ease-qoves), color 0.2s var(--ease-qoves), transform 0.2s var(--ease-qoves);
+  @media (width >= 64rem) { padding: 8px 24px; }
+}
+.nav-cta svg { width: 16px; height: 16px; }
+.nav-cta:hover { transform: translateY(-1px); }
+.is-scrolled .nav-cta { background: var(--color-brand); color: #fff; }
+/* celular/tablet: só o ícone do WhatsApp numa bolinha do tamanho dos outros botões */
+.nav-cta__label-long { display: none; }
+@media (width < 64rem) {
+  .nav-cta { width: 40px; padding: 0; justify-content: center; }
+  .nav-cta svg { width: 18px; height: 18px; }
+}
+@media (width >= 64rem) { .nav-cta__label-long { display: inline; } }
+
+/* Menu mobile: botão + tela cheia */
+.menu-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 8px;
+  border-radius: 9999px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  @media (width >= 64rem) { display: none; }
+}
+.menu-toggle span {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.2s;
+}
+.menu-toggle span:nth-child(1) { transform: translateY(-4px); }
+.menu-toggle span:nth-child(2) { transform: translateY(4px); }
+.menu-open .menu-toggle span:nth-child(1) { transform: rotate(45deg); }
+.menu-open .menu-toggle span:nth-child(2) { transform: rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 124px 24px 40px;
+  background: linear-gradient(160deg, var(--color-navy-800) 0%, var(--color-navy-950) 100%);
+  color: #fff;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-qoves), visibility 0s 0.35s;
+}
+.menu-open .mobile-menu { visibility: visible; opacity: 1; transition: opacity 0.35s var(--ease-qoves); }
+.mobile-menu nav a {
+  display: block;
+  padding-block: 6px;
+  font-size: clamp(32px, 9vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.8);
+}
+.mobile-menu nav a[aria-current="page"] { color: #fff; font-weight: 700; }
+@media (width >= 64rem) { .mobile-menu { display: none; } }
+
+/* ==================================================================
+   Botão (1306:518): altura 48, padding 12/24, 16 Medium, pílula
+   Tipos: primario (azul) | secundario (vidro branco 20%) | claro (branco, texto azul-marinho)
+   ================================================================== */
+.btn {
+  --btn-bg: var(--color-azul); /* azul de apoio: AA com texto branco (6,3:1) */
+  --btn-fg: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  white-space: nowrap;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: background-color 0.25s var(--ease-qoves), color 0.25s var(--ease-qoves), box-shadow 0.25s var(--ease-qoves);
+  will-change: transform;
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, 0.14);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out-expo);
+}
+.btn:hover::before { transform: translateY(0); }
+.btn:hover { box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--color-azul) 60%, transparent); }
+.btn__icon { width: 18px; height: 18px; flex: none; transition: transform 0.45s var(--ease-out-expo); }
+.btn:hover .btn__icon { transform: translateX(3px) rotate(-8deg); }
+.btn--secundario {
+  --btn-bg: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.btn--secundario::before { background: rgba(255, 255, 255, 0.14); }
+.btn--secundario:hover { box-shadow: none; }
+.btn--claro { --btn-bg: #fff; --btn-fg: var(--color-navy); }
+.btn--claro::before { background: color-mix(in srgb, var(--color-navy) 8%, transparent); }
+
+/* Link de texto com seta (cards do blog) */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--color-azul);
+}
+.link-arrow svg { width: 9px; height: 14px; transform: rotate(90deg); transition: transform 0.35s var(--ease-out-expo); }
+a:hover .link-arrow svg, .link-arrow:hover svg { transform: rotate(90deg) translateY(-4px); }
+
+/* ==================================================================
+   Carrosséis (JS: data-marquee / data-carousel)
+   ================================================================== */
+/* Marcas (1334:28) */
+.marquee {
+  position: relative;
+  height: 81px;
+  overflow: hidden;
+  border-block: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  align-items: center;
+  will-change: transform;
+}
+.marquee__group { display: flex; align-items: center; gap: 56px; padding-right: 56px; flex: none; }
+.marquee__group img { height: auto; max-height: 32px; width: auto; flex: none; opacity: 0.85; }
+@media (width < 48rem) {
+  .marquee { height: 64px; }
+  .marquee__group { gap: 40px; padding-right: 40px; }
+  .marquee__group img { max-height: 24px; max-width: 104px; }
+}
+
+
+/* Artigos (Home, 1342:28) */
+.post-carousel {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 120px, #000 calc(100% - 120px), transparent 100%);
+}
+@media (width < 64rem) {
+  /* de ponta a ponta no mobile */
+  .post-carousel {
+    margin-inline: -20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%);
+  }
+}
+@media (width >= 48rem) and (width < 64rem) { .post-carousel { margin-inline: -28px; } }
+.post-carousel__track { display: flex; width: max-content; gap: 24px; will-change: transform; }
+
+/* ==================================================================
+   Cards
+   ================================================================== */
+/* Artigo: carrossel da Home (446x400, título 16px) e grade do Blog (424x380, título 24px) */
+.post-card {
+  display: flex;
+  flex-direction: column;
+  width: 446px;
+  max-width: 82vw;
+  min-height: 400px;
+  border-radius: 20px;
+  background: #fff;
+  color: var(--color-ink);
+  overflow: hidden;
+  flex: none;
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+.post-card:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.45); }
+.post-card__media { height: 194px; overflow: hidden; flex: none; }
+.post-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out-expo); }
+.post-card:hover .post-card__media img { transform: scale(1.05); }
+.post-card__body { display: flex; flex-direction: column; gap: 22px; padding: 30px 40px 36px; flex: 1; }
+@media (width < 48rem) { .post-card__body { padding: 24px; } }
+.post-card--grade { width: auto; max-width: none; min-height: 380px; border-radius: 24px; }
+.post-card--grade .post-card__media { height: 184px; }
+.post-card--grade .post-card__body { padding: 24px 32px 32px; }
+
+/* Loja (1385:2) */
+.store-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px;
+  border-radius: 24px;
+  background: #fff;
+  height: 100%;
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+.store-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px color-mix(in srgb, var(--color-ink) 35%, transparent); }
+.store-card--rota { position: relative; cursor: pointer; }
+.store-card__rota::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.store-card__rota:focus-visible { outline: none; }
+.store-card--rota:has(.store-card__rota:focus-visible) { outline: 2px solid var(--color-vermelho); outline-offset: 3px; }
+.store-card__chegar { transition: gap 0.3s var(--ease-out-expo); }
+.store-card--rota:hover .store-card__chegar { gap: 10px; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Itens filtrados (JS: data-filter): o atributo hidden precisa vencer display:flex dos cards */
+[data-filter-item][hidden] { display: none !important; }
+
+/* Card com destaque (.hcard)
+   Todos começam neutros; o card sob o mouse ganha o destaque azul.
+   Sem mouse (toque), o card mais perto do centro da tela recebe .is-foco
+   (JS: initFocoCards, só em hover: none) e ganha o mesmo destaque.
+   Variante --vidro: neutro = vidro branco 15% sobre foto, destaque = branco. */
+.hcard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--hc-bg, var(--color-cream));
+  color: var(--color-ink);
+  transition: color 0.35s var(--ease-qoves), transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo), border-color 0.35s var(--ease-qoves);
+}
+.hcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: var(--hc-hover, linear-gradient(75deg, var(--color-navy) 18%, var(--color-azul) 99%));
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-qoves);
+}
+.hcard .hc-muted { color: color-mix(in srgb, var(--color-ink) 68%, transparent); transition: color 0.35s var(--ease-qoves); }
+.hcard .hc-icon { color: var(--color-azul); transition: color 0.35s var(--ease-qoves), transform 0.5s var(--ease-out-expo); }
+.hcard .hc-title { transition: color 0.35s var(--ease-qoves); }
+@media (hover: hover) {
+  .hcard:hover { color: #fff; border-color: transparent; transform: translateY(-4px); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-navy) 55%, transparent); }
+  .hcard:hover::before { opacity: 1; }
+  .hcard:hover .hc-muted { color: rgba(255, 255, 255, 0.9); }
+  .hcard:hover .hc-icon { color: #fff; transform: scale(1.06); }
+  /* botão azul dentro do card que ficou azul: vira branco */
+  .hcard:hover .btn--primario { --btn-bg: #fff; --btn-fg: var(--color-navy); }
+}
+.hcard.is-foco { color: #fff; border-color: transparent; transform: translateY(-4px); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-navy) 55%, transparent); }
+.hcard.is-foco::before { opacity: 1; }
+.hcard.is-foco .hc-muted { color: rgba(255, 255, 255, 0.9); }
+.hcard.is-foco .hc-icon { color: #fff; transform: scale(1.06); }
+.hcard.is-foco .btn--primario { --btn-bg: #fff; --btn-fg: var(--color-navy); }
+.hcard:focus-within { color: #fff; }
+.hcard:focus-within::before { opacity: 1; }
+.hcard:focus-within .hc-muted, .hcard:focus-within .hc-icon { color: #fff; }
+
+.hcard--vidro { --hc-bg: rgba(255, 255, 255, 0.15); --hc-hover: #fff; color: #fff; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.hcard--vidro .hc-muted { color: rgba(255, 255, 255, 0.85); }
+.hcard--vidro .hc-icon { color: #fff; }
+@media (hover: hover) {
+  .hcard--vidro:hover { color: var(--color-azul); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.35); }
+  .hcard--vidro:hover .hc-muted { color: rgba(0, 0, 0, 0.65); }
+  .hcard--vidro:hover .hc-icon { color: var(--color-azul); }
+}
+.hcard--vidro.is-foco { color: var(--color-azul); box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.35); }
+.hcard--vidro.is-foco .hc-muted { color: rgba(0, 0, 0, 0.65); }
+.hcard--vidro.is-foco .hc-icon { color: var(--color-azul); }
+.hcard--vidro:focus-within { color: var(--color-azul); }
+.hcard--vidro:focus-within .hc-muted { color: rgba(0, 0, 0, 0.65); }
+.hcard--vidro:focus-within .hc-icon { color: var(--color-azul); }
+
+/* ==================================================================
+   Acordeão (JS: data-accordion)
+   ================================================================== */
+.accordion__panel { overflow: hidden; }
+.accordion__panel[hidden] { display: block; height: 0; visibility: hidden; }
+.accordion__chevron { transition: transform 0.45s var(--ease-out-expo); }
+[aria-expanded="false"] .accordion__chevron { transform: rotate(180deg); }
+
+/* ==================================================================
+   Rodapé (1351:28), versão compacta
+   ================================================================== */
+.site-footer a { transition: color 0.2s var(--ease-qoves); }
+.site-footer a:hover { color: #fff; }
+/* menus do rodapé: turquesa + negrito no hover, para mostrar que é clicável */
+.site-footer nav a:hover, .site-footer nav a:focus-visible { color: var(--color-turquesa); font-weight: 700; }
+
+/* Redes: ícone + número/@, sempre abertos; azuis no hover/foco */
+.rede {
+  display: inline-flex;
+  align-items: center;
+  height: 30px; /* 3 botões + 2 espaços = 110px, a mesma altura da lista Institucional */
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #fff;
+  overflow: hidden;
+  transition: background-color 0.35s var(--ease-qoves), box-shadow 0.35s var(--ease-qoves);
+}
+.rede__icone { display: grid; place-items: center; width: 30px; height: 30px; flex: none; }
+.rede__texto {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  padding-right: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.3s var(--ease-qoves);
+}
+.rede:hover, .rede:focus-visible { background: var(--color-brand); box-shadow: none; }
+.rede:hover .rede__texto, .rede:focus-visible .rede__texto { color: #fff; }
+/* celular/tablet: redes só com ícone, em bolinhas de 40px lado a lado */
+@media (width < 64rem) {
+  .rede { height: 40px; }
+  .rede__icone { width: 40px; height: 40px; }
+  .rede__texto { display: none; }
+  .site-footer .wrap { padding-top: 48px; gap: 32px; }
+}
+
+/* ==================================================================
+   Artigo: barra de leitura (JS: data-progress)
+   ================================================================== */
+.read-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 60;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--color-brand);
+}
+
+/* ==================================================================
+   Transição entre páginas: cortina azul-marinho (JS: initPageTransitions)
+   ================================================================== */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg, var(--color-navy-800) 0%, var(--color-navy-950) 100%);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+.page-curtain img { height: clamp(96px, 14vw, 150px); width: auto; opacity: 0.95; }
+html.tr-entrada { background: var(--color-navy); }
+html.tr-entrada .page-curtain { transform: scaleY(1); }
+@media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+
+/* ==================================================================
+   Superfície de vidro reutilizável (.liquid + [data-liquid])
+   O JS aplica a refração no Chromium; sem suporte (Safari/Firefox):
+   vidro fosco com o mesmo aro de luz. Não usar mix-blend-mode dentro
+   (isola o grupo e bloqueia o backdrop-filter).
+   ================================================================== */
+.liquid {
+  background-color: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: inset 1px 1px 0.5px 0 rgba(255, 255, 255, 0.5), inset -1px -1px 0.5px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 0.5px rgba(255, 255, 255, 0.22);
+}
+.liquid.is-liquid { background-color: rgba(255, 255, 255, 0.07); }
+.hcard--vidro.liquid { --hc-bg: transparent; }
+
+/* ==================================================================
+   Leitura ampliada (botão no header; JS: initA11y)
+   Texto maior e mais contraste; a escolha fica salva no navegador.
+   ================================================================== */
+/* durante a troca: tamanhos e cores animam juntos */
+html.a11y-transicao body * {
+  transition-property: font-size, line-height, letter-spacing, color, background-color, opacity !important;
+  transition-duration: 0.7s !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* texto maior */
+html.a11y-ampliado body { font-size: 19px; line-height: 29px; }
+html.a11y-ampliado .t-body { font-size: 19px; line-height: 29px; }
+html.a11y-ampliado .t-small { font-size: 17px; line-height: 25px; }
+html.a11y-ampliado .t-eyebrow { font-size: 15px; line-height: 19px; }
+html.a11y-ampliado .t-h3 { font-size: clamp(23px, 1.3rem + 0.4vw, 28px); line-height: 1.3; }
+html.a11y-ampliado .t-h2 { font-size: clamp(34px, 1.65rem + 1.3vw, 46px); line-height: 1.18; }
+html.a11y-ampliado .t-h1 { font-size: clamp(40px, 1.8rem + 2.5vw, 62px); line-height: 1.14; }
+html.a11y-ampliado .site-nav a { font-size: 16px; line-height: 22px; }
+html.a11y-ampliado .btn { font-size: 18px; height: 54px; padding-inline: 28px; }
+html.a11y-ampliado .nav-cta { font-size: 16px; }
+html.a11y-ampliado .prose-pj { font-size: 21px; line-height: 34px; }
+
+/* mais contraste: textos translúcidos ficam sólidos */
+html.a11y-ampliado [class*="text-white/"] { color: #fff !important; }
+html.a11y-ampliado [class*="text-black/"], html.a11y-ampliado [class*="text-ink/"] { color: var(--color-ink) !important; }
+html.a11y-ampliado .hcard .hc-muted { color: #222; }
+html.a11y-ampliado .hcard--vidro .hc-muted { color: #fff !important; }
+@media (hover: hover) {
+  html.a11y-ampliado .hcard--vidro:hover .hc-muted { color: #222 !important; }
+  html.a11y-ampliado .hcard:hover .hc-muted { color: #fff; }
+}
+html.a11y-ampliado .hcard--vidro.is-foco .hc-muted { color: #222 !important; }
+html.a11y-ampliado .hcard.is-foco .hc-muted { color: #fff; }
+
+/* azuis levemente mais escuros: véu sobre o fundo das seções (abaixo do conteúdo) e no botão primário */
+:is(section[class*="bg-navy"], section[class*="bg-azul"], section:has(> div[class*="bg-navy"]))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--color-navy-950) 24%, transparent);
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.a11y-ampliado :is(section[class*="bg-navy"], section[class*="bg-azul"], section:has(> div[class*="bg-navy"]))::after { opacity: 1; }
+html.a11y-ampliado .btn--primario { --btn-bg: var(--color-azul-700); }
+
+/* ==================================================================
+   Mobile/tablet (< 1024px): blocos de título centralizados
+   Todo bloco que tem um H1/H2 como filho direto fica centralizado (título,
+   texto, chips e botão). Cards, listas, acordeões, formulário, artigo e
+   linha do tempo continuam alinhados à esquerda.
+   ================================================================== */
+@media (width < 64rem) {
+  main :is(div, header):has(> :is(h1, h2)):not(.prose-pj, [data-draw-root] *, .hcard *, .store-card *, .post-card *) { text-align: center; }
+  main :is(div, header):has(> :is(h1, h2)):not(.prose-pj, [data-draw-root] *) > :is(p, div, h1, h2, nav) { margin-inline: auto; }
+  main :is(div, header):has(> :is(h1, h2)):not(.prose-pj, [data-draw-root] *) > div:has(> .btn):not(.hidden) { display: flex; justify-content: center; flex-wrap: wrap; }
+  main :is(div, header):has(> :is(h1, h2)) :is(ul, ol, form, [data-accordion], [data-filter-list], .hcard, .store-card, .post-card) { text-align: left; }
+  main [role="group"] { justify-content: center; }
+
+  /* bloco centralizado avulso (pilares da Home) */
+  .m-centro { text-align: center; margin-inline: auto; }
+  .m-centro > img { margin-inline: auto; }
+
+  /* heros com bloco de texto em grade (Sobre, Lojas) */
+  main :is(.sobre-hero, .lojas-hero) .wrap > .grid { text-align: center; }
+  main :is(.sobre-hero, .lojas-hero) .wrap > .grid > div:has(> .btn):not(.hidden) { display: flex; justify-content: center; }
+  main :is(.sobre-hero, .lojas-hero) .wrap > .grid p { margin-inline: auto; }
+}
+
+/* ==================================================================
+   Aviso de cookies (LGPD; JS: initCookies)
+   Canto inferior direito, liquid glass CLARO com texto escuro: o fundo atrás
+   pode ser foto, azul ou branco, e a tinta branca 72% garante AA em todos.
+   ================================================================== */
+.cookie {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 80;
+  width: min(400px, calc(100vw - 24px));
+}
+.cookie[hidden] { display: none; }
+@media (width < 48rem) { .cookie { right: 12px; bottom: 12px; } }
+.cookie__card {
+  border-radius: 24px;
+  padding: 20px 20px 16px;
+  color: var(--color-ink);
+  box-shadow: inset 1px 1px 0.5px 0 rgba(255, 255, 255, 0.9), inset -1px -1px 0.5px 0 rgba(255, 255, 255, 0.5), 0 18px 50px -12px rgba(0, 0, 0, 0.35);
+}
+.liquid--claro, .liquid--claro.is-liquid { background-color: rgba(255, 255, 255, 0.72); }
+.cookie__card a { color: var(--color-navy); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.cookie__acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.cookie__btn {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink) 22%, transparent);
+  transition: background-color 0.2s var(--ease-qoves), box-shadow 0.2s var(--ease-qoves);
+}
+.cookie__btn:hover { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
+.cookie__btn--sec { box-shadow: none; text-decoration: underline; text-underline-offset: 3px; padding-inline: 10px; }
+.cookie__btn--ok { background: var(--color-navy); color: #fff; box-shadow: none; min-width: 72px; }
+.cookie__btn--ok:hover { background: var(--color-azul-700); }
+.cookie__painel { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.cookie__painel[hidden] { display: none; }
+.cookie__opcao { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.7); cursor: default; }
+label.cookie__opcao { cursor: pointer; }
+.cookie__nome { display: block; font-size: 14px; line-height: 20px; font-weight: 700; }
+.cookie__desc { display: block; font-size: 13px; line-height: 18px; color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
+.cookie__fixo { flex: none; font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
+/* interruptor */
+.cookie__switch { appearance: none; flex: none; position: relative; width: 44px; height: 26px; border-radius: 9999px; background: color-mix(in srgb, var(--color-ink) 28%, transparent); cursor: pointer; transition: background-color 0.25s var(--ease-qoves); }
+.cookie__switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); transition: transform 0.25s var(--ease-out-expo); }
+.cookie__switch:checked { background: var(--color-azul); }
+.cookie__switch:checked::after { transform: translateX(18px); }
+.cookie__switch:focus-visible { outline: 2px solid var(--color-vermelho); outline-offset: 2px; }
+html.a11y-ampliado .cookie__card .t-small { font-size: 16px; line-height: 23px; }

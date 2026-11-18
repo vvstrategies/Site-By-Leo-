@@ -1,0 +1,93 @@
+/* Seção da home: Hero
+   Partial: app/partials/home/hero.php · Dono na Fase 1: H (Hero)
+   Herdado da Riveliny (home.css). Medidas absolutas em px: ajustar às fotos da PJ. */
+
+/* Hero: 1 tela; conteúdo termina antes de ~800px */
+.home-hero { min-height: max(640px, 100svh); }
+@media (width < 64rem) { .home-hero { min-height: 0; padding-bottom: 0; } }
+.home-hero__curves { left: 309px; top: -87px; width: 2305px; height: 1151px; }
+
+/* Grade de fotos (1325:29): 2 colunas de 299, gap 18, raio 36, esmaecida embaixo */
+.home-hero__grid {
+  --col: min(299px, calc((50vw - 92px) / 2));
+  position: absolute;
+  top: -406px;
+  left: calc(50% + 36px);
+  display: flex;
+  gap: 18px;
+  height: calc(100% + 406px);
+  max-height: 1300px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent calc(100% - 40px));
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent calc(100% - 40px));
+}
+.home-hero__col { width: var(--col); flex: none; overflow: visible; }
+.home-hero__track { --g: 14px; display: flex; flex-direction: column; gap: var(--g); will-change: transform; animation: hero-sobe 48s linear infinite; }
+.home-hero__col--b .home-hero__track { animation-name: hero-desce; animation-duration: 42s; }
+/* cada trilho tem 2 cópias iguais: desloca exatamente uma cópia (50% + metade do gap) */
+@keyframes hero-sobe { from { transform: translateY(0); } to { transform: translateY(calc(-50% - var(--g) / 2)); } }
+@keyframes hero-desce { from { transform: translateY(calc(-50% - var(--g) / 2)); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .home-hero__track { animation: none; } }
+.home-hero__ph { position: relative; overflow: hidden; border-radius: 36px; flex: none; background: rgba(255,255,255,.06); }
+.home-hero__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-hero__ph--mid { aspect-ratio: 299 / 361; }
+.home-hero__ph--short { aspect-ratio: 299 / 219; }
+
+@media (width < 64rem) {
+  .home-hero__grid { --col: calc((100vw - 40px - 14px) / 2); }
+  .home-hero__track { --g: 12px; }
+  .home-hero__ph { border-radius: 24px; }
+}
+
+/* Leitura ampliada: o título não quebra além do previsto */
+html.a11y-ampliado .home-hero__texto { max-width: 660px; }
+@media (width >= 40rem) { html.a11y-ampliado .home-hero__h1 { white-space: nowrap; } }
+
+/* Mobile/tablet: carrossel de fotos em cima (atrás do header), esmaecido no topo e na base,
+   e o texto entra por cima da parte esmaecida. */
+@media (width < 64rem) {
+  .home-hero { display: flex; flex-direction: column; }
+  .home-hero__grid {
+    position: relative; top: auto; left: auto; gap: 14px; overflow: hidden;
+    order: -1;
+    height: min(52svh, 460px);
+    margin: 0 20px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 58%, transparent 100%);
+  }
+  .home-hero > .wrap { margin-top: -110px; }
+  .home-hero__texto h1, .home-hero__texto p { text-shadow: 0 2px 18px color-mix(in srgb, var(--color-navy-950) 45%, transparent); }
+  .home-hero__texto { padding-top: 0 !important; padding-bottom: 40px; }
+}
+@media (width >= 40rem) and (width < 64rem) { .home-hero__grid { height: min(58svh, 620px); } }
+
+/* ---------- Hero branca (H, D4) ---------- */
+
+.home-hero { --hero-bg: #fff; --hero-fg: var(--color-navy); --hero-fg-soft: color-mix(in srgb, var(--color-navy) 82%, transparent); color: var(--hero-fg); }
+.home-hero .home-hero__fundo { background: linear-gradient(-24deg, #fff 0%, var(--color-azul-50) 120%); }
+.home-hero .home-hero__veu { background: linear-gradient(to top, transparent 0%, #fff 60%, transparent 100%); }
+.home-hero .home-hero__topo { background: linear-gradient(to bottom, #fff, transparent); }
+.home-hero .home-hero__curves { opacity: .09; }
+.home-hero .home-hero__estrelas { color: #d99a00; }
+.home-hero .home-hero__texto h1, .home-hero .home-hero__texto p { text-shadow: none; }
+.home-hero .home-hero__ph { background: color-mix(in srgb, var(--color-navy) 6%, transparent); box-shadow: 0 18px 40px -22px color-mix(in srgb, var(--color-navy) 45%, transparent); }
+.home-hero__sub { color: var(--hero-fg-soft); }
+.home-hero__selo { font-size: 15px; font-weight: 500; line-height: 1; color: var(--hero-fg-soft); }
+.home-hero__estrelas { display: inline-flex; gap: 2px; }
+.home-hero__ph video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.home-hero__ph--tall { aspect-ratio: 299 / 455; }
+
+/* Copy nova: kicker, apoio, H1 mais longo */
+.home-hero__kicker { color: var(--color-azul); }
+.home-hero__apoio { font-size: 14px; line-height: 1.45; color: color-mix(in srgb, var(--color-navy) 72%, transparent); }
+@media (width < 64rem) {
+  .home-hero__h1 { font-size: clamp(27px, 7.4vw, 36px); }
+  .home-hero__kicker { margin-bottom: 12px; }
+  .home-hero__sub { margin-top: 16px; font-size: 16px; line-height: 1.5; }
+  .home-hero__texto .mt-8 { margin-top: 24px; }
+  .home-hero__selo { margin-top: 18px; }
+}
+@media (width < 64rem) {
+  .home-hero__grid { height: min(44svh, 400px); }
+  .home-hero > .wrap { margin-top: -70px; }
+}
+@media (width >= 40rem) and (width < 64rem) { .home-hero__grid { height: min(50svh, 520px); } }

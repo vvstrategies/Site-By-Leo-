@@ -1,0 +1,60 @@
+/* Páginas provisórias (partial pagina-stub.php, Fundação F0) e 404.
+   As páginas reais da Fase 3 podem trocar por CSS próprio. */
+.pagina-hero__fundo {
+  background:
+    radial-gradient(120% 90% at 85% 0%, color-mix(in srgb, var(--color-azul) 45%, transparent) 0%, transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, color-mix(in srgb, var(--color-turquesa) 14%, transparent) 0%, transparent 70%),
+    linear-gradient(160deg, var(--color-navy-800) 0%, var(--color-navy) 55%, var(--color-navy-950) 100%);
+}
+.pagina-links__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 14px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-azul-100);
+  background: var(--color-azul-50);
+  color: var(--color-navy);
+  font-weight: 600;
+  transition: background-color 0.25s var(--ease-qoves), border-color 0.25s var(--ease-qoves), transform 0.4s var(--ease-out-expo);
+}
+.pagina-links__item:hover { background: #fff; border-color: var(--color-azul); transform: translateY(-2px); }
+.pagina-links__item svg { color: var(--color-azul); }
+
+/* ---------- P4: 404 e política de privacidade ---------- */
+.pg-404 { min-height: 100svh; display: flex; align-items: center; }
+.pg-404 > .wrap { width: 100%; }
+.pg-404__corpo { display: flex; flex-direction: column; align-items: center; max-width: 620px; margin-inline: auto; text-align: center; }
+.pg-404__corpo .pg-filete { margin-inline: auto; }
+.pg-404__corpo .pg-hero__intro { margin-inline: auto; }
+.pg-404__numero {
+  margin: 0 0 8px;
+  font-size: clamp(96px, 28vw, 180px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  color: var(--color-azul-100);
+}
+.pg-404 .pagina-links__item { text-align: left; }
+.pg-hero.pg-hero--curto { padding-block: 120px 40px; min-height: 0; display: block; }
+@media (width >= 64rem) { .pg-hero.pg-hero--curto { padding-block: 160px 56px; min-height: 0; display: block; } }
+
+.legal { display: grid; gap: 32px; }
+@media (width >= 64rem) { .legal { grid-template-columns: 260px minmax(0, 720px); gap: 96px; } }
+.legal__indice { align-self: start; }
+@media (width >= 64rem) { .legal__indice { position: sticky; top: 120px; } }
+.legal__indice ol { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+@media (width >= 40rem) and (width < 64rem) { .legal__indice ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } }
+.legal__indice a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 10px; color: var(--color-navy); font-size: 15px; font-weight: 500; transition: background-color 0.2s; }
+.legal__indice a:hover { background: var(--color-azul-50); }
+.legal__texto { max-width: 68ch; color: color-mix(in srgb, var(--color-ink) 82%, transparent); }
+.legal__texto h2 { margin-top: 48px; color: var(--color-navy); scroll-margin-top: 110px; }
+.legal__texto h2:first-child { margin-top: 0; }
+.legal__texto p { margin-top: 14px; }
+.legal__texto ul { margin: 14px 0 0; padding-left: 22px; list-style: disc; display: grid; gap: 8px; }
+.legal__texto li::marker { color: var(--color-azul); }
+.legal__texto a { color: var(--color-azul-700); text-decoration: underline; text-underline-offset: 3px; }
+.legal__texto code { padding: 1px 6px; border-radius: 6px; background: var(--color-azul-50); font-size: 0.92em; }
+.legal__nota { padding-top: 20px; border-top: 1px solid var(--color-azul-100); font-size: 14px; color: color-mix(in srgb, var(--color-ink) 60%, transparent); }

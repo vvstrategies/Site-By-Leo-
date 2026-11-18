@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@source "../../../app";
+@source "../../../public/*.php";
+@source "../js";
+
+/* ------------------------------------------------------------------
+   Tokens da PJ Higienização (base: tokens do Figma da Riveliny)
+   Branco predominante · azul-marinho + azul de apoio · turquesa só como
+   acento sutil · vermelho SÓ em detalhes (filete acima dos títulos, foco, selo).
+   Não use hex soltos em PHP/CSS: use estes tokens (bg-navy, text-azul,
+   border-azul, bg-cream, text-vermelho...) ou var(--color-*).
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Marca (logo nova, D3) */
+  --color-navy: #071b48;         /* azul-marinho: fundos escuros, títulos fortes */
+  --color-navy-800: #0e2a66;     /* par do degradê azul-marinho */
+  --color-navy-950: #040e29;     /* mais escuro: rodapé, sombras */
+  --color-azul: #1f5bc1;         /* azul de apoio: botão primário, links, ênfases (AA com branco: 6,3:1) */
+  --color-azul-700: #17469a;     /* hover / pressionado */
+  --color-azul-100: #e6eefa;     /* fundos e bordas suaves */
+  --color-azul-50: #f4f7fc;      /* seções claras (no lugar do creme rosado) */
+  --color-turquesa: #2cbcb5;     /* acento sutil (gota da logo); não usar como texto sobre branco */
+  --color-turquesa-700: #17807b; /* turquesa legível sobre branco (AA) */
+  --color-vermelho: #ed1c23;     /* SÓ detalhes: filete acima dos títulos, foco, selo */
+
+  /* Apelidos semânticos usados pelos componentes herdados */
+  --color-brand: #1f5bc1;        /* = azul; botão primário, seleção de texto */
+  --color-ink: #0e1830;          /* texto padrão (azul quase preto) */
+  --color-cream: #eef2f8;        /* cards neutros */
+  --color-night: #040e29;        /* rodapé (= navy-950) */
+
+  /* Estados de formulário (semânticos, não são cor de marca) */
+  --color-erro: #b3001b;
+  --color-erro-50: #fff4f4;
+  --color-sucesso: #135c2b;
+  --color-sucesso-50: #effaf2;
+
+  --container-site: 1360px;      /* 1360 + 28 internos = conteúdo 308–1612 em 1920 */
+
+  --radius-card: 24px;
+  --radius-xl2: 36px;
+  --radius-xl3: 48px;
+
+  --ease-qoves: cubic-bezier(0, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --breakpoint-xs: 420px;
+  --breakpoint-3xl: 1800px;
+}
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/assets/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("/assets/fonts/manrope-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 108px;
+  }
+  body {
+    @apply bg-white font-sans text-ink;
+    font-size: 16px;
+    line-height: 24px;
+    overflow-x: clip;
+  }
+  /* Regra do projeto: nunca quebrar palavra (itens H e I) */
+  h1, h2, h3, h4, h5, h6, p, li, a, span, blockquote, figcaption, dt, dd, label {
+    hyphens: none;
+    -webkit-hyphens: none;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; font-weight: 400; }
+  p { text-wrap: pretty; }
+  img, svg, video { display: block; max-width: 100%; }
+  ::selection { background: var(--color-brand); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-vermelho); outline-offset: 3px; border-radius: 4px; }
+}
+
+/* ------------------------------------------------------------------
+   Tipografia (escala herdada do Figma). Ênfase só por peso.
+   Desktop = Figma; mobile via clamp().
+   ------------------------------------------------------------------ */
+@utility t-h1 {
+  font-size: clamp(36px, 1.6rem + 2.2vw, 56px);
+  line-height: 1.143;
+  letter-spacing: -0.02em;
+}
+@utility t-h2 {
+  font-size: clamp(30px, 1.45rem + 1.15vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+@utility t-h3 {
+  font-size: clamp(20px, 1.1rem + 0.35vw, 24px);
+  line-height: 1.333;
+  letter-spacing: -0.005em;
+  font-weight: 700;
+}
+@utility t-body { font-size: 16px; line-height: 24px; }
+@utility t-small { font-size: 14px; line-height: 20px; }
+@utility t-eyebrow {
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+/* Títulos gigantes das heros (Sobre, Como trabalhamos, Serviços, Contato) */
+@utility t-giant {
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+/* Sombra de contraste para texto sobre foto (aprovada na Sobre v2) */
+@utility text-shadow-photo {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55), 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Container: 1360 + 28 internos (conteúdo 308–1612 em 1920) */
+@utility wrap {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) { padding-inline: 28px; }
+}
+
+/* Seções: padding 100–120 */
+@utility section-y {
+  padding-block: clamp(72px, 4rem + 3vw, 120px);
+}
+
+@import "./components.css";
+
+/* Seções da home (uma por arquivo; dono = agente da seção). Ordem = D1. */
+@import "./secoes/header.css";
+@import "./secoes/hero.css";
+@import "./secoes/faixa-rolante.css";
+@import "./secoes/cuidado-tecnico.css";
+@import "./secoes/antes-e-depois.css";
+@import "./secoes/grade-servicos.css";
+@import "./secoes/por-que-a-pj.css";
+@import "./secoes/impermeabilizacao.css";
+@import "./secoes/quem-somos.css";
+@import "./secoes/avaliacoes.css";
+@import "./secoes/regioes.css";
+@import "./secoes/mural-videos.css";
+@import "./secoes/faq.css";
+@import "./secoes/chamada-final.css";
+@import "./secoes/galeria-antes-depois.css";
+@import "./secoes/rodape.css";
+
+/* Páginas */
+@import "./pages/paginas.css";
+@import "./pages/sobre.css";
+@import "./pages/tecnologia.css";
+@import "./pages/contato.css";
+@import "./pages/servico.css";
+@import "./pages/servico-p2.css";
+@import "./pages/servicos-hub.css";
+@import "./pages/regiao.css";
+@import "./pages/areas-atendidas.css";

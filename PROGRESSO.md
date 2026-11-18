@@ -1,0 +1,32 @@
+# PROGRESSO (o orquestrador atualiza a cada tarefa; é o único estado necessário para retomar)
+
+Cliente: **BY LEO** (ex-Mint Carpet & Upholstery Cleaning, Greater Orlando/FL) · Início: 18/11/2026 · Paleta: preto + dourado `#C9AA5C` (hero: B1)
+
+## Blocos (marque `[x]` ao passar no `checar.mjs` e commitar)
+- [x] **Fase 0** Reorganizar/condensar pasta (18/11/2026): `base-site`→`site`, MARCA.md, FICHA enxuta, docs p/ EN+SMS, arquivo em `E:\Apps\_arquivo\site-by-leo-kit\`, `docs/plano.md`
+- [x] **B0** (coleta e FICHA fechadas 18/11/2026; falta só resposta do usuário à pergunta única) Ficha do cliente e plano — `docs/blocos/B0.md`
+- [ ] **B1** Fundação + hero → *checkpoint com o usuário* — `B1.md`
+- [ ] **B2** Copy (2 Opus em paralelo) — `B2.md`
+- [ ] **B3** Seções da home (B3a, B3b) — `B3.md`
+- [ ] **B4** Serviços, hub e institucionais — `B4.md`
+- [ ] **B5** Regiões e hub — `B5.md`
+- [ ] **B6** Revisão final + correções (≤ 2 rodadas) — `B6.md`
+- [ ] **B7** SEO e entrega — `B7.md`
+
+## Plano (B0)
+Serviços (6): Carpet, Upholstery, Couch & Sectional, Area Rug, Mattress, Pet Stain & Odor · Regiões (6): Orlando, Kissimmee, Winter Park, Windermere, Winter Garden, Lake Nona · Proibidas: ver `cliente/FICHA.md` · Detalhe: `docs/plano.md`
+
+## Tarefa em andamento / próximo passo
+B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29×5★, `mint.md`; GBP mostra "Temporarily closed" e 2 endereços → confirmar com cliente; não publicar a avaliação que cita concorrente). **A3** (folhas de contato em `_handoff/folhas/`) rodando. A4 feito (`_handoff/dados/inventario-midia.md`). FICHA fechada; usuário respondeu (ver `HANDOFF.md`: senha do site Mint, Codex p/ imagens, recortar logo nos vídeos, serviços/regiões confirmados). Próximo: coletar site Mint e iniciar **B1**.
+
+**18/11 — Coleta Mint concluída** (`_handoff/dados/mint.md`, foto do Leo em `_handoff/dados/leo-about-mint.jpg`; FICHA atualizada; sem tela de senha). B1-mídia (Haiku) em andamento; depois B1a/B1b.
+
+## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
+-
+
+## Pendências do cliente
+- Ver `cliente/FICHA.md` §Pendências (senha Mint, horário, preços/garantia, anos de experiência, e-mail/domínio, nota GBP, autorização de mídia).
+
+## Custo (anote ao fim de cada bloco: subagentes lançados, modelos, observação)
+| Bloco | Agentes (modelo) | Rodadas de correção | Obs. |
+|---|---|---|---|

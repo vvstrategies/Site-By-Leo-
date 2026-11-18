@@ -1,0 +1,99 @@
+/* Seção: Avaliações do Google (Herbo 02)
+   Partial: app/partials/home/avaliacoes.php · Dono na Fase 2: B4
+   JS: assets/src/js/modulos/fitas.js
+   Também define o CSS BASE DAS FITAS (.fita*), usado por avaliacoes, mural-videos e galeria-antes-depois.
+   Sem JS ou com movimento reduzido: a fita vira rolagem horizontal manual (overflow-x). */
+
+/* ---- base das fitas ---- */
+.fita {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #0000, #000 24px, #000 calc(100% - 24px), #0000);
+  mask-image: linear-gradient(90deg, #0000, #000 24px, #000 calc(100% - 24px), #0000);
+}
+.fita::-webkit-scrollbar { display: none; }
+@media (min-width: 768px) {
+  .fita {
+    -webkit-mask-image: linear-gradient(90deg, #0000, #000 72px, #000 calc(100% - 72px), #0000);
+    mask-image: linear-gradient(90deg, #0000, #000 72px, #000 calc(100% - 72px), #0000);
+  }
+}
+.fita__pista { display: flex; width: max-content; }
+.fita__trilho { display: flex; flex: none; gap: var(--fita-gap, 12px); padding-right: var(--fita-gap, 12px); }
+.fita--anda { overflow: hidden; }
+.fita--anda .fita__pista {
+  animation: fita-correr var(--fita-dur, 60s) linear infinite;
+  will-change: transform;
+}
+.fita--anda[data-fita="direita"] .fita__pista,
+.fita--anda[data-fita="reversa"] .fita__pista { animation-direction: reverse; }
+.fita--anda:hover .fita__pista,
+.fita--anda:focus-within .fita__pista,
+.fita--fora .fita__pista,
+.fita--aba-oculta .fita__pista { animation-play-state: paused; }
+.fita:focus-visible { outline-offset: -3px; }
+.fita--manual { scrollbar-width: thin; }
+.fita--manual .fita__trilho[aria-hidden="true"] { display: none; }
+@keyframes fita-correr {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(var(--fita-volta, 1000px) * -1), 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fita__pista { animation: none !important; }
+}
+
+/* ---- cartão de avaliação ---- */
+.avaliacoes__fitas { --fita-gap: 12px; }
+@media (min-width: 768px) { .avaliacoes__fitas { --fita-gap: 16px; } }
+
+.avaliacao-card {
+  display: flex;
+  flex: 0 0 280px;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--color-azul-100);
+  border-radius: var(--radius-card);
+  background: #fff;
+  text-align: left;
+}
+@media (min-width: 768px) { .avaliacao-card { flex-basis: 340px; padding: 24px; } }
+
+.avaliacao-card__topo { display: flex; align-items: center; gap: 12px; }
+.avaliacao-card__avatar {
+  display: grid;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--av, var(--color-azul));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+/* paleta dos avatares (cor por nome, ver avaliacao_cor() em avaliacoes.php); todas >= 5,9:1 com branco */
+.av-0 { --av: #9a3f12; } /* terracota 6,8 */
+.av-1 { --av: #1f5bc1; } /* azul 6,3 */
+.av-2 { --av: #2c5f8f; } /* azul-aço 6,7 */
+.av-3 { --av: #0a6f7a; } /* turquesa escuro 5,9 */
+.av-4 { --av: #3f6b1f; } /* verde-oliva 6,3 */
+.av-5 { --av: #7a2440; } /* vinho 9,8 */
+.av-6 { --av: #5d4f8c; } /* roxo acinzentado 7,1 */
+.av-7 { --av: #7a5a00; } /* ocre 6,4 */
+.avaliacao-card__nome { color: var(--color-ink); font-size: 15px; font-weight: 700; line-height: 20px; }
+.avaliacao-card__meta { display: flex; align-items: center; gap: 12px; }
+.avaliacao-card__estrelas { display: inline-flex; gap: 1px; color: #d99100; }
+.avaliacao-card__data { color: color-mix(in srgb, var(--color-ink) 68%, white); font-size: 12px; line-height: 16px; }
+.avaliacao-card__texto {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-ink) 82%, white);
+  font-size: 14px;
+  line-height: 21px;
+  display: -webkit-box;
+  -webkit-line-clamp: 10;
+  line-clamp: 10;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

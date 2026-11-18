@@ -1,0 +1,89 @@
+/* Seção: Grade de serviços (Herbo 03, véu azul)
+   Partial: app/partials/home/grade-servicos.php · Dono na Fase 2: B2
+   Prefixo: .grade-servicos__* */
+
+.grade-servicos__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) { .grade-servicos__grade { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+@media (min-width: 1024px) { .grade-servicos__grade { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+
+.grade-servicos__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  aspect-ratio: 4 / 3;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-navy);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+@media (max-width: 639px) { .grade-servicos__card { aspect-ratio: auto; } }
+@media (min-width: 640px) { .grade-servicos__card { aspect-ratio: 1 / 1; } }
+.grade-servicos__grade > li { min-width: 0; }
+
+.grade-servicos__midia {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+/* véu azul: sobe do navy sólido embaixo (texto legível) até quase transparente no topo */
+.grade-servicos__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(7, 27, 72, 0.12) 0%, rgba(7, 27, 72, 0.55) 40%, rgba(7, 27, 72, 0.92) 78%, var(--color-navy) 100%);
+  transition: opacity 0.35s var(--ease-qoves);
+}
+
+.grade-servicos__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+}
+.grade-servicos__titulo { color: #fff; }
+.grade-servicos__frase { font-size: 15px; line-height: 22px; color: rgba(255, 255, 255, 0.9); }
+.grade-servicos__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+  color: #fff;
+}
+.grade-servicos__seta { transform: rotate(90deg); transition: transform 0.4s var(--ease-out-expo); }
+
+.grade-servicos__card:focus-visible {
+  outline: 3px solid var(--color-azul);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .grade-servicos__card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-navy) 60%, transparent); }
+  .grade-servicos__card:hover .grade-servicos__midia { transform: scale(1.05); }
+  .grade-servicos__card:hover .grade-servicos__seta { transform: rotate(90deg) translateY(-4px); }
+}
+.grade-servicos__card:focus-visible .grade-servicos__midia { transform: scale(1.05); }
+
+@media (prefers-reduced-motion: reduce) {
+  .grade-servicos__card, .grade-servicos__midia, .grade-servicos__seta { transition: none; }
+  .grade-servicos__card:hover, .grade-servicos__card:hover .grade-servicos__midia { transform: none; }
+}

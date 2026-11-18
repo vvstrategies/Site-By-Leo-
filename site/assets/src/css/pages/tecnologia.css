@@ -1,0 +1,62 @@
+/* /como-trabalhamos (base: Tecnologia da Riveliny). Usa os componentes .pg-* de sobre.css. */
+.como-video { width: min(100%, 300px); margin-inline: auto; }
+@media (width >= 64rem) { .como-video { width: 320px; margin-inline: 0 auto; } }
+
+.como-etapa { display: grid; gap: 28px; align-items: center; }
+.como-etapa + .como-etapa { margin-top: 64px; }
+.como-etapa__media { width: min(100%, 260px); margin-inline: auto; }
+.como-etapa__num { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-azul); color: #fff; font-weight: 700; }
+.como-etapa h3 { margin-top: 16px; color: var(--color-navy); }
+.como-etapa p { margin-top: 12px; max-width: 520px; color: color-mix(in srgb, var(--color-ink) 74%, transparent); }
+@media (width < 40rem) { .como-etapa__texto { text-align: center; } .como-etapa p { margin-inline: auto; } }
+@media (width >= 40rem) {
+  /* grade de cards (2 colunas em tablet, 3 no desktop (como o bloco de 3 cards da Tecnologia da Riveliny): mídia em cima, texto embaixo */
+  .como-etapas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+  .como-etapa { display: flex; flex-direction: column; align-items: stretch; gap: 20px; }
+  .como-etapa + .como-etapa { margin-top: 0; }
+  .como-etapa__media { width: 100%; margin-inline: 0; }
+  .como-etapa__media .pg-frame--vertical { aspect-ratio: 4 / 5; }
+  .como-etapa__texto { text-align: left; }
+  .como-etapa h3 { margin-top: 12px; }
+}
+@media (width >= 64rem) { .como-etapas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.como-equip { display: grid; gap: 40px; align-items: center; }
+@media (width >= 64rem) { .como-equip { grid-template-columns: minmax(0, 560px) 360px; justify-content: center; gap: 112px; align-items: center; } .como-equip .como-video { width: 100%; margin: 0; } }
+.como-equip__itens { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; max-width: 520px; }
+.como-equip__itens li { display: flex; align-items: flex-start; gap: 12px; color: var(--color-navy); font-weight: 600; text-align: left; }
+.como-equip__itens li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: 8px; border-radius: 50%; background: var(--color-azul); }
+@media (width < 64rem) { .como-equip__itens { margin-inline: auto; } }
+
+/* Comparativo "caseira x extração": cartão por linha no mobile, tabela a partir de 64rem */
+.como-cmp { display: grid; gap: 16px; max-width: 1000px; margin-inline: auto; }
+.como-cmp__cab { display: none; }
+.como-cmp__linha { display: grid; gap: 8px; padding: 20px; border-radius: var(--radius-card); background: #fff; }
+.como-cmp__tema { color: var(--color-navy); font-size: 18px; font-weight: 700; }
+.como-cmp__lado { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--color-azul-50); color: color-mix(in srgb, var(--color-ink) 74%, transparent); }
+.como-cmp__lado--pj { background: var(--color-azul); color: #fff; font-weight: 600; }
+.como-cmp__rot { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; }
+@media (width >= 64rem) {
+  .como-cmp { gap: 10px; }
+  .como-cmp__cab, .como-cmp__linha { display: grid; grid-template-columns: 200px 1fr 1fr; gap: 10px; align-items: stretch; }
+  .como-cmp__cab span { padding: 0 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-navy); }
+  .como-cmp__cab span:last-child { color: var(--color-azul); }
+  .como-cmp__linha { padding: 10px; }
+  .como-cmp__tema { align-self: center; padding-left: 10px; font-size: 16px; }
+  .como-cmp__lado { padding: 18px; }
+  .como-cmp__rot { display: none; }
+}
+
+/* Dúvidas (acordeão nativo) */
+.como-duvidas { display: grid; gap: 10px; max-width: 760px; margin-inline: auto; }
+.como-duvida { border-radius: var(--radius-card); background: #fff; border: 1px solid var(--color-azul-100); }
+.como-duvida h3 { margin: 0; font: inherit; }
+.como-duvida button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 14px 22px; color: var(--color-navy); font-weight: 700; text-align: left; cursor: pointer; }
+.como-duvida button svg { color: var(--color-azul); transform: rotate(180deg); transition: transform 0.3s var(--ease-out-expo); }
+.como-duvida.is-open button svg { transform: rotate(0deg); }
+.como-duvida__corpo > div { overflow: hidden; min-height: 0; }
+.como-duvida p { margin: 0; padding: 0 22px 20px; color: color-mix(in srgb, var(--color-ink) 74%, transparent); }
+/* acordeão suave: com JS (.is-pronto) o corpo fecha em 0fr e abre em 1fr */
+.como-duvida__corpo { display: grid; grid-template-rows: 1fr; }
+.is-pronto .como-duvida__corpo { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s var(--ease-out-expo), visibility 0s .4s; }
+.is-pronto .como-duvida.is-open .como-duvida__corpo { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s var(--ease-out-expo), visibility 0s; }
+@media (prefers-reduced-motion: reduce) { .is-pronto .como-duvida__corpo, .como-duvida button svg { transition: none; } }

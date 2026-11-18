@@ -1,0 +1,19 @@
+/* Seção: Cuidado técnico em cada etapa (dono: B1). 3 pilares: branco, azul-50 e um único bloco azul. */
+.cuidado-tecnico__foto { aspect-ratio: 4 / 3; }
+.cuidado-tecnico__pilar--claro .cuidado-tecnico__texto { background: #fff; color: var(--color-ink); }
+.cuidado-tecnico__pilar--suave .cuidado-tecnico__texto { background: var(--color-azul-50); color: var(--color-ink); }
+.cuidado-tecnico__pilar--azul .cuidado-tecnico__texto { background: var(--color-azul); color: #fff; }
+.cuidado-tecnico__pilar--claro .cuidado-tecnico__p,
+.cuidado-tecnico__pilar--suave .cuidado-tecnico__p { color: rgb(14 24 48 / 0.78); }
+.cuidado-tecnico__pilar--azul .cuidado-tecnico__p { color: rgb(255 255 255 / 0.92); }
+.cuidado-tecnico__pilar--claro h3,
+.cuidado-tecnico__pilar--suave h3 { color: var(--color-navy); }
+.cuidado-tecnico__eyebrow { color: var(--color-azul); }
+.cuidado-tecnico__pilar--azul .cuidado-tecnico__eyebrow { color: rgb(255 255 255 / 0.8); }
+.cuidado-tecnico__cta { padding-block: 56px; }
+@media (width >= 64rem) {
+  .cuidado-tecnico__foto { aspect-ratio: auto; min-height: 580px; }
+  .cuidado-tecnico__texto { padding-block: 48px; }
+}
+.cuidado-tecnico__topo { background: var(--color-azul-50); }
+

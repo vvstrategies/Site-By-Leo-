@@ -1,0 +1,17 @@
+node_modules/
+.env
+.DS_Store
+# mídia bruta do cliente (1,9 GB, HEIC/MOV): fica só no disco
+cliente/midia/
+# capturas e temporários
+_handoff/shots/
+_handoff/folhas/
+_handoff/teste-leo/
+site/storage/contato/*
+site/storage/uploads/*
+!site/storage/uploads/.gitkeep
+site/_design/
+site/public/dev-mobile.html
+site/og.png
+site/public/assets/dist/
+*.log

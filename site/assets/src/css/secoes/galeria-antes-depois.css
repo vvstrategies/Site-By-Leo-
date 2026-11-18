@@ -1,0 +1,71 @@
+/* Seção: Galeria de antes e depois (Herbo 05)
+   Partial: app/partials/home/galeria-antes-depois.php · Dono na Fase 2: B4
+   JS: assets/src/js/modulos/fitas.js · base das fitas (.fita*): ver avaliacoes.css.
+   Díptico parado com divisor AZUL (na Herbo era lima). Prefixo: .galeria-antes-depois__* / .par-card*. */
+.galeria-antes-depois__fitas { --fita-gap: 16px; }
+@media (min-width: 768px) { .galeria-antes-depois__fitas { --fita-gap: 24px; } }
+
+.par-card { flex: 0 0 280px; margin: 0; }
+@media (min-width: 768px) { .par-card { flex-basis: 340px; } }
+
+.par-card__diptico {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 196px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-azul-100);
+}
+@media (min-width: 768px) { .par-card__diptico { height: 240px; } }
+
+.par-card__meia { position: relative; overflow: hidden; }
+.par-card__meia img { width: 100%; height: 100%; object-fit: cover; }
+
+/* divisor azul entre as duas metades (contorno branco para destacar sobre fotos escuras) */
+.par-card__meia + .par-card__meia::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 1;
+  width: 3px;
+  background: var(--color-azul);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.75);
+}
+
+.par-card__rotulo {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(4 14 41 / 0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+.par-card__rotulo--depois { right: 10px; left: auto; background: var(--color-azul); }
+
+.par-card__legenda {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+  color: var(--color-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: left;
+}
+.par-card__num {
+  color: var(--color-azul);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* legendas com a mesma altura (1 ou 2 linhas) para as fileiras ficarem alinhadas no celular */
+@media (max-width: 767px) { .par-card__legenda { min-height: 40px; } }

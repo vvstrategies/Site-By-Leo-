@@ -1,0 +1,135 @@
+/* Seção: Antes e depois (comparador Herbo 01) — dono: B1. O bloco .comparador* é genérico (reuso nas páginas de serviço). */
+.antes-e-depois__grade { display: grid; gap: 36px; align-items: start; }
+.antes-e-depois__kicker {
+  display: inline-block;
+  margin-top: 24px;
+  margin-bottom: 12px;
+  padding: 5px 12px;
+  border: 1px solid var(--color-azul-100);
+  border-radius: 999px;
+  background: var(--color-azul-50);
+  color: var(--color-azul);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.antes-e-depois__p { margin-top: 20px; max-width: 520px; color: rgb(14 24 48 / 0.78); }
+.antes-e-depois__lista { margin: 24px 0 0; padding: 0; list-style: none; max-width: 520px; text-align: left; }
+.antes-e-depois__lista li { position: relative; padding: 9px 0 9px 24px; color: var(--color-navy); font-weight: 500; }
+.antes-e-depois__lista li::before { content: ""; position: absolute; left: 0; top: 1.05em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-azul); }
+.antes-e-depois__figura { margin: 0; justify-self: center; width: 100%; max-width: 480px; }
+.antes-e-depois__legenda { margin-top: 14px; text-align: center; font-size: 14px; color: rgb(14 24 48 / 0.7); }
+.antes-e-depois__objecao { max-width: 520px; padding: 18px 20px; border-radius: 16px; background: var(--color-azul-50); text-align: left; font-size: 15px; line-height: 1.55; color: rgb(14 24 48 / 0.8); }
+.antes-e-depois__pergunta { margin-bottom: 4px; font-weight: 700; color: var(--color-navy); }
+.antes-e-depois__cta { margin-top: 24px; }
+@media (width < 64rem) {
+  .antes-e-depois__p, .antes-e-depois__lista, .antes-e-depois__objecao { margin-inline: auto; }
+  .antes-e-depois__cta { display: flex; justify-content: center; }
+}
+@media (width >= 64rem) {
+  .antes-e-depois__grade {
+    grid-template-columns: 5fr 7fr;
+    grid-template-areas: "intro figura" "fecho figura";
+    column-gap: 72px;
+    row-gap: 28px;
+  }
+  .antes-e-depois__intro { grid-area: intro; }
+  .antes-e-depois__fecho { grid-area: fecho; text-align: left; margin: 0; }
+  .antes-e-depois__figura { grid-area: figura; max-width: 560px; justify-self: center; }
+}
+
+/* ---- Comparador ---- */
+.comparador {
+  --pct: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 24px;
+  background: var(--color-azul-50);
+  box-shadow: 0 18px 48px -24px rgb(7 27 72 / 0.35);
+}
+.comparador__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% var(--pos, 40%);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.comparador__depois { --pos: var(--pos-depois, 40%); }
+.comparador__antes { --pos: var(--pos-antes, 40%); clip-path: inset(0 calc(100% - var(--pct)) 0 0); }
+.comparador__rotulos {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  pointer-events: none;
+}
+.comparador__rotulo {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgb(7 27 72 / 0.72);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.comparador__range {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  cursor: grab;
+  touch-action: pan-y; /* horizontal move o fio; vertical continua rolando a página */
+}
+.comparador__range:active { cursor: grabbing; }
+.comparador__range::-webkit-slider-runnable-track { height: 100%; background: none; }
+.comparador__range::-moz-range-track { height: 100%; background: none; }
+.comparador__range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 2px; height: 100%; background: none; border: 0; }
+.comparador__range::-moz-range-thumb { width: 2px; height: 100%; background: none; border: 0; border-radius: 0; }
+.comparador__range:focus-visible { outline: 2px solid var(--color-azul); outline-offset: -4px; border-radius: 24px; }
+.comparador__fio {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pct);
+  z-index: 2;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--color-azul);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.85);
+  pointer-events: none;
+}
+.comparador__punho {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--color-azul);
+  color: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 4px 14px rgb(7 27 72 / 0.4);
+}
+.comparador__range:focus-visible + .comparador__fio .comparador__punho { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--color-vermelho); }

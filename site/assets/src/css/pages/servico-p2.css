@@ -1,0 +1,63 @@
+﻿/* servico-p2 — blocos-assinatura: perguntas (.perg) e famílias (.fam). Dono: P2 */
+
+/* ---------- perguntas: roteiro de decisão ---------- */
+.perg__topo { max-width: 680px; margin-inline: auto; text-align: center; }
+.perg__corpo { margin-top: 40px; display: grid; gap: 28px; }
+.perg__corpo--foto { max-width: 1100px; margin-inline: auto; }
+@media (min-width: 1024px) {
+  .perg__corpo { margin-top: 64px; }
+  .perg__corpo--foto { grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+}
+.perg__foto { position: relative; margin: 0; border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-azul-100); }
+@media (min-width: 1024px) { .perg__foto { aspect-ratio: 3 / 4; position: sticky; top: 112px; } }
+.perg__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.perg__chip { position: absolute; left: 16px; bottom: 16px; padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--color-navy); font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px -12px rgba(7, 27, 72, .4); }
+.perg__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.perg__item { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding: 20px; background: #fff; border: 1px solid var(--color-azul-100); border-radius: var(--radius-card); }
+@media (min-width: 640px) { .perg__item { grid-template-columns: 56px 1fr; gap: 20px; padding: 28px; } }
+/* fio azul ligando as perguntas (o caminho da decisão) */
+.perg__item:not(:last-child)::after { content: ""; position: absolute; left: 43px; bottom: -17px; width: 2px; height: 18px; background: var(--color-azul); opacity: .35; }
+@media (min-width: 640px) { .perg__item:not(:last-child)::after { left: 55px; } }
+.perg__num { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--color-navy); color: #fff; font-weight: 700; font-size: 20px; }
+@media (min-width: 640px) { .perg__num { width: 56px; height: 56px; font-size: 24px; } }
+.perg__txt p { margin-top: 8px; color: color-mix(in srgb, var(--color-ink) 78%, transparent); }
+.perg__nota { max-width: 640px; margin: 32px auto 0; padding: 16px 20px; border-left: 3px solid var(--color-azul); background: #fff; border-radius: 0 12px 12px 0; text-align: left; font-size: 15px; line-height: 22px; }
+
+/* ---------- famílias: lâmina, tela, tecido ---------- */
+.fam__topo { display: grid; gap: 28px; }
+.fam__intro { max-width: 680px; margin-inline: auto; text-align: center; }
+.fam__card { background: #fff; }
+@media (min-width: 1024px) {
+  .fam__topo--foto { grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; }
+  .fam__topo--foto .fam__intro { margin: 0; text-align: left; }
+  .fam__topo--foto .sv-filete { margin-inline: 0; }
+}
+.fam__foto { margin: 0; border-radius: var(--radius-card); overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-azul-100); }
+@media (min-width: 1024px) { .fam__foto { aspect-ratio: 1 / 1; } }
+.fam__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.fam__grade { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 1024px) { .fam__grade { margin-top: 64px; grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+.fam__card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--color-azul-100); border-radius: var(--radius-card); background: #fff; }
+@media (min-width: 640px) { .fam__card { padding: 32px; } }
+.fam__glifo { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--color-azul-50); color: var(--color-azul); }
+.fam__glifo svg { width: 36px; height: 36px; }
+.fam__dl { margin: 0; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.fam__linha { padding: 14px 16px; border-radius: 14px; }
+.fam__linha dt { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-azul); }
+.fam__linha dd { margin: 6px 0 0; font-size: 15px; line-height: 22px; }
+.fam__linha--exemplos { padding: 0 0 14px; border-bottom: 1px solid var(--color-azul-100); border-radius: 0; }
+.fam__linha--limpeza { background: var(--color-azul-50); margin-top: auto; }
+.fam__nota { margin: 28px auto 0; max-width: 680px; text-align: center; font-size: 15px; line-height: 22px; color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
+
+/* cartões alinhados linha a linha (sem buraco entre "o que acumula" e "como se limpa") */
+.fam__linha--limpeza { margin-top: 0; }
+.fam__dl { flex: 0 1 auto; }
+@media (min-width: 1024px) {
+  .fam__grade { grid-template-rows: auto; }
+  .fam__card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .fam__card > * + * { margin-top: 16px; }
+  .fam__dl { display: contents; }
+  .fam__linha { margin-top: 12px; }
+  .fam__card > .fam__glifo { margin-top: 0; }
+  .fam__linha--limpeza { align-self: stretch; }
+}

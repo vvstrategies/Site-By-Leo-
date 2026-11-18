@@ -1,0 +1,79 @@
+/* Seção: Mural de vídeos (Herbo 06)
+   Partial: app/partials/home/mural-videos.php · Dono na Fase 2: B4
+   JS: assets/src/js/modulos/fitas.js (loop) + video-preguicoso.js
+   Base das fitas (.fita*): ver avaliacoes.css. Prefixo: .mural-videos__* / .mural-peca*. */
+.mural-videos__fitas { --fita-gap: 12px; --mural-h: 220px; }
+@media (min-width: 768px) { .mural-videos__fitas { --fita-gap: 16px; --mural-h: 280px; } }
+
+.mural-peca {
+  position: relative;
+  flex: none;
+  height: var(--mural-h);
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--color-azul-100);
+}
+.mural-peca--reel { width: calc(var(--mural-h) * 0.5625); }
+.mural-peca--foto { width: calc(var(--mural-h) * 0.78); }
+.mural-peca--aval {
+  display: flex;
+  width: calc(var(--mural-h) * 1.4);
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 18px;
+  border: 1px solid var(--color-azul-100);
+  background: #fff;
+}
+@media (min-width: 768px) { .mural-peca--aval { width: calc(var(--mural-h) * 1.25); padding: 24px; gap: 16px; } }
+
+.mural-peca video,
+.mural-peca img { width: 100%; height: 100%; object-fit: cover; }
+
+/* véu que sustenta o rótulo (navy, só em peças com imagem) */
+.mural-peca--reel::after,
+.mural-peca--foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgb(4 14 41 / 0.18) 0%, rgb(4 14 41 / 0) 38%, rgb(4 14 41 / 0.82) 100%);
+}
+.mural-peca__rotulo {
+  position: absolute;
+  inset: auto 12px 12px;
+  z-index: 1;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 17px;
+  text-wrap: balance;
+}
+@media (min-width: 768px) { .mural-peca__rotulo { font-size: 14px; line-height: 18px; } }
+.mural-peca__selo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  color: rgb(255 255 255 / 0.9);
+  line-height: 0;
+}
+.mural-peca__selo svg { width: 18px; height: 18px; }
+
+.mural-peca__citacao {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-ink) 85%, white);
+  font-size: 14px;
+  line-height: 21px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  line-clamp: 8;
+  overflow: hidden;
+}
+@media (min-width: 768px) { .mural-peca__citacao { font-size: 15px; line-height: 23px; -webkit-line-clamp: 8; line-clamp: 8; } }
+.mural-peca__topo { display: flex; align-items: center; gap: 12px; }
+.mural-peca__quem { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.mural-peca__nome { color: var(--color-ink); font-size: 14px; font-weight: 700; line-height: 18px; }
+.mural-peca__estrelas { display: inline-flex; flex: none; gap: 1px; color: #d99100; }

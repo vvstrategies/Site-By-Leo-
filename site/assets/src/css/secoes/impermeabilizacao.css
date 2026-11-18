@@ -1,0 +1,69 @@
+/* Seção da home: Impermeabilização (acordeão que troca o vídeo)
+   Partial: app/partials/home/impermeabilizacao.php · Dono na Fase 2: B2
+   Estrutura herdada da Riveliny ("Tecnologias"), fundo claro (azul-50). */
+
+/* Moldura: estica até a altura da coluna do acordeão (sem vazio ao lado); vídeo 9:16 recortado só de leve */
+.impermeabilizacao__moldura {
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--color-navy);
+  box-shadow: 0 32px 64px -32px color-mix(in srgb, var(--color-navy) 55%, transparent);
+}
+@media (min-width: 768px) { .impermeabilizacao__moldura { aspect-ratio: auto; max-width: none; min-height: 420px; margin-inline: 0; } }
+@media (min-width: 1024px) { .impermeabilizacao__moldura { border-radius: var(--radius-xl3); min-height: 560px; } }
+
+/* um vídeo por item do acordeão, troca com fade + leve zoom */
+.impermeabilizacao__slide { opacity: 0; transform: scale(1.04); transition: opacity 0.7s var(--ease-qoves), transform 1.2s var(--ease-out-expo); }
+.impermeabilizacao__slide.is-ativa { opacity: 1; transform: none; }
+
+/* Acordeão: item aberto: borda e título azuis; fechado: branco com borda suave */
+.home-acc { color: var(--color-navy); }
+.home-acc:not(.is-open):hover { background: var(--color-azul-50); border-color: var(--color-azul); }
+.home-acc.is-open { background: #fff; border-color: var(--color-azul); box-shadow: 0 16px 32px -20px color-mix(in srgb, var(--color-azul) 55%, transparent); }
+.home-acc.is-open h3 .t-h3 { color: var(--color-azul); }
+.home-acc button:focus-visible { outline: 3px solid var(--color-azul); outline-offset: -3px; border-radius: var(--radius-card); }
+
+@media (prefers-reduced-motion: reduce) {
+  .impermeabilizacao__slide { transition: none; transform: none; }
+}
+
+/* Dois cartões (ref. Herbo print 7): "O que ela faz" azul-marinho com check, "Como fazer durar" branco com relógio */
+.imp-cartao { border-radius: var(--radius-card); padding: 28px 24px; height: 100%; }
+@media (min-width: 768px) { .imp-cartao { padding: 36px 40px; } }
+.imp-cartao--azul { background: linear-gradient(160deg, var(--color-navy) 20%, var(--color-navy-800) 100%); color: #fff; }
+.imp-cartao--branco { background: #fff; color: var(--color-navy); border: 1px solid var(--color-azul-100); box-shadow: 0 16px 32px -24px color-mix(in srgb, var(--color-navy) 40%, transparent); }
+.imp-cartao__lista { display: flex; flex-direction: column; gap: 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+.imp-cartao__lista li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 24px; }
+.imp-cartao--azul li { color: rgba(255, 255, 255, 0.92); }
+.imp-cartao--branco li { color: color-mix(in srgb, var(--color-ink) 78%, transparent); }
+.imp-cartao__ico { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+.imp-cartao--azul .imp-cartao__ico { color: #8fb4ff; }
+.imp-cartao--branco .imp-cartao__ico { color: var(--color-azul); }
+
+/* botão secundário (vidro branco) some sobre fundo claro: contorno azul */
+.btn--sobre-claro { --btn-bg: transparent; --btn-fg: var(--color-azul); box-shadow: inset 0 0 0 2px var(--color-azul); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.btn--sobre-claro:hover { box-shadow: inset 0 0 0 2px var(--color-azul); }
+
+/* Faixa final: ressalva à esquerda, botões à direita (lg); empilha no mobile */
+.imp-faixa { display: flex; flex-direction: column; gap: 20px; }
+.imp-faixa__botoes { display: flex; flex-direction: column; gap: 12px; }
+.imp-faixa__botoes > * { width: 100%; justify-content: center; }
+@media (min-width: 640px) { .imp-faixa__botoes { flex-direction: row; flex-wrap: wrap; justify-content: center; } .imp-faixa__botoes > * { width: auto; } }
+@media (min-width: 1024px) {
+  .imp-faixa { gap: 20px; padding: 28px 36px; border-radius: var(--radius-card); background: #fff; border: 1px solid var(--color-azul-100); }
+  .imp-faixa__botoes { justify-content: flex-start; }
+}
+@media (min-width: 1200px) {
+  .imp-faixa { flex-direction: row; align-items: center; justify-content: space-between; gap: 48px; }
+  .imp-faixa__texto { flex: 1; max-width: 640px; }
+  .imp-faixa__botoes { flex: none; justify-content: flex-end; }
+}
+.imp-vale { padding: 24px 28px; border-radius: var(--radius-card); background: #fff; box-shadow: inset 4px 0 0 var(--color-azul); }
+
+/* cartões lado a lado: a lista ocupa a altura toda e distribui os itens (sem sobra no cartão mais curto) */
+.imp-cartao { display: flex; flex-direction: column; }
+@media (min-width: 1024px) { .imp-cartao__lista { flex: 1; justify-content: center; gap: 20px; } }

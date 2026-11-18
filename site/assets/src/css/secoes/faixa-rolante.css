@@ -1,0 +1,33 @@
+/* Seção: Faixa rolante (dono: B1). Fundo azul-50 com texto escuro: hero branca acima, pilares abaixo. */
+.faixa-rolante { background: var(--color-azul-50); color: var(--color-ink); }
+.faixa-rolante .marquee { border-color: var(--color-azul-100); }
+.faixa-rolante .marquee__group { gap: 0; padding-right: 0; }
+.faixa-rolante__item {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-navy);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.faixa-rolante__item::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-inline: 48px;
+  border-radius: 50%;
+  background: var(--color-azul);
+  flex: none;
+}
+@media (width < 48rem) {
+  .faixa-rolante__item { font-size: 14px; }
+  .faixa-rolante__item::after { margin-inline: 28px; }
+}
+/* Sem movimento: o JS não anima; os itens quebram em linhas centralizadas */
+@media (prefers-reduced-motion: reduce) {
+  .faixa-rolante .marquee { height: auto; -webkit-mask-image: none; mask-image: none; padding: 16px 20px; }
+  .faixa-rolante .marquee__track { height: auto; width: 100%; justify-content: center; }
+  .faixa-rolante .marquee__group { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+  .faixa-rolante__item::after { margin-inline: 16px; }
+}

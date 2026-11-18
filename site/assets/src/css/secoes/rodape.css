@@ -1,0 +1,23 @@
+/* Seção: Rodapé
+   Partial: (ver abaixo) · Dono na Fase 2: B3
+   Arquivo: app/partials/footer.php (estilos base em components.css).
+   Prefixo de classes sugerido: .rodape__* (evita colisão entre agentes). */
+
+/* Faixa "Atendemos": links das páginas de região (B3) */
+.rodape__regioes { display: flex; flex-direction: column; gap: 14px; border-top: 1px solid rgb(255 255 255 / 0.1); padding-top: 24px; }
+.rodape__link { display: inline-flex; align-items: center; min-height: 28px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s, color .2s; }
+.rodape__link:hover { text-decoration-color: currentColor; color: #fff; }
+@media (max-width: 1023px) { .rodape__link { min-height: 44px; } }
+
+/* Toque >= 44px nas listas Institucional e Serviços no mobile, sem mudar o espaçamento visual */
+@media (max-width: 1023px) {
+  .rodape__lista { gap: 0; }
+  .rodape__lista a { display: flex; align-items: center; min-height: 44px; padding-block: 4px; line-height: 20px; }
+}
+
+/* Toque >= 44px: Política, Cookies, Voltar ao topo e ícones sociais (mobile/tablet) */
+@media (max-width: 1023px) {
+  .rodape__legal > :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer .rede { height: 44px; }
+  .site-footer .rede__icone { width: 44px; height: 44px; }
+}

@@ -1,0 +1,117 @@
+/* Páginas institucionais (P4): /sobre, /como-trabalhamos, /contato, política e 404.
+   Base visual da Riveliny (sobre/tecnologia/contato), recolorida: branco predominante, azul de apoio.
+   Prefixo .pg-* = componentes compartilhados das páginas institucionais; .sobre-* só em /sobre. */
+
+/* ---------- Hero clara (header com data-header-tema="escuro") ---------- */
+.pg-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+  padding-block: 120px 56px;
+}
+.pg-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(70% 60% at 100% 0%, color-mix(in srgb, var(--color-azul) 11%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, #fff 0%, var(--color-azul-50) 100%);
+}
+.pg-hero__grid { display: grid; gap: 40px; align-items: center; }
+.pg-hero__texto { max-width: 600px; }
+.pg-hero__intro { margin-top: 24px; max-width: 520px; color: color-mix(in srgb, var(--color-ink) 78%, transparent); }
+@media (width >= 64rem) {
+  .pg-hero { padding-block: 150px 100px; min-height: min(100svh, 820px); display: flex; align-items: center; }
+  .pg-hero > .wrap { width: 100%; }
+  .pg-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 64px; }
+}
+@media (width < 64rem) {
+  .pg-hero__texto { margin-inline: auto; text-align: center; }
+  .pg-hero__intro { margin-inline: auto; }
+}
+
+.pg-filete { display: block; width: 40px; height: 3px; margin-bottom: 20px; background: var(--color-vermelho); }
+@media (width < 64rem) { .pg-filete { margin-inline: auto; } }
+.pg-kicker { margin-bottom: 14px; color: var(--color-azul); }
+
+/* ---------- Molduras de mídia ---------- */
+.pg-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  background: var(--color-azul-100);
+  box-shadow: 0 24px 60px -28px color-mix(in srgb, var(--color-navy-950) 45%, transparent);
+}
+.pg-frame img, .pg-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pg-frame--retrato { aspect-ratio: 3 / 4; }
+.pg-frame--vertical { aspect-ratio: 9 / 16; }
+.pg-legenda { margin-top: 12px; font-size: 14px; line-height: 20px; color: color-mix(in srgb, var(--color-ink) 60%, transparent); }
+
+/* ---------- Seções ---------- */
+.pg-secao { padding-block: clamp(72px, 4rem + 3vw, 112px); }
+.pg-secao--tom { background: var(--color-azul-50); }
+.pg-cabeca { max-width: 640px; }
+.pg-cabeca--centro { margin-inline: auto; text-align: center; }
+.pg-cabeca--centro .pg-filete { margin-inline: auto; }
+@media (width < 64rem) { .pg-cabeca { margin-inline: auto; text-align: center; } .pg-cabeca .pg-filete { margin-inline: auto; } }
+.pg-cabeca p { margin-top: 16px; color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
+
+/* Cartões simples (branco com borda azul clara) */
+.pg-card {
+  height: 100%;
+  padding: 28px 24px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-azul-100);
+  background: #fff;
+  transition: border-color 0.25s var(--ease-qoves), transform 0.4s var(--ease-out-expo);
+}
+.pg-secao--tom .pg-card { border-color: transparent; }
+@media (hover: hover) { .pg-card:hover { transform: translateY(-3px); border-color: var(--color-azul); } }
+.pg-card h3 { margin-top: 16px; color: var(--color-navy); }
+.pg-card p { margin-top: 8px; color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
+.pg-card__icone { color: var(--color-azul); }
+@media (width < 64rem) { .pg-card { text-align: center; } .pg-card__icone { margin-inline: auto; } }
+
+/* Faixa de chamada final (um bloco de contraste por página) */
+.pg-cta { position: relative; isolation: isolate; overflow: hidden; background: var(--color-navy); color: #fff; text-align: center; }
+.pg-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 120% at 50% 0%, color-mix(in srgb, var(--color-azul) 45%, transparent), transparent 70%); }
+.pg-cta p { margin: 16px auto 0; max-width: 520px; color: rgb(255 255 255 / 0.88); }
+
+/* ---------- /sobre: linha do tempo ---------- */
+.sobre-linha-wrap { display: grid; gap: 40px; }
+@media (width >= 64rem) { .sobre-linha-wrap { grid-template-columns: 340px minmax(0, 1fr); gap: 96px; } .sobre-linha-wrap > .pg-cabeca { position: sticky; top: 120px; align-self: start; } }
+.sobre-linha { position: relative; margin: 0; padding: 0; list-style: none; }
+.sobre-linha::before { content: ""; position: absolute; left: 11px; top: 8px; bottom: 8px; width: 2px; background: var(--color-azul-100); }
+.sobre-marco { position: relative; padding: 0 0 36px 44px; }
+.sobre-marco:last-child { padding-bottom: 0; }
+.sobre-marco::before { content: ""; position: absolute; left: 4px; top: 6px; width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid var(--color-azul); }
+.sobre-marco__quando { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--color-azul-50); border: 1px solid var(--color-azul-100); color: var(--color-azul-700); font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.sobre-marco h3 { margin-top: 10px; color: var(--color-navy); }
+.sobre-marco p { margin-top: 6px; max-width: 560px; color: color-mix(in srgb, var(--color-ink) 72%, transparent); }
+
+/* ---------- /sobre: equipe ---------- */
+.sobre-equipe { display: grid; gap: 40px; align-items: center; }
+@media (width >= 64rem) { .sobre-equipe { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 80px; } }
+.sobre-fotos { display: grid; grid-template-columns: 1fr 0.62fr; gap: 14px; align-items: end; width: 100%; max-width: 560px; margin-inline: auto; }
+.sobre-fotos figure:last-child .pg-frame { aspect-ratio: 9 / 16; border-radius: 24px; }
+.sobre-pontos { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.sobre-pontos li { display: flex; align-items: center; gap: 12px; color: var(--color-navy); font-weight: 600; }
+.sobre-pontos li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--color-azul); }
+@media (width < 64rem) { .sobre-pontos { max-width: 360px; margin-inline: auto; text-align: left; } }
+
+/* Botão claro com contorno azul (para fundo branco) */
+
+/* Citações de avaliações (equipe) */
+.sobre-citacoes { display: grid; gap: 12px; margin-top: 48px; }
+@media (width >= 48rem) { .sobre-citacoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.sobre-citacao { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.pg-card--cta { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--color-navy); border-color: var(--color-navy); }
+.pg-secao--tom .pg-card--cta { border-color: var(--color-navy); }
+.pg-card--cta h3, .pg-card--cta p { color: #fff; }
+.pg-card--cta h3 { margin-top: 0; }
+.pg-card--cta p { color: rgb(255 255 255 / 0.88); }
+.sobre-citacao { margin: 0; padding: 16px 20px; border-left: 3px solid var(--color-azul); border-radius: 0 var(--radius-card) var(--radius-card) 0; background: var(--color-azul-50); text-align: left; }
+.sobre-citacao blockquote { margin: 0; color: var(--color-navy); font-weight: 500; }
+.sobre-citacao figcaption { margin-top: 6px; color: color-mix(in srgb, var(--color-ink) 60%, transparent); }

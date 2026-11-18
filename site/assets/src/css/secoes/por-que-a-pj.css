@@ -1,0 +1,26 @@
+/* Seção: Por que a PJ
+   Partial: app/partials/home/por-que-a-pj.php · Dono na Fase 2: B2
+   Prefixo: .por-que-a-pj__* */
+
+.por-que-a-pj__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; background: var(--color-navy-950); }
+/* < 1024: o recorte (sofá) é só uma faixa no topo, nítida (sem ampliar), que funde em navy sólido */
+.por-que-a-pj__faixa { position: absolute; inset: 0 0 auto 0; height: 400px; display: block; }
+.por-que-a-pj__faixa img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; display: block; }
+.por-que-a-pj__faixa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--color-navy-950) 25%, transparent) 0%, color-mix(in srgb, var(--color-navy-950) 55%, transparent) 55%, var(--color-navy-950) 100%); }
+@media (min-width: 640px) { .por-que-a-pj__faixa { height: 440px; } }
+/* véu: texto branco AA. Mobile: uniforme e denso (texto ocupa tudo); lg: gradiente denso à esquerda, sofá livre à direita */
+@media (min-width: 1024px) {
+  .por-que-a-pj__veu { background: linear-gradient(90deg, color-mix(in srgb, var(--color-navy-950) 92%, transparent) 0%, color-mix(in srgb, var(--color-navy-950) 80%, transparent) 38%, color-mix(in srgb, var(--color-navy-950) 38%, transparent) 100%); }
+}
+
+/* >= 1024: cartões claros e sólidos como na Riveliny (vidro cinza sobre o vídeo borrado ficava turvo) */
+@media (min-width: 1024px) {
+  .por-que-a-pj .hcard--vidro { --hc-bg: #fff; --hc-hover: linear-gradient(75deg, var(--color-navy) 18%, var(--color-azul) 99%); color: var(--color-ink); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .por-que-a-pj .hcard--vidro .hc-muted { color: color-mix(in srgb, var(--color-ink) 68%, transparent); }
+  .por-que-a-pj .hcard--vidro .hc-icon { color: var(--color-azul); }
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .por-que-a-pj .hcard--vidro:hover { color: #fff; }
+  .por-que-a-pj .hcard--vidro:hover .hc-muted { color: rgba(255, 255, 255, 0.9); }
+  .por-que-a-pj .hcard--vidro:hover .hc-icon { color: #fff; }
+}

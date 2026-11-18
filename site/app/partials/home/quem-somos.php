@@ -1,0 +1,55 @@
+<?php
+/**
+ * Seção: Quem somos (no lugar de "Quatro décadas" da Riveliny) — dono: B3 (Fase 2).
+ * Texto gigante vazado "DESDE 2020" + fotos F6 (técnico) e F2 (equipe) + cartão branco.
+ * Textos: app/data/textos-home.php['quem-somos']. CSS: assets/src/css/secoes/quem-somos.css.
+ */
+$t = data('textos-home')['quem-somos'] ?? [];
+$vazado = $t['vazado'] ?? ('DESDE ' . SITE['desde']);
+$titulo = $t['titulo'] ?? ('Desde ' . SITE['desde'] . ' cuidando dos estofados da sua casa');
+$dest = $t['destaque'] ?? '';
+$tituloHtml = e($titulo);
+if ($dest !== '' && str_contains($titulo, $dest)) {
+    $tituloHtml = str_replace(e($dest), '<strong class="font-bold text-azul">' . e($dest) . '</strong>', $tituloHtml);
+}
+$texto = $t['texto'] ?? 'A PJ Higienização é de Osasco e atende casas e empresas da Zona Oeste de São Paulo, com produtos biodegradáveis e não tóxicos.';
+$selos = $t['selos'] ?? [SITE['nota_google'] . ' no Google', SITE['total_avaliacoes'] . ' avaliações'];
+$botao = $t['botao'] ?? ['texto' => 'Conheça a PJ', 'href' => '/sobre'];
+$f6 = midia('F6');
+$f2 = midia('F2');
+$semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
+$partes = preg_split('/\s+/', trim($vazado)) ?: [$vazado];
+?>
+<section class="quem-somos relative isolate overflow-hidden bg-white" data-parallax-root>
+  <div class="wrap relative py-[72px] xl:grid xl:min-h-[820px] xl:grid-cols-[1fr_620px] xl:items-center xl:gap-10 xl:py-[100px]">
+    <div class="quem-somos__palco relative mx-auto w-full max-w-[560px] xl:mx-0 xl:max-w-none">
+      <p class="quem-somos__vazado" aria-hidden="true">
+        <?php foreach ($partes as $p): ?><span><?= e($p) ?></span><?php endforeach; ?>
+      </p>
+      <?php if ($f6): ?>
+        <div class="quem-somos__foto quem-somos__foto--f6" data-reveal="scale">
+          <?= img($semExt($f6), $f6['alt'], 'h-full w-full object-cover object-[55%_32%]', ['sizes' => '(min-width: 1024px) 440px, 78vw']) ?>
+        </div>
+      <?php endif; ?>
+      <?php if ($f2): ?>
+        <div class="quem-somos__foto quem-somos__foto--f2" data-reveal="scale">
+          <?= img($semExt($f2), $f2['alt'], 'h-full w-full object-cover object-[28%_22%]', ['sizes' => '(min-width: 1024px) 240px, 44vw']) ?>
+        </div>
+      <?php endif; ?>
+      <img src="<?= asset('assets/img/marca/pj-logo-circular.svg') ?>" alt="" aria-hidden="true" class="quem-somos__selo" width="120" height="120" loading="lazy">
+    </div>
+    <div class="quem-somos__cartao relative rounded-[32px] bg-white px-6 pb-10 pt-10 shadow-[0_4px_24px_color-mix(in_srgb,var(--color-navy-950)_14%,transparent)] md:px-[64px] md:pb-12 md:pt-14 xl:rounded-xl3" data-reveal="scale">
+      <span class="mb-5 block h-[3px] w-10 bg-vermelho max-xl:mx-auto" aria-hidden="true"></span>
+      <h2 class="t-h2 text-ink max-xl:text-center" data-reveal="lines"><?= $tituloHtml ?></h2>
+      <p class="mt-6 max-w-[520px] text-ink/72 max-xl:mx-auto max-xl:text-center"><?= e($texto) ?></p>
+      <ul class="mt-8 flex max-w-[507px] flex-col gap-3 max-xl:mx-auto" data-stagger>
+        <?php foreach ($selos as $i => $selo): ?>
+          <li class="flex h-[72px] items-center gap-5 rounded-card border border-azul px-6 text-azul md:pl-10">
+            <?= $i === 0 ? icon('selo-excelencia', 'size-[34px] flex-none') : icon('gestao', 'h-[32px] w-[34px] flex-none') ?><span class="t-h3"><?= e($selo) ?></span>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+      <div class="mt-10 flex justify-center"><?= btn($botao['texto'], $botao['href']) ?></div>
+    </div>
+  </div>
+</section>

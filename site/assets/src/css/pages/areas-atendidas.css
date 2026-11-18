@@ -1,0 +1,66 @@
+﻿/* Hub /areas-atendidas (P3). Usa os blocos .rg-* de regiao.css; aqui só o que é do hub (.aa-*). */
+.aa-hero { padding-block: 120px 64px; }
+.aa-hero__corpo { max-width: 860px; text-align: center; }
+.aa-hero__corpo .rg-filete { margin-inline: auto; }
+.aa-hero__corpo .rg-crumbs ol { justify-content: center; }
+.aa-hero__corpo .rg-hero__intro { margin-inline: auto; max-width: 680px; }
+.aa-hero__corpo .rg-hero__acoes { justify-content: center; }
+@media (width >= 64rem) { .aa-hero { padding-block: 160px 88px; } }
+
+.aa-grade { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+@media (width >= 40rem) { .aa-grade { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+@media (width >= 64rem) { .aa-grade { grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; } }
+
+.aa-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
+}
+.aa-card:focus-visible { outline: 3px solid var(--color-azul); outline-offset: 3px; }
+.aa-card__foto { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-azul-100); }
+.aa-card__foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; transition: transform 0.6s var(--ease-out-expo); }
+.aa-card__corpo { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 22px 24px 24px; }
+.aa-card__local { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-azul); }
+.aa-card__texto { font-size: 15px; line-height: 22px; color: color-mix(in srgb, var(--color-ink) 74%, transparent); }
+.aa-card__link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 12px; min-height: 44px; font-size: 15px; font-weight: 600; color: var(--color-azul); }
+.aa-card__seta { transform: rotate(90deg); transition: transform 0.4s var(--ease-out-expo); }
+@media (hover: hover) {
+  .aa-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--color-navy) 45%, transparent); }
+  .aa-card:hover .aa-card__foto img { transform: scale(1.05); }
+  .aa-card:hover .aa-card__seta { transform: rotate(90deg) translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) { .aa-card, .aa-card__foto img, .aa-card__seta { transition: none; } .aa-card:hover, .aa-card:hover .aa-card__foto img { transform: none; } }
+
+.aa-passos { margin-top: 40px; }
+@media (width >= 64rem) { .aa-passos { grid-template-columns: repeat(4, 1fr); margin-top: 56px; } }
+.aa-passos .rg-card { background: var(--color-azul-50); border-color: transparent; }
+
+/* Último cartão sem par: ocupa a linha inteira, em formato horizontal (sem buraco na grade) */
+@media (width >= 40rem) and (width < 64rem) { .aa-grade > li:last-child:nth-child(odd) { grid-column: span 2; } }
+@media (width >= 64rem) { .aa-grade > li:last-child:nth-child(3n+2) { grid-column: span 2; } .aa-grade > li:last-child:nth-child(3n+1) { grid-column: span 3; } }
+@media (width >= 40rem) {
+  .aa-grade > li:last-child:nth-child(odd) .aa-card,
+  .aa-grade > li:last-child:nth-child(3n+2) .aa-card { flex-direction: row; }
+  .aa-grade > li:last-child:nth-child(odd) .aa-card__foto,
+  .aa-grade > li:last-child:nth-child(3n+2) .aa-card__foto { flex: 0 0 50%; aspect-ratio: auto; }
+  .aa-grade > li:last-child:nth-child(odd) .aa-card__corpo,
+  .aa-grade > li:last-child:nth-child(3n+2) .aa-card__corpo { justify-content: center; }
+}
+@media (width >= 40rem) {
+  .aa-grade > li:last-child:nth-child(odd) .aa-card__foto,
+  .aa-grade > li:last-child:nth-child(3n+2) .aa-card__foto { position: relative; min-height: 220px; }
+  .aa-grade > li:last-child:nth-child(odd) .aa-card__foto img,
+  .aa-grade > li:last-child:nth-child(3n+2) .aa-card__foto img { position: absolute; inset: 0; }
+}
+
+@media (width >= 40rem) {
+  .aa-grade > li:last-child:nth-child(odd) .aa-card__link,
+  .aa-grade > li:last-child:nth-child(3n+2) .aa-card__link { margin-top: 8px; }
+}
+.aa-hero__corpo .rg-beneficios { margin-inline: auto; width: fit-content; max-width: 100%; }
