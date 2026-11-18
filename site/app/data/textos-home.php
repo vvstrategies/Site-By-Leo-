@@ -22,19 +22,19 @@ return [
 
     // 0. Meta da home (pedido ao orquestrador: home.php usa só SITE['name'] no title).
     'meta' => [
-        'title' => 'Higienização de Sofá a Domicílio em Osasco | PJ Higienização',
-        'description' => 'Higienização e impermeabilização de sofás, colchões e estofados no seu endereço, em Osasco e na Zona Oeste de SP. Nota 5,0 no Google. Orçamento sem custo.',
+        'title' => 'Carpet & Upholstery Cleaning in Orlando, FL | BY LEO',
+        'description' => 'Carpet, upholstery, sectional, area rug and mattress cleaning at your home in Orlando, Kissimmee and Greater Orlando, FL. Text Leo for a free quote.',
     ],
 
     // 1. Hero (dono: H). H1 com benefício + palavra-chave; local no kicker e no subtítulo.
     'hero' => [
-        'kicker' => 'Osasco, Zona Oeste de SP e cidades vizinhas',
-        'titulo' => 'Higienização de sofá a domicílio que deixa seu estofado limpo e cheiroso de novo',
-        'destaque' => 'limpo e cheiroso de novo',
-        'subtitulo' => 'Sofás, colchões, tapetes, cadeiras e persianas higienizados no seu endereço, com extração que puxa a sujeira de dentro do tecido e produtos biodegradáveis. Desde 2020.',
-        'botao' => ['texto' => 'Pedir orçamento sem custo', 'sms' => true, 'mensagem' => 'Olá! Vim pelo site e quero um orçamento de higienização.'],
-        'apoio' => 'Mande uma foto da peça pelo WhatsApp. Atendimento de segunda a sábado, das 8h às 19h.',
-        'selo' => '5,0 no Google · 52 avaliações',
+        'kicker' => 'Orlando, Kissimmee and Greater Orlando, FL',
+        'titulo' => 'Carpet and upholstery cleaning that comes to your home',
+        'destaque' => 'comes to your home',
+        'subtitulo' => 'Carpet, sofas, sectionals, area rugs and mattresses cleaned at your place, with the method matched to each fiber. Free quote by text or call.',
+        'botao' => ['texto' => 'Text Leo for a Quote', 'sms' => true, 'mensagem' => "Hi Leo! I found you on your website and I'd like a free quote."],
+        'apoio' => 'Send a photo of the piece and we confirm your price before we start.',
+        'selo' => 'Serving Orlando, Kissimmee and Greater Orlando',
     ],
 
     // 2. Faixa rolante. Itens curtos, sem ponto final: serviço (palavra-chave) alternado com prova/garantia.

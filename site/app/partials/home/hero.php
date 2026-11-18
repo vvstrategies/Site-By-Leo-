@@ -10,12 +10,12 @@ $titulo = e($t['titulo'] ?? 'Carpet and upholstery cleaning at your home');
 $dest = e($t['destaque'] ?? '');
 $h1 = ($dest !== '' && str_contains($titulo, $dest)) ? str_replace($dest, '<strong class="font-bold">' . $dest . '</strong>', $titulo) : $titulo;
 $colunas = [
-    ['col' => '', 'itens' => [['F1', 'tall'], ['V9', 'tall'], ['F8', 'mid'], ['F4', 'tall']]],
-    ['col' => 'home-hero__col--b', 'itens' => [['V11', 'tall'], ['F3', 'mid'], ['F11', 'tall'], ['F6', 'mid']]],
+    ['col' => '', 'itens' => [['F02', 'tall'], ['V03', 'tall'], ['F15', 'tall'], ['F19', 'tall']]],
+    ['col' => 'home-hero__col--b', 'itens' => [['F21', 'tall'], ['V18', 'tall'], ['F01', 'tall'], ['F17', 'tall']]],
 ];
 $semExt = static fn (string $p): string => preg_replace('/\.webp$/', '', ltrim($p, '/'));
 ?>
-<section class="home-hero relative isolate overflow-hidden" data-hero>
+<section class="home-hero home-hero--<?= $heroVariante ?? 'branco' ?> relative isolate overflow-hidden" data-hero>
   <div class="home-hero__fundo absolute inset-0 -z-10" aria-hidden="true"></div>
   <img src="<?= asset('assets/img/deco/curvas.svg') ?>" alt="" aria-hidden="true" class="home-hero__curves pointer-events-none absolute -z-10 max-w-none" width="2305" height="1151" data-parallax="0.1">
   <div class="home-hero__veu pointer-events-none absolute inset-x-0 top-10 -z-10 h-[520px]" aria-hidden="true"></div>
@@ -26,12 +26,9 @@ $semExt = static fn (string $p): string => preg_replace('/\.webp$/', '', ltrim($
       <h1 class="t-h1 home-hero__h1" data-hero-item data-split="lines"><?= $h1 ?></h1>
       <p class="home-hero__sub mt-6 max-w-[460px] max-lg:mx-auto" data-hero-item><?= e($t['subtitulo'] ?? '') ?></p>
       <?php $bt = $t['botao'] ?? []; ?>
-      <div class="mt-8 max-lg:flex max-lg:justify-center" data-hero-item><?= btn_sms($bt['texto'] ?? SITE['cta_sms'], ['msg' => $bt['mensagem'] ?? SITE['mensagem_sms']]) ?></div>
+      <div class="mt-8 flex flex-wrap items-center gap-3 max-lg:justify-center" data-hero-item><?= btn_sms($bt['texto'] ?? SITE['cta_sms'], ['msg' => $bt['mensagem'] ?? SITE['mensagem_sms']]) ?><?= btn_tel('', ['tipo' => 'secundario']) ?></div>
       <?php if (!empty($t['apoio'])): ?><p class="home-hero__apoio mt-4 max-w-[420px] max-lg:mx-auto" data-hero-item><?= e($t['apoio']) ?></p><?php endif; ?>
-      <p class="home-hero__selo mt-6 flex items-center gap-2 max-lg:justify-center" data-hero-item>
-        <span class="home-hero__estrelas" aria-hidden="true"><?php for ($i = 0; $i < 5; $i++): ?><svg viewBox="0 0 20 20" width="16" height="16" focusable="false"><path d="m10 1.6 2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L1.4 7.9l6-.8z" fill="currentColor"/></svg><?php endfor; ?></span>
-        <span><?= e($t['selo'] ?? (SITE['nota_google'] !== '' ? SITE['nota_google'] . ' on Google · ' . (int) SITE['total_avaliacoes'] . ' reviews' : SITE['area'])) ?></span>
-      </p>
+      <p class="home-hero__selo mt-6 max-lg:justify-center" data-hero-item><?= e($t['selo'] ?? SITE['area']) ?></p>
     </div>
   </div>
 
