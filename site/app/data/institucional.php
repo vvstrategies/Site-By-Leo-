@@ -1,221 +1,230 @@
 <?php
 /**
- * Textos das páginas institucionais: /sobre, /como-trabalhamos, /contato, 404.
- * Escritos por P4 (Fase 3); passada de conversão por CW (16/11), seguindo _handoff/briefs/guia-de-copy.md.
- * SÓ FATOS REAIS (desde 2020, 5,0 e 52 avaliações no Google, todas com 5 estrelas, Osasco, seg–sáb 8h–19h,
- * produtos biodegradáveis e não tóxicos, orçamento sem custo). Sem preço, prazo, garantia, certificação,
- * marca ou equipamento citado pelo nome. A foto F6 é "técnico da PJ": nenhuma fonte diz que é o Paulo.
- * Uso: data('institucional')['sobre'] etc. A política de privacidade tem o texto na própria página.
- * Títulos com <strong> são impressos sem escape (como antes). Campos marcados "NOVO (opcional)" ainda não são
- * renderizados: ver _handoff/entregas/cw-institucional.md.
+ * Textos das páginas institucionais (BY LEO, inglês americano): /about, /how-we-work, /contact, /privacy-policy, 404.
+ * Redator: B2 Frente A (18/11/2026). Campos novos e pendências: _handoff/entregas/B2-a.md.
+ * SÓ FATOS DA FICHA: sem preço, prazo de secagem em horas, garantia, eco/non-toxic/pet-safe, seguro/licença/IICRC,
+ * anos de experiência, data de início, horário, nota/nº de avaliações, "owner"/"founder"/"family-owned" (a confirmar).
+ * Canais: SMS e ligação (nunca WhatsApp). Mint só como menção de transição (nome anterior, mesmas avaliações e telefone).
+ * Uso: data('institucional')['sobre'] etc. Títulos com <strong> são impressos sem escape.
+ * Citações = trechos literais de avaliações do Google (_handoff/dados/avaliacoes.json), nome abreviado; nunca a que cita concorrente.
  */
 return [
 
-    // ---------------------------------------------------------------- /sobre
+    // ---------------------------------------------------------------- /about
     'sobre' => [
         'meta' => [
-            'title' => 'Sobre: higienização em Osasco desde 2020',
-            'description' => 'A PJ Higienização limpa e impermeabiliza sofás, colchões e tapetes no seu endereço desde 2020, em Osasco e na Zona Oeste de SP. Nota 5,0 no Google.',
+            'title' => 'About Leo | Carpet & Upholstery Cleaning in Orlando',
+            'description' => 'Meet Leo, the carpet and upholstery cleaner behind BY LEO, formerly Mint Carpet & Upholstery Cleaning. Free quote by text in Orlando and Kissimmee.',
         ],
-        'kicker' => 'Sobre a PJ',
-        'titulo' => 'Desde 2020 higienizando estofados em Osasco, <strong class="font-bold">com nota 5,0 no Google</strong>',
-        'intro' => 'A PJ Higienização limpa, higieniza e impermeabiliza sofás, colchões, tapetes, cadeiras e persianas no endereço do cliente, em Osasco, na Zona Oeste de São Paulo e em cidades vizinhas. Nas 52 avaliações do Google, todas com cinco estrelas, os clientes elogiam o que vem junto da limpeza: pontualidade, educação e a casa em ordem no fim.',
-        // NOVO (opcional): botão da hero (hoje fixo "Pedir orçamento").
-        'botao' => ['texto' => 'Pedir orçamento sem custo', 'mensagem' => 'Olá! Conheci a PJ pelo site e quero um orçamento de higienização.'],
+        'kicker' => 'About BY LEO',
+        'titulo' => 'Meet Leo, the name and the person <strong class="font-bold">behind BY LEO</strong>',
+        'intro' => 'BY LEO is carpet and upholstery care in Orlando, Kissimmee and Greater Orlando, with Leo as your direct contact from the first text to the final walk-through. Customers know him for the details: he replies fast, arrives on time, explains the process before he starts and leaves the house clean. The name on the logo tells you exactly who that is.',
+        'botao' => ['texto' => 'Text Leo for a Quote', 'mensagem' => "Hi Leo! I read about you on your website and I'd like a free quote."],
         'linha' => [
-            'kicker' => 'Nossa história',
-            'titulo' => 'De Osasco para a Zona Oeste, desde 2020',
+            'kicker' => 'The story so far',
+            'titulo' => 'Same Leo, same number, a name that says who you get',
             'marcos' => [
-                ['quando' => '2020', 'titulo' => 'A PJ começa', 'texto' => 'A PJ Higienização começa a atender em 2020, com Paulo Jorge Freitas de Lima à frente e um propósito: ambientes mais limpos, saudáveis e confortáveis, com a limpeza feita dentro da casa do cliente e produtos biodegradáveis e não tóxicos.'],
-                ['quando' => 'Osasco', 'titulo' => 'Sede no Rochdale', 'texto' => 'A PJ fica na Rua Manaus, no Rochdale, em Osasco. Dali saem os atendimentos para a cidade, para os bairros da Zona Oeste de São Paulo e para cidades vizinhas como Barueri e Santana de Parnaíba.'],
-                ['quando' => '2021', 'titulo' => 'Clientes que voltam', 'texto' => 'As avaliações mais antigas no Google já falam em contratar de novo e indicar para a família. Uma cliente voltou para lavar pelúcias grandes e almofadas depois do sofá e das cadeiras, e tinha chegado por indicação da tia.'],
-                ['quando' => 'Serviços', 'titulo' => 'De sofás a persianas', 'texto' => 'Sofás, colchões, cadeiras, poltronas, tapetes, carpetes e persianas, além da impermeabilização de estofados, em casas, apartamentos e empresas. Parte do trabalho aparece em vídeo no Instagram @pjhigienizacaosp.'],
-                ['quando' => 'Nov. 2026', 'titulo' => 'Nota 5,0 no Google', 'texto' => 'São 52 avaliações, todas com cinco estrelas. Nos comentários, o que mais aparece é "recomendo" e "profissional", seguido de elogios ao atendimento atencioso e pontual.'],
+                ['quando' => 'The work', 'titulo' => 'Cleaning inside your home', 'texto' => 'Leo cleans wall-to-wall carpet, couches and sectionals, upholstered chairs, area rugs and mattresses at the customer\'s address, across Orlando, Kissimmee and nearby cities. The equipment comes to you, so nothing has to be hauled out of the house.'],
+                ['quando' => 'Mint', 'titulo' => 'The first name', 'texto' => 'Many customers first met Leo as Mint Carpet & Upholstery Cleaning. That is the name on the earlier Google reviews, where customers mention him for pet hair, old stains and a house that smells clean again.'],
+                ['quando' => 'Reviews', 'titulo' => 'What customers repeat', 'texto' => 'Punctual, thorough, careful with the furniture, and someone who explains the process before starting. Customers also write about coming back: the same sectional cleaned twice, mattresses added to an upholstery visit, the couch and chairs planned next after the carpet.'],
+                ['quando' => 'BY LEO', 'titulo' => 'A name that says who you get', 'texto' => 'BY LEO puts Leo\'s name on the work. The phone number stays the same, (407) 473-8876. So does the way he works: inspect first, explain the plan, clean with care and tell you honestly what to expect.'],
             ],
         ],
         'metodo' => [
-            'kicker' => 'O método',
-            'titulo' => 'Do WhatsApp à peça limpa, <strong class="font-bold">em cinco passos</strong>',
-            'intro' => 'O roteiro é o mesmo em toda casa. O que muda é o tecido, a mancha e o cuidado que cada peça pede.',
+            'kicker' => 'How it works',
+            'titulo' => 'From your first text to a clean room, <strong class="font-bold">in five steps</strong>',
+            'intro' => 'The routine is the same in every home. What changes is the fiber, the stain and the care each piece needs.',
             'passos' => [
-                ['icone' => 'sms', 'titulo' => 'Foto pelo WhatsApp', 'texto' => 'Você manda uma foto da peça e conta o tamanho, o bairro e o que incomoda, como mancha, cheiro ou pelos.'],
-                ['icone' => 'gestao', 'titulo' => 'Orçamento sem custo', 'texto' => 'Com a foto e o endereço, passamos o valor e combinamos o dia e o horário, de segunda a sábado, das 8h às 19h.'],
-                ['icone' => 'logistica', 'titulo' => 'Visita no seu endereço', 'texto' => 'A equipe vai até você com o equipamento. A peça é limpa ali mesmo, com o piso forrado com lona.'],
-                ['icone' => 'gota', 'titulo' => 'Limpeza com teste antes', 'texto' => 'O produto é testado num ponto escondido do tecido. Depois vêm a aplicação, a escovação e a extração, que puxa a sujeira de dentro da espuma.'],
-                ['icone' => 'selo-excelencia', 'titulo' => 'Orientações', 'texto' => 'No fim, você recebe a orientação de como ventilar, quando voltar a usar a peça e como cuidar dela no dia a dia.'],
+                ['icone' => 'sms', 'titulo' => 'Text a photo', 'texto' => 'Send a photo of the carpet or furniture, the size or number of seats, your ZIP code and what bothers you, like stains, odor or pet hair.'],
+                ['icone' => 'gestao', 'titulo' => 'Free quote', 'texto' => 'Leo replies with a quote and you pick a day together. The final price is confirmed with you before any cleaning starts.'],
+                ['icone' => 'logistica', 'titulo' => 'Leo comes to you', 'texto' => 'He brings the equipment to your home and looks at the fiber, the stains and the wear with you before he begins.'],
+                ['icone' => 'gota', 'titulo' => 'The cleaning', 'texto' => 'Dry soil removal, pre-treatment, agitation, then hot water extraction and rinse. Upholstery and mattresses get controlled moisture; rugs get a color test first.'],
+                ['icone' => 'selo-excelencia', 'titulo' => 'Final check', 'texto' => 'Leo goes over the result with you and explains how to help it dry and when the room is ready to use again.'],
             ],
         ],
-        'metodo_cta' => ['titulo' => 'Mande a foto da sua peça', 'texto' => 'É por ela que o orçamento começa, sem custo e sem compromisso.', 'botao' => 'Chamar no WhatsApp', 'mensagem' => 'Olá! Conheci a PJ pelo site e quero um orçamento de higienização. Vou mandar a foto da peça.'],
+        'metodo_cta' => ['titulo' => 'It all starts with a photo', 'texto' => 'Text it to Leo and get your quote for free, with no visit needed to price it.', 'botao' => 'Text Leo a Photo', 'mensagem' => "Hi Leo! I read how you work on your website. Here's a photo of what I need cleaned:"],
         'equipe' => [
-            'kicker' => 'Quem atende você',
-            'titulo' => 'Quem vai até a sua casa',
+            'kicker' => 'Who comes to your home',
+            'titulo' => 'The person customers name in their reviews',
             'texto' => [
-                'O Paulo é o responsável pela PJ e está no atendimento com a equipe, nas casas e nas empresas. É o mesmo Paulo que os clientes citam nas avaliações do Google quando falam em pontualidade, educação e cuidado com o sofá.',
-                'Durante o serviço, a equipe explica o que está fazendo e por quê. Os clientes contam que a casa fica organizada, sem sujeira e sem água no chão, e que, fora o barulho da máquina, quase não se nota a presença da equipe. Ficou alguma dúvida depois? É só chamar no WhatsApp.',
+                'Leonardo Barros Guimaraes, Leo to his customers, is the person you text and the one who quotes your job. His is the name you will find in review after review. Customers describe him as friendly, punctual and informative, and they notice when he takes the time to explain what he is doing and why.',
+                'During the visit, Leo checks the fiber before anything touches it and is careful with your furniture. When the work is done, he goes over the result with you. Customers write that he cleaned up afterward and even helped move items out of the way. A question after he leaves? Text the same number.',
             ],
-            'legenda_f6' => 'Técnico da PJ Higienização',
-            'legenda_f2' => 'Equipe da PJ durante a extração de um sofá',
+            'legenda_f6' => 'Leo with his carpet extraction wand',
+            'legenda_f2' => 'Sectional cushion during hot water extraction',
             'pontos' => [
-                'Produtos biodegradáveis e não tóxicos',
-                'Atendimento no seu endereço, de segunda a sábado',
-                'Orçamento sem custo pelo WhatsApp',
+                'Your text and your call go to Leo',
+                'Free quote by photo, price confirmed before work starts',
+                'Cleaning done at your home, across Greater Orlando',
             ],
-            // NOVO (opcional): trechos literais de avaliações do Google (avaliacoes.json), com nome abreviado.
+            // Trechos literais de avaliações do Google, nome abreviado (sobre.php imprime "— nome, Google review").
             'citacoes' => [
-                ['texto' => 'O Paulo que faz o serviço foi muito pontual, educado e cuidadoso com meu sofá.', 'nome' => 'Maria F.'],
-                ['texto' => 'não deixaram nenhuma bagunça ou sujeira no local, nem se quer uma gota de água no chão', 'nome' => 'Luciana M.'],
-                ['texto' => 'o Paulo é muito atencioso e explica certinho o serviço', 'nome' => 'Adriel R.'],
+                ['texto' => 'Leonardo was super friendly, polite, and informative throughout the entire process.', 'nome' => 'R. G.'],
+                ['texto' => 'Took the time to explain the process and was careful with the fabric.', 'nome' => 'Ludmilla D.'],
+                ['texto' => 'He was professional, friendly, careful with our furniture, and paid great attention to detail.', 'nome' => 'Elida T.'],
             ],
         ],
         'cta' => [
-            'titulo' => 'Mande uma foto e receba o orçamento sem custo',
-            'texto' => 'Atendemos Osasco, a Zona Oeste de São Paulo e cidades vizinhas, de segunda a sábado, das 8h às 19h. A visita é marcada no dia e horário combinados com você.',
-            // NOVO (opcional): texto e mensagem do botão (hoje fixo "Pedir orçamento").
-            'botao' => 'Pedir orçamento sem custo',
-            'mensagem' => 'Olá! Conheci a PJ pelo site e quero um orçamento de higienização.',
+            'titulo' => 'Text Leo a photo and get your free quote',
+            'texto' => 'Leo cleans carpet, couches, area rugs and mattresses at your home in Orlando, Kissimmee and Greater Orlando. Send a photo and your ZIP code, and he confirms the price with you before he starts.',
+            'botao' => 'Text Leo for a Quote',
+            'mensagem' => "Hi Leo! I'd like to book a cleaning. I'll send a photo and my ZIP code.",
         ],
     ],
 
-    // ------------------------------------------------------- /como-trabalhamos
+    // ------------------------------------------------------- /how-we-work
     'como' => [
         'meta' => [
-            'title' => 'Como é feita a higienização de sofá',
-            'description' => 'O passo a passo da higienização de estofados da PJ no seu endereço: avaliação do tecido, teste, extração e impermeabilização. Osasco e Zona Oeste de SP.',
+            'title' => 'How Carpet & Upholstery Cleaning Works | BY LEO',
+            'description' => 'How Leo cleans carpet, couches, rugs and mattresses at your home in Orlando: fiber check, pre-treatment, hot water extraction and a final walk-through.',
         ],
-        'kicker' => 'Como trabalhamos',
-        'titulo' => 'Como a PJ higieniza o seu sofá <strong class="font-bold">sem tirar ele de casa</strong>',
-        'intro' => 'O tecido é avaliado, o produto é testado, a sujeira é solta e puxada de volta pela extratora, e a sala fica do jeito que estava. Veja o que acontece em cada etapa e por que ela existe, com fotos e vídeos de atendimentos da PJ.',
-        // NOVO (opcional): botão da hero (hoje fixo "Pedir orçamento").
-        'botao' => ['texto' => 'Pedir orçamento sem custo', 'mensagem' => 'Olá! Vi no site como funciona a higienização e quero um orçamento.'],
-        'video_legenda' => 'Técnico da PJ borrifando o produto no sofá.',
+        'kicker' => 'How we work',
+        'titulo' => 'How Leo deep cleans your carpet and couch <strong class="font-bold">without moving them out</strong>',
+        'intro' => 'The fiber is inspected, the buildup is loosened, and hot water extraction rinses it out and pulls the water back up. Then Leo walks you through the result. Here is what happens at each step and why it matters, with photos and videos from real jobs.',
+        'botao' => ['texto' => 'Text Leo for a Quote', 'mensagem' => "Hi Leo! I read how your cleaning works and I'd like a quote."],
+        'video_legenda' => 'Hot water extraction on carpet, filmed on the job.',
         'etapas_intro' => [
-            'kicker' => 'Passo a passo',
-            'titulo' => 'O que acontece <strong class="font-bold">na sua casa</strong>, e por quê',
+            'kicker' => 'Step by step',
+            'titulo' => 'What happens <strong class="font-bold">in your home</strong>, and why',
         ],
         'etapas' => [
             [
-                'titulo' => 'Avaliação do tecido',
-                'texto' => 'Antes de qualquer produto, olhamos o tecido, a cor, o tipo de mancha e o estado da espuma. Veludo, linho e chenille reagem de jeitos diferentes à água e ao produto, e é essa avaliação que define o método. O produto é testado num ponto escondido antes de ir para a frente da peça.',
-                'midia' => 'F3',
-                'legenda' => 'Técnico da PJ no atendimento',
+                'titulo' => 'Inspection and fiber check',
+                'texto' => 'Before any product goes on, Leo looks at the fiber, the color, the stains and the wear. Microfiber, polyester, olefin, cotton and linen react differently to water and cleaning solution, and that inspection decides the method. Area rugs get a colorfastness test before cleaning. If something needs special care, you hear it before he starts.',
+                'midia' => 'V17',
+                'legenda' => 'Checking upholstered dining chairs before cleaning',
             ],
             [
-                'titulo' => 'Proteção e preparo',
-                'texto' => 'O piso é forrado com lona e o equipamento é montado ao lado da peça, que é limpa ali mesmo. Os móveis em volta ficam protegidos, e a sala continua organizada durante todo o serviço.',
-                'midia' => 'V6',
-                'legenda' => 'Preparo do equipamento sobre a lona',
+                'titulo' => 'Dry soil comes out first',
+                'texto' => 'Loose sand, grit and hair are removed dry before any water is used. Taking them out first keeps the rinse from turning dry dirt into mud inside the fiber, and lets the cleaning reach what is stuck deeper down.',
+                'midia' => 'V22',
+                'legenda' => 'Carpet cleaning in progress',
             ],
             [
-                'titulo' => 'Aplicação e escovação',
-                'texto' => 'O produto é aplicado e trabalhado no tecido com escova ou politriz, conforme a peça. É nessa etapa que a sujeira grudada nas fibras, a oleosidade e o encardido se soltam.',
-                'midia' => 'V9',
-                'legenda' => 'Politriz escovando o sofá',
-            ],
-            [
-                'titulo' => 'Extração da sujeira',
-                'texto' => 'A extratora puxa de volta a solução junto com a sujeira que estava dentro do estofado, e a água que chega ao reservatório mostra o que estava acumulado. Como a água é recolhida na hora, a peça fica só úmida, o que ajuda na secagem.',
+                'titulo' => 'Pre-treatment and agitation',
+                'texto' => 'Stains and traffic lanes get a pre-treatment matched to what caused them. For pet accidents, that can be an enzyme product when the stain calls for it. Agitation then works the solution into the fiber, so oils and ground-in dirt let go.',
                 'midia' => 'V11',
-                'legenda' => 'Extração em chaise',
+                'legenda' => 'Pre-treating a carpet stain',
             ],
             [
-                'titulo' => 'Impermeabilização, se você quiser',
-                'texto' => 'Com o tecido limpo, a proteção pode ser aplicada na mesma visita. No teste com água, o líquido forma gotas na superfície e dá tempo de ser recolhido com papel toalha antes de manchar. A proteção se desgasta com o uso e precisa ser reaplicada de tempos em tempos.',
-                'midia' => 'V15',
-                'legenda' => 'Teste com água depois da impermeabilização',
+                'titulo' => 'Hot water extraction and rinse',
+                'texto' => 'Hot water rinses the fiber and the wand vacuums it back up in the same pass, with the dirt it loosened. Each pass leaves a lighter stripe next to the part still waiting. The carpet is left damp, not soaked.',
+                'midia' => 'V03',
+                'legenda' => 'The wand leaving a clean stripe on light carpet',
             ],
             [
-                'titulo' => 'Orientações finais',
-                'texto' => 'Organizamos o ambiente e explicamos como ventilar, quando voltar a usar a peça e como cuidar dela no dia a dia. Ficou alguma dúvida depois? É só chamar no WhatsApp.',
-                'midia' => 'F8',
-                'legenda' => 'Sofá limpo e pronto para uso',
+                'titulo' => 'Controlled moisture on upholstery',
+                'texto' => 'Couches, sectionals, chairs and mattresses are cleaned with controlled moisture. The fabric gets rinsed while the foam underneath is not soaked, which helps the piece dry and keeps you from losing your living room for long.',
+                'midia' => 'V08',
+                'legenda' => 'Extraction on a sofa cushion',
+            ],
+            [
+                'titulo' => 'Final check and drying tips',
+                'texto' => 'Leo goes over the piece with you, checks the treated stains and explains how to help it dry: airflow, fans and air conditioning. Drying depends on the fiber, the thickness and the humidity that day. A question later? Text the same number.',
+                'midia' => 'F06',
+                'legenda' => 'Bedroom carpet drying with a fan after cleaning',
             ],
         ],
-        // NOVO (opcional): comparativo no estilo "o jeito comum x o método" da Herbo. Tabela de 3 colunas.
+        // Comparativo no estilo "o jeito comum x o método" da Herbo. Tabela de 3 colunas.
         'comparativo' => [
-            'kicker' => 'Por que extração',
-            'titulo' => 'Limpeza caseira e higienização por extração',
-            'colunas' => ['', 'Em casa, com pano e produto de mercado', 'Na higienização da PJ'],
+            'kicker' => 'Why extraction',
+            'titulo' => 'Spot cleaning at home and hot water extraction',
+            'colunas' => ['', 'At home, with a spray and a towel', 'Hot water extraction by Leo'],
             'linhas' => [
-                ['Até onde limpa', 'Na superfície do tecido', 'No tecido e na espuma, de onde a extratora puxa a sujeira'],
-                ['Mau cheiro', 'O perfume do produto costuma só disfarçar', 'A sujeira que causa o odor sai junto com a água'],
-                ['Água', 'Fica no estofado e demora a sair', 'É recolhida na hora, e a peça fica só úmida'],
-                ['Tecido', 'Produto escolhido sem teste', 'Método definido pelo tecido, com teste num ponto escondido'],
+                ['How deep it cleans', 'The top of the fiber, where the towel reaches', 'Down the fiber, where the rinse loosens buildup and the wand pulls it out'],
+                ['Odor', 'A scented spray tends to cover the smell for a while', 'The residue that causes the odor is rinsed out with the water'],
+                ['Water', 'Stays in the carpet or cushion until it dries on its own', 'Vacuumed back up in the same pass, leaving it damp'],
+                ['Residue', 'Soap left behind can attract new dirt to the spot', 'The rinse carries cleaning solution out with the dirt'],
+                ['The fabric', 'Product picked without knowing the fiber', 'Method chosen after a fiber check, with a color test on rugs'],
             ],
         ],
+        // Antigo bloco "Produtos" (eco/non-toxic NÃO confirmado): virou "método por tipo de peça".
         'produtos' => [
-            'kicker' => 'Produtos',
-            'titulo' => 'Limpeza forte para a sujeira, <strong class="font-bold">leve para a sua casa</strong>',
-            'texto' => 'Os produtos usados pela PJ são biodegradáveis e não tóxicos. E o cheiro que fica depois também aparece nas avaliações do Google: uma cliente conta que, além dos sofás novinhos, “a casa ficou extremamente cheirosa”.',
+            'kicker' => 'One method per piece',
+            'titulo' => 'The right method for each fiber, <strong class="font-bold">not one recipe for all</strong>',
+            'texto' => 'A wall-to-wall carpet, a linen sofa and a wool rug do not take the same cleaning. Leo adjusts the moisture, pre-treatment and extraction to the piece in front of him. If it needs special care, he tells you before he starts.',
             'itens' => [
-                ['icone' => 'folha', 'titulo' => 'Biodegradáveis', 'texto' => 'Produtos que se degradam no meio ambiente depois do uso.'],
-                ['icone' => 'selo-excelencia', 'titulo' => 'Não tóxicos', 'texto' => 'Produtos não tóxicos, aplicados no estofado em que a sua família senta e deita todo dia.'],
-                ['icone' => 'logistica', 'titulo' => 'No seu endereço', 'texto' => 'A equipe leva o equipamento e faz tudo no local. Você não precisa levar a peça a lugar nenhum.'],
+                ['icone' => 'gota', 'titulo' => 'Carpet and stairs', 'texto' => 'Hot water extraction for bedrooms, living rooms, stairs and traffic lanes.'],
+                ['icone' => 'selo-excelencia', 'titulo' => 'Couches and mattresses', 'texto' => 'Controlled moisture, so the fabric is rinsed and the foam is not soaked.'],
+                ['icone' => 'folha', 'titulo' => 'Area rugs', 'texto' => 'A colorfastness test first. Antique pieces are evaluated before any quote.'],
             ],
         ],
         'equipamento' => [
-            'kicker' => 'Equipamento',
-            'titulo' => 'Extração que tira a sujeira <strong class="font-bold">de dentro da espuma</strong>',
-            'texto' => 'A extração aplica a solução de limpeza no tecido e recolhe a sujeira junto com a água, pelas mangueiras, até o reservatório. Por isso ela alcança o que o pano e a escova sozinhos não alcançam, como a poeira, o suor e os resíduos que desceram para a espuma.',
-            'legenda' => 'Equipamento de extração.',
+            'kicker' => 'Equipment',
+            'titulo' => 'Extraction that reaches <strong class="font-bold">below the surface</strong>',
+            'texto' => 'Hot water extraction sprays a rinse into the fiber and vacuums it back through the hoses to the machine, with the dirt it loosened. That is why it reaches what a household vacuum and a towel cannot: the grit, oils and spills that settled below the surface.',
+            'legenda' => 'Wand cleaning stair carpet.',
             'itens' => [
-                'Alcança a poeira e o suor que desceram para a espuma',
-                'A água volta pelas mangueiras na hora, e a peça fica só úmida',
-                'O reservatório mostra a sujeira que saiu',
+                'Reaches the grit and oils that settled below the surface',
+                'Pulls the water back up in the same pass',
+                'Leaves a visible stripe where each pass has cleaned',
             ],
-            'botao' => ['texto' => 'Pedir orçamento sem custo', 'mensagem' => 'Olá! Vi no site como funciona a extração e quero um orçamento. Vou mandar a foto da peça.'],
+            'botao' => ['texto' => 'Get Your Quote by Text', 'mensagem' => "Hi Leo! I read about hot water extraction on your website. Here's a photo of my carpet:"],
         ],
-        // NOVO (opcional): 3 receios respondidos antes do CTA final (acordeão ou cartões).
+        // 3 receios respondidos antes do CTA final (acordeão).
         'duvidas' => [
-            ['pergunta' => 'A higienização pode estragar o tecido?', 'resposta' => 'É para isso que existem a avaliação e o teste num ponto escondido. Se o tecido pedir um cuidado especial, você fica sabendo antes de começar.'],
-            ['pergunta' => 'Quanto tempo fico sem usar o sofá?', 'resposta' => 'Depende do tecido, da espuma, da ventilação e do clima do dia. Como a extração recolhe a água na hora, a peça fica só úmida, e no fim você recebe a orientação de quando voltar a usar.'],
-            ['pergunta' => 'Preciso preparar alguma coisa?', 'resposta' => 'Se houver algo a preparar, como tirar objetos de cima da peça, a gente avisa ao combinar a visita. O piso é forrado com lona e a equipe traz o equipamento.'],
+            ['pergunta' => 'Could the cleaning damage the fabric?', 'resposta' => 'That is what the inspection and the color test are for. Leo picks the method after checking the fiber, cleans upholstery with controlled moisture and quotes leather and vinyl only after seeing them. If a piece needs special care, you know before he starts.'],
+            ['pergunta' => 'How long before I can use the room?', 'resposta' => 'It depends on the fiber, the thickness, the airflow and the humidity that day. Extraction pulls most of the water back up, so the piece is left damp, and Leo tells you when it should be ready before he leaves.'],
+            ['pergunta' => 'Do I need to prepare anything?', 'resposta' => 'Clear small items and anything fragile off the floor and the furniture to be cleaned. If anything else needs to move, Leo tells you when you book.'],
         ],
         'cta' => [
-            'titulo' => 'Quer ver isso na sua sala?',
-            'texto' => 'Mande uma foto da peça pelo WhatsApp e receba o orçamento sem custo. A visita é combinada com você, de segunda a sábado, das 8h às 19h.',
-            // NOVO (opcional)
-            'botao' => 'Pedir orçamento sem custo',
-            'mensagem' => 'Olá! Vi no site como funciona a higienização e quero um orçamento. Vou mandar a foto da peça.',
+            'titulo' => 'Want to see that stripe on your carpet?',
+            'texto' => 'Text Leo a photo of the room or piece and your ZIP code. The quote is free, he comes to your home, and the price is confirmed with you before he starts.',
+            'botao' => 'Text Leo for a Quote',
+            'mensagem' => "Hi Leo! I'd like a quote. I'll send a photo of the room and my ZIP code.",
         ],
     ],
 
-    // ---------------------------------------------------------------- /contato
+    // ---------------------------------------------------------------- /contact
     'contato' => [
         'meta' => [
             'title' => 'Free Carpet & Upholstery Cleaning Quote in Orlando',
-            'description' => 'Text or call Leo at (407) 473-8876 for a free quote on carpet, upholstery, sectional, area rug and mattress cleaning in Orlando, Kissimmee and Greater Orlando, FL.',
+            'description' => 'Text or call Leo at (407) 473-8876 for a free quote on carpet, upholstery, sectional, area rug and mattress cleaning in Orlando, Kissimmee and nearby.',
         ],
         'kicker' => 'Free quote',
         'titulo' => 'Text Leo for a <strong class="font-bold">free quote</strong>',
-        'intro' => 'The fastest way is a text: send a photo of the carpet or furniture and your neighborhood, and Leo will reply with next steps. A photo also helps confirm the price before the visit. Prefer to talk? Call (407) 473-8876, or use the form below.',
+        'intro' => 'The fastest way is a text. Send a photo of the carpet or furniture and your ZIP code, and Leo replies with your quote and the next steps. The price is confirmed with you before any cleaning starts. Rather talk? Call (407) 473-8876, or use the form below.',
         'o_que_mandar' => [
             'titulo' => 'To get your quote faster, send',
             'itens' => [
                 'A photo of the whole piece and a close-up of the stain or problem spot',
-                'The size of the room, rug or sofa (or how many seats)',
-                'Your neighborhood or ZIP code',
-                'What you want to fix: stains, odor, pet hair or a general refresh',
+                'The size of the room or rug, or how many seats the couch has',
+                'Your ZIP code or neighborhood',
+                'What you want fixed: stains, odor, pet hair or a general refresh',
             ],
         ],
         'assuntos_titulo' => 'Pick a service and your text is ready to send',
         // rótulo do chip => assunto do formulário (CONTATO_ASSUNTOS; NÃO mudar 'assunto') e mensagem sugerida
         'assuntos' => [
-            ['rotulo' => 'Carpet', 'assunto' => 'Carpet cleaning', 'msg' => "Hi Leo! I'd like a quote for carpet cleaning. I'll send photos."],
-            ['rotulo' => 'Upholstery', 'assunto' => 'Upholstery cleaning', 'msg' => "Hi Leo! I'd like a quote for upholstery cleaning. I'll send photos."],
-            ['rotulo' => 'Couch or sectional', 'assunto' => 'Couch or sectional cleaning', 'msg' => "Hi Leo! I'd like a quote for cleaning my couch or sectional. I'll send photos."],
-            ['rotulo' => 'Area rug', 'assunto' => 'Area rug cleaning', 'msg' => "Hi Leo! I'd like a quote for area rug cleaning. I'll send photos."],
-            ['rotulo' => 'Mattress', 'assunto' => 'Mattress cleaning', 'msg' => "Hi Leo! I'd like a quote for mattress cleaning. I'll send photos."],
-            ['rotulo' => 'Pet stain and odor', 'assunto' => 'Pet stain and odor treatment', 'msg' => "Hi Leo! I'd like a quote for pet stain and odor treatment. I'll send photos."],
-            ['rotulo' => 'Something else', 'assunto' => 'Something else', 'msg' => "Hi Leo! I have a question about cleaning and I'd like to talk with you."],
+            ['rotulo' => 'Carpet', 'assunto' => 'Carpet cleaning', 'msg' => "Hi Leo! I'd like a quote for carpet cleaning. Number of rooms: "],
+            ['rotulo' => 'Upholstery', 'assunto' => 'Upholstery cleaning', 'msg' => "Hi Leo! I'd like a quote for upholstery cleaning. I'll send photos of the pieces."],
+            ['rotulo' => 'Couch or sectional', 'assunto' => 'Couch or sectional cleaning', 'msg' => "Hi Leo! I'd like a quote for my couch or sectional. Number of seats: "],
+            ['rotulo' => 'Area rug', 'assunto' => 'Area rug cleaning', 'msg' => "Hi Leo! I'd like a quote for area rug cleaning. The rug size is "],
+            ['rotulo' => 'Mattress', 'assunto' => 'Mattress cleaning', 'msg' => "Hi Leo! I'd like a quote for mattress cleaning. Mattress size: "],
+            ['rotulo' => 'Pet stain and odor', 'assunto' => 'Pet stain and odor treatment', 'msg' => "Hi Leo! I need help with a pet stain or odor. I'll send a photo of the spot."],
+            ['rotulo' => 'Something else', 'assunto' => 'Something else', 'msg' => 'Hi Leo! I have a question about a cleaning: '],
         ],
         'depois_envio' => 'Leo will get back to you soon. For the fastest quote, text him a photo of the piece at (407) 473-8876.',
+    ],
+
+    // ------------------------------------------------------- /privacy-policy
+    // NOVO (opcional): hoje o texto é fixo em pages/politica-de-privacidade.php (já em inglês, rascunho B1a,
+    // revisar com o Leo). Estes campos substituem só a hero e o meta, se o B4 quiser ler daqui.
+    'privacidade' => [
+        'meta' => [
+            'title' => 'Privacy Policy',
+            'description' => 'How BY LEO handles the information you share by text, phone or the contact form, which cookies the site uses and how to reach Leo about your privacy.',
+        ],
+        'kicker' => 'Privacy',
+        'titulo' => 'Privacy <strong class="font-bold">Policy</strong>',
+        'intro' => 'In plain language: what this website receives when you text, call or send the form, why we use it, and how you stay in control of it.',
     ],
 
     // ---------------------------------------------------------------- 404
     '404' => [
         'kicker' => 'Error 404',
         'titulo' => 'We could not find <strong class="font-bold">this page</strong>',
-        'texto' => 'The address may have changed with our new site. Pick one of the links below, or text Leo for a quote.',
-        'botao' => ['texto' => 'Text Leo for a Quote', 'mensagem' => "Hi Leo! I found you on your website and I'd like a free quote."],
+        'texto' => 'The address may have changed with our new name and site. Pick one of the links below, or text Leo a photo of what needs cleaning and get your quote.',
+        'botao' => ['texto' => 'Text Leo for a Quote', 'mensagem' => "Hi Leo! I landed on a missing page on your website, but I'd still like a quote."],
     ],
 ];

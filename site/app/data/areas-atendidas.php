@@ -1,93 +1,129 @@
 <?php
 /**
- * Texto do hub /areas-atendidas (redator W2, Fase 2; passada de conversão CW-regiões, 16/11/2026). Template: P3 (Fase 3).
- * Uso: data('areas-atendidas').
+ * Texto do hub /service-areas (B2, Frente C). Template: app/pages/areas-atendidas.php. Uso: data('areas-atendidas').
  * Fica fora de app/data/regioes.php porque todo consumidor daquele arquivo itera sobre as regiões.
  * Forma:
  *   'meta'          => ['title' => string, 'description' => string]
  *   'kicker'        => string
  *   'titulo'        => string  H1
  *   'intro'         => [string, ...]  parágrafos do topo
- *   'beneficios'    => [string, string, string]  OPCIONAL (novo): 3 benefícios curtos com marcador, abaixo da intro (como nas regiões).
- *   'hero_botao'    => ['texto' => string, 'sms' => string]  OPCIONAL (novo): botão principal da hero. Sem ele, usa cta.whatsapp.
+ *   'beneficios'    => [string, string, string]  OPCIONAL: 3 benefícios curtos com marcador, abaixo da intro
+ *   'hero_botao'    => ['texto' => string, 'sms' => string]  OPCIONAL: botão principal da hero
  *   'como_funciona' => ['h2' => string, 'intro' => string, 'passos' => [['titulo' => string, 'texto' => string], ...]]
- *   'regioes'       => ['h2' => string, 'intro' => string, 'linhas' => [slug => string]]  uma linha por região
- *                      (slugs de app/data/regioes.php; o template monta o link com url_regiao($slug) e o nome de lá)
- *   'demais'        => ['h2' => string, 'paragrafos' => [string, ...], 'cidades' => [string, ...], 'bairros_sp' => [string, ...]]
- *   'faq'           => ['h2' => string, 'itens' => [['pergunta' => string, 'resposta' => string], ...]]  OPCIONAL (novo):
- *                      objeções gerais de atendimento (visível + FAQPage no JSON-LD). Fica antes do CTA final.
- *   'cta'           => ['h2' => string, 'texto' => string, 'sms' => string, 'botao' => string (OPCIONAL, novo)]
- * SÓ FATOS REAIS. Números da PJ permitidos: 5,0 no Google, 52 avaliações, desde 2020.
- * Barueri, Alphaville, Santana de Parnaíba e Granja Viana são cidades vizinhas, nunca "Zona Oeste".
+ *   'regioes'       => ['h2' => string, 'intro' => string, 'linhas' => [slug => string]]  uma linha por região (slugs de regioes.php)
+ *   'demais'        => ['h2' => string, 'paragrafos' => [string, ...], 'cidades' => [string, ...]]
+ *                      ('bairros_sp' do esqueleto saiu; o template usa ?? [])
+ *   'faq'           => ['h2' => string, 'itens' => [['pergunta' => string, 'resposta' => string], ...]]  (visível + FAQPage)
+ *   'cta'           => ['h2' => string, 'texto' => string, 'sms' => string, 'botao' => string]
+ * SÓ FATOS DA FICHA. Cidades: só as listadas na FICHA (Leesburg, Melbourne, Tampa etc. ficam fora até o Leo confirmar).
+ * Dr. Phillips e Celebration são comunidades não incorporadas, não cidades: o texto diz "cities and communities".
  */
 return [
     'meta' => [
-        'title' => 'Áreas atendidas: Osasco e Zona Oeste de SP',
-        'description' => 'Veja onde a PJ higieniza sofás, colchões e tapetes a domicílio: Osasco, cidades vizinhas como Barueri e a Zona Oeste de SP, com orçamento sem custo e nota 5,0.',
+        'title' => 'Service Areas in Orlando & Kissimmee, FL | BY LEO',
+        'description' => 'BY LEO cleans carpet, sofas, rugs and mattresses at your home in Orlando, Kissimmee, Winter Park, Windermere, Winter Garden and Lake Nona. Free quote.',
     ],
-    'kicker' => 'Atendimento no seu endereço, de segunda a sábado',
-    'titulo' => 'Higienização de estofados a domicílio em Osasco, cidades vizinhas e Zona Oeste de SP',
+    'kicker' => 'At your address across Greater Orlando',
+    'titulo' => 'Carpet and upholstery cleaning across Greater Orlando, at your door',
     'intro' => [
-        'O serviço vai até o estofado. A PJ Higienização sai do Rochdale, em Osasco, e desde 2020 atende na casa ou na empresa do cliente: limpa e impermeabiliza sofás, colchões, cadeiras, tapetes, carpetes, persianas e cortinas no lugar onde estão, com lona no chão e o tecido testado antes.',
-        'Atendemos Osasco inteira, as cidades vizinhas e a Zona Oeste da capital. Endereço fora da lista? Mande o CEP: outras regiões são atendidas sob consulta.',
+        'BY LEO comes to you. Leo cleans carpet, sofas and sectionals, area rugs and mattresses where they are, in homes across Orlando, Kissimmee and the cities around them. You text a photo, get a free quote and confirm the price before any work begins.',
+        'Six areas have their own page, with what changes there and the questions people ask most. More cities and communities are listed further down. If yours is missing, text your ZIP code and Leo will tell you whether it is in range.',
     ],
     'beneficios' => [
-        'Orçamento sem custo pelo WhatsApp, a partir das fotos',
-        'Portaria e elevador combinados com antecedência',
-        'Nota 5,0 no Google, nas 52 avaliações de clientes',
+        'Free quote by text from a photo',
+        'Price confirmed before any work begins',
+        'Cleaning done at your home, by appointment',
     ],
-    'hero_botao' => ['texto' => 'Atendem o meu endereço?', 'sms' => 'Olá! Vi as áreas atendidas no site. Vocês atendem o meu endereço? Meu CEP é: '],
+    'hero_botao' => [
+        'texto' => 'Text Leo My ZIP Code',
+        'sms' => 'Hi Leo! Do you serve my area? My ZIP code is: ',
+    ],
     'como_funciona' => [
-        'h2' => 'Do WhatsApp à sala em ordem, em quatro passos',
-        'intro' => 'Tudo é combinado antes, para a visita render e ninguém ser pego de surpresa no dia.',
+        'h2' => 'From one text to a clean room in four steps',
+        'intro' => 'The steps are the same in every city, so you know what happens before Leo arrives.',
         'passos' => [
-            ['titulo' => 'Você manda fotos pelo WhatsApp', 'texto' => 'Conte o bairro, quais peças quer limpar e, se puder, mande uma foto de cada uma e da etiqueta do tecido. Com isso, o orçamento sem custo já sai próximo do real.'],
-            ['titulo' => 'Combinamos dia, horário e acesso', 'texto' => 'A agenda vai de segunda a sábado, entre 8h e 19h. Em condomínio ou prédio, acertamos portaria e elevador antes da data, para a equipe não ficar esperando na entrada.'],
-            ['titulo' => 'A equipe chega com o equipamento', 'texto' => 'O sofá não sai do lugar. Protegemos o piso, testamos o produto num ponto escondido e fazemos aspiração, escovação e extração, com produtos biodegradáveis e não tóxicos.'],
-            ['titulo' => 'Você recebe a sala em ordem', 'texto' => 'Ao terminar, organizamos o ambiente e explicamos como ventilar e em que momento a peça pode voltar ao uso. Se fizer sentido, falamos da impermeabilização para proteger o tecido daí em diante.'],
+            [
+                'titulo' => 'Text a photo',
+                'texto' => 'Send a photo of each room or piece and your ZIP code. Add what bothers you most, like a stain, an odor or a gray traffic lane. For upholstery and rugs, a photo of the label helps.',
+            ],
+            [
+                'titulo' => 'Get your quote',
+                'texto' => 'Leo replies with a free quote. The final price is confirmed with you before he starts, so you agree to the number before any work begins.',
+            ],
+            [
+                'titulo' => 'Leo cleans at your home',
+                'texto' => 'He checks the fiber, vacuums out dry soil, pre-treats, agitates, extracts with hot water and rinses. Upholstery and mattresses get controlled moisture, and rugs get a colorfastness test first.',
+            ],
+            [
+                'titulo' => 'A final check together',
+                'texto' => 'Before he packs up, Leo goes over the result with you, piece by piece, and tells you what to expect while the rooms finish drying.',
+            ],
         ],
     ],
     'regioes' => [
-        'h2' => 'Encontre a sua região e veja o que muda no atendimento',
-        'intro' => 'Onze regiões têm página própria, com o que muda na visita e as dúvidas de quem mora ali: da portaria do residencial ao prédio em ladeira e ao cheiro de umidade da casa antiga.',
+        'h2' => 'Pick your area and see what changes there',
+        'intro' => 'Each page answers what matters in that place, from vacation homes in Kissimmee to heirloom rugs in Winter Park.',
         'linhas' => [
-            'alphaville' => 'Portaria acertada antes e a casa inteira, da sala à área gourmet, num pedido só.',
-            'granja-viana' => 'Quintal e cachorro em casa: pelo, terra e cheiro de bicho tratados no sofá.',
-            'presidente-altino' => 'O encardido do sofá que faz de tudo, limpo por uma empresa da mesma cidade.',
-            'barueri' => 'Casa ou empresa, com horário que não para a família nem o escritório.',
-            'vila-leopoldina' => 'Impermeabilização do sofá novo enquanto o tecido ainda está limpo.',
-            'pinheiros' => 'Home office sem pausa, com sofá, cadeira e persiana limpos um cômodo por vez.',
-            'osasco' => 'A cidade da PJ, atendida inteira, com conversa direta com quem faz.',
-            'lapa' => 'Cheiro de umidade e secagem caprichada no sofá da casa antiga.',
-            'alto-de-pinheiros' => 'Todos os estofados da casa grande, com levantamento cômodo por cômodo.',
-            'perdizes' => 'Ladeira, portaria remota e elevador pequeno acertados antes da visita.',
-            'santana-de-parnaiba' => 'Cuidado de casarão tombado no centro histórico e nos condomínios.',
+            'orlando' => 'Humid summers and many apartments: moisture kept in check and visits planned around building rules.',
+            'kissimmee' => 'Family homes and vacation homes, with cleanings planned around checkout dates.',
+            'winter-park' => 'Area rugs and fine fabrics, tested for colorfastness before cleaning.',
+            'windermere' => 'Larger homes quoted room by room, with gate access sorted out ahead.',
+            'winter-garden' => 'Stairs, bonus rooms and kids’ rooms, where family carpet wears first.',
+            'lake-nona' => 'Newer homes and new furniture, cleaned before soil sets in.',
         ],
     ],
     'demais' => [
-        'h2' => 'Mora em outro bairro? Pergunte pelo CEP',
+        'h2' => 'More places Leo serves around Orlando',
         'paragrafos' => [
-            'Além das regiões acima, atendemos outras cidades vizinhas de Osasco e os demais bairros da Zona Oeste da capital. Mande o endereço com CEP pelo WhatsApp e respondemos se o atendimento está dentro da nossa área ou se é sob consulta.',
-            'Vale perguntar mesmo que o bairro pareça longe. Muita gente diz o bairro de um jeito e o CEP registra outro, e é ele que tira a dúvida de vez. Se der para atender, a mesma conversa já traz o orçamento das peças.',
+            'These cities and communities are also in the service area. They do not have their own page yet, and the service is the same. You get a free quote by text, the price is confirmed first and the cleaning happens at your home.',
+            'Not on the list? Text your ZIP code. Leo will tell you whether your address is in range before you go to the trouble of sending photos.',
         ],
-        'cidades' => ['Carapicuíba', 'Jandira', 'Itapevi'],
-        'bairros_sp' => ['Jaguaré', 'Rio Pequeno', 'Vila Madalena', 'Pompeia', 'Barra Funda', 'Água Branca', 'Jaguara'],
+        'cidades' => [
+            'Dr. Phillips',
+            'Celebration',
+            'Maitland',
+            'Clermont',
+            'Altamonte Springs',
+            'Casselberry',
+            'Apopka',
+            'Lake Mary',
+            'Sanford',
+            'Longwood',
+        ],
     ],
     'faq' => [
-        'h2' => 'Dúvidas de quem vai chamar a PJ pela primeira vez',
+        'h2' => 'Questions before your first booking',
         'itens' => [
-            ['pergunta' => 'Preciso levar o sofá até vocês?', 'resposta' => 'Não. Todo serviço acontece no seu endereço: a equipe sai da base no Rochdale, em Osasco, e limpa a peça onde ela está. Só pedimos espaço em volta do estofado e uma tomada por perto.'],
-            ['pergunta' => 'O orçamento tem custo?', 'resposta' => 'Não tem. Mande pelo WhatsApp o bairro, o que quer limpar e fotos das peças, de preferência com a etiqueta do tecido. Com isso, o orçamento sai próximo do real e você decide depois de ver o valor.'],
-            ['pergunta' => 'Barueri, Alphaville e Granja Viana entram na área?', 'resposta' => 'Entram. Ficam fora da capital, como cidades e regiões vizinhas de Osasco, e cada uma tem página própria aqui no site. O mesmo vale para Santana de Parnaíba.'],
-            ['pergunta' => 'Meu condomínio tem regras para prestador. Isso atrapalha?', 'resposta' => 'Não atrapalha. Na véspera, você recebe pelo WhatsApp os dados que a portaria pede para a liberação, e a gente combina o elevador de serviço com a portaria. Assim, a entrada no dia é rápida.'],
-            ['pergunta' => 'Vocês atendem empresas também?', 'resposta' => 'Atendemos residências e empresas desde 2020: cadeiras de escritório, sofá de recepção, carpete e persianas. Quando ajuda, a limpeza fica para o sábado, com o escritório vazio.'],
-            ['pergunta' => 'Nunca contratei a PJ. Por onde começo a confiar?', 'resposta' => 'Pelas avaliações do Google. São 52, todas com nota cinco, e muitos comentários usam palavras como recomendo, profissional e atencioso. Vale ler algumas antes de chamar.'],
+            [
+                'pergunta' => 'Do I have to bring anything to you?',
+                'resposta' => 'No. Every cleaning happens at your address. Leo brings the equipment and cleans each piece where it is.',
+            ],
+            [
+                'pergunta' => 'Is the quote free?',
+                'resposta' => 'Yes. Text photos or call, and you get a free quote. You decide after you see the price, and the final number is confirmed before Leo starts.',
+            ],
+            [
+                'pergunta' => 'Who will I be talking to?',
+                'resposta' => 'Leo. Texts and calls to (407) 473-8876 go to him, so the person who quotes your job is the one you talk to about it.',
+            ],
+            [
+                'pergunta' => 'What can you clean?',
+                'resposta' => 'Carpet, upholstery, couches and sectionals, area rugs and mattresses, plus pet stain and odor treatment. Leather and vinyl are quoted only after Leo sees them.',
+            ],
+            [
+                'pergunta' => 'Can every stain be removed?',
+                'resposta' => 'Not every one, and Leo will tell you which before you book. Results depend on the fiber, what caused the stain and how long it has been there. A close-up photo is the best start.',
+            ],
+            [
+                'pergunta' => 'My city is not listed. Can I still ask?',
+                'resposta' => 'Yes. Text your ZIP code, and Leo will tell you whether your address is in range.',
+            ],
         ],
     ],
     'cta' => [
-        'h2' => 'Mande as fotos das peças e receba o orçamento sem custo',
-        'texto' => 'Diga o bairro e o que quer limpar. Respondemos no horário de atendimento, de segunda a sábado, com o valor e os dias disponíveis. As 52 avaliações no Google dão nota 5,0 à PJ. WhatsApp (11) 99402-4408.',
-        'sms' => 'Olá! Vi as áreas atendidas no site e quero um orçamento. Meu bairro é: ',
-        'botao' => 'Quero meu orçamento sem custo',
+        'h2' => 'Text Leo your ZIP code and a photo',
+        'texto' => 'Tell Leo where you are and what needs cleaning. He replies with a free quote and confirms the price before he starts. Prefer to call? (407) 473-8876.',
+        'sms' => 'Hi Leo! I found your service areas page. My ZIP code and what I need cleaned: ',
+        'botao' => 'Text Leo for a Quote',
     ],
 ];

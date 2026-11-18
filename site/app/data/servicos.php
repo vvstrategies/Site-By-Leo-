@@ -1,458 +1,915 @@
 <?php
-// ESQUELETO: 1 exemplo completo (conteudo da PJ) -- reescrever para BY LEO no B2. Mesmos campos.
-return array (
-  'limpeza-de-sofa' => 
-  array (
-    'nome' => 'Limpeza de sofá',
-    'titulo' => 'Limpeza de sofá a domicílio na Zona Oeste de SP que chega até a espuma',
-    'resumo' => 'Limpeza e higienização de sofás no seu endereço, com o tecido avaliado antes e produtos biodegradáveis e não tóxicos.',
-    'meta' => 
-    array (
-      'title' => 'Limpeza de sofá a domicílio na Zona Oeste',
-      'description' => 'Limpeza de sofá a domicílio na Zona Oeste de SP, com o tecido avaliado antes e a sujeira extraída da espuma. 5,0 no Google e orçamento sem custo pelo WhatsApp.',
-    ),
-    'kicker' => 'Retrátil, de canto, com chaise ou capitonê, na Zona Oeste de SP',
-    'intro' => 'O braço escureceu, o assento ficou acinzentado e o cheiro já não sai com perfume. É a sujeira que desceu para dentro do tecido. Na higienização de sofá da PJ, ela é solta com produto biodegradável e puxada de volta pela extratora, na sua sala, e a cor que o encardido escondia volta a aparecer.',
-    'beneficios' => 
-    array (
-      0 => 'Tecido identificado e produto testado num ponto escondido',
-      1 => 'Sujeira e odor puxados da espuma, onde o pano não chega',
-      2 => 'Lona no chão e a sala entregue como estava',
-      3 => 'Orçamento sem custo pelo WhatsApp, a partir de uma foto',
-    ),
-    'apoio' => 'Mande uma foto do sofá e diga quantos lugares ele tem. A resposta vem pelo WhatsApp.',
-    'card' => 
-    array (
-      'titulo' => 'Limpeza de sofá',
-      'frase' => 'Tecido avaliado antes, sujeira tirada de dentro da espuma e a sala do jeito que estava.',
-      'midia' => 'F8',
-    ),
-    'midia' => 
-    array (
-      'hero' => 'V11',
-      'fotos' => 
-      array (
-        0 => 'F1',
-        1 => 'F3',
-        2 => 'F4',
-        3 => 'F8',
-      ),
-      'videos' => 
-      array (
-        0 => 'V2',
-        1 => 'V5',
-        2 => 'V8',
-        3 => 'V9',
-        4 => 'V10',
-        5 => 'V13',
-        6 => 'V14',
-      ),
-      'pares' => 
-      array (
-        0 => 'par10',
-        1 => 'par11',
-        2 => 'par03',
-        3 => 'par04',
-      ),
-    ),
-    'secoes' => 
-    array (
-      0 => 
-      array (
-        'id' => 'o-que-sai',
+/**
+ * Serviços BY LEO (B2, Frente B). Inglês americano. Só SMS e ligação.
+ * Chaves lidas pelos templates: nome, titulo, resumo, meta[title, description], kicker, intro, beneficios, apoio,
+ * card[titulo, frase, midia], midia[hero, fotos, videos, pares], secoes[], faq[], cta[titulo, texto, botao, mensagem], relacionados.
+ * Campo novo (não renderizado): palavra_chave = palavra-chave "dona" da página (SEO).
+ * Fatos: só os de cliente/FICHA.md. Sem preço, prazo de secagem, garantia, eco/non-toxic, certificação ou marca de produto.
+ * Regiões: links para /carpet-cleaning-<cidade> (rotas.php: url_regiao).
+ */
+return [
+
+  // =====================================================================================================
+  'carpet-cleaning' => [
+    'nome' => 'Carpet Cleaning',
+    'palavra_chave' => 'steam carpet cleaning',
+    'titulo' => 'Steam carpet cleaning in Orlando that lifts the gray from hallways and stairs',
+    'resumo' => 'Hot water extraction carpet cleaning at your home in Greater Orlando, with the fiber checked first and the dry soil removed before any water goes down.',
+    'meta' => [
+      'title' => 'Steam Carpet Cleaning in Orlando & Kissimmee | BY LEO',
+      'description' => 'Steam carpet cleaning at your Greater Orlando home: fiber check, dry soil removal, pre-treatment, hot water extraction. Text Leo a photo for a free quote.',
+    ],
+    'kicker' => 'Bedrooms, stairs and hallways in Orlando, Kissimmee and Greater Orlando',
+    'intro' => 'The hallway turned a shade darker than the bedrooms, and the stairs show a path down the middle. That gray is dry soil and body oil packed into the fibers, and a home vacuum leaves it behind. Leo checks the fiber, vacuums out the dry soil, pre-treats, agitates and rinses it all out with hot water extraction, right in your home.',
+    'beneficios' => [
+      'Fiber checked before any solution touches the carpet',
+      'Dry soil vacuumed out first, so it never turns to mud',
+      'Hot water extraction pulls the loosened dirt into the machine',
+      'Free quote by text, final price confirmed before work starts',
+    ],
+    'apoio' => 'Text Leo a photo of the rooms or the stairs and tell him how many there are. Your quote comes back by text.',
+    'card' => [
+      'titulo' => 'Carpet Cleaning',
+      'frase' => 'Bedrooms, stairs and hallways cleaned with hot water extraction, fiber checked first.',
+      'midia' => 'F06',
+    ],
+    'midia' => [
+      'hero' => 'V21',
+      'fotos' => ['F06', 'F03', 'F16', 'F09', 'F04', 'F02'],
+      'videos' => ['V21', 'V04', 'V06', 'V16', 'V03'],
+      'pares' => [],
+    ],
+    'secoes' => [
+      [
+        'id' => 'what-comes-out',
         'papel' => 'resolve',
         'tipo' => 'lista',
-        'kicker' => 'O que a limpeza resolve',
-        'titulo' => 'O que sai de dentro de um sofá de uso diário',
-        'paragrafos' => 
-        array (
-          0 => 'Sofá suja devagar. A cor fecha um tom por vez, o braço escurece onde a mão apoia e o encosto ganha uma faixa na altura da cabeça. Como a mudança é lenta, quase ninguém repara. Quem repara é a visita, ou você mesmo, no dia em que vê a água escura voltando para o tanque da extratora.',
-          1 => 'Uma cliente escreveu nas avaliações que nem imaginava que o sofá estava tão sujo, e que às vezes a gente só percebe depois da limpeza. Vale ler a lista abaixo olhando para o seu.',
-        ),
-        'itens' => 
-        array (
-          0 => 
-          array (
-            'titulo' => 'Manchas de café, refrigerante e molho',
-            'texto' => 'Recebem produto antes do resto do tecido. Muitas saem inteiras, e as que estão ali há anos costumam clarear bastante.',
-          ),
-          1 => 
-          array (
-            'titulo' => 'Braços e encosto escurecidos',
-            'texto' => 'É a oleosidade da pele e do cabelo, que prende poeira e forma uma película cinza. Sai com escovação e extração.',
-          ),
-          2 => 
-          array (
-            'titulo' => 'Cheiro de pet, de suor ou de guardado',
-            'texto' => 'O odor vem do que ficou no tecido e na espuma. Retirada a sujeira, o cheiro vai embora com ela, sem perfume por cima.',
-          ),
-          3 => 
-          array (
-            'titulo' => 'Pó, pelos e migalhas nas frestas',
-            'texto' => 'O vão entre o assento e o encosto e o lado de baixo das almofadas soltas são aspirados antes de qualquer produto.',
-          ),
-          4 => 
-          array (
-            'titulo' => 'Tecido opaco e fibras amassadas',
-            'texto' => 'A escovação levanta o pelo do tecido, e a cor volta a ficar igual do braço ao assento.',
-          ),
-        ),
-        'cta' => 
-        array (
-          'texto' => 'Mandar a foto das manchas',
-          'mensagem' => 'Olá! Quero um orçamento de limpeza de sofá. Vou mandar uma foto das manchas.',
-        ),
-        'midia' => 
-        array (
-          0 => 'V5',
-          1 => 'par10',
-        ),
-      ),
-      1 => 
-      array (
-        'id' => 'tecido-por-tecido',
+        'kicker' => 'What carpet cleaning fixes',
+        'titulo' => 'What builds up in carpet that a vacuum never reaches',
+        'paragrafos' => [
+          'Carpet gets dirty from the bottom up. Sand and grit sink to the base of the pile, oil from bare feet and pets coats the tips, and spills dry in the backing. The surface can look fine for months. Then one day the hallway is a different color from the closet.',
+          'One customer wrote that Leo removed “existing stains and noticeable pet wear and tear that I honestly didn’t think would come out.” Read the list below with your own carpet in mind.',
+        ],
+        'itens' => [
+          ['titulo' => 'Gray traffic lanes', 'texto' => 'Hallways, doorways and the path to the couch hold the most packed soil. Agitation loosens it so the extraction can carry it out.'],
+          ['titulo' => 'Spills and food spots', 'texto' => 'Coffee, soda and sauce get a pre-treatment before the full cleaning. Many lift completely, and older ones often fade a lot.'],
+          ['titulo' => 'Sand, grit and pet hair', 'texto' => 'Dry soil comes out with a thorough vacuum first. Grit left in the pile wears the fibers down like sandpaper.'],
+          ['titulo' => 'Dull, matted areas', 'texto' => 'Oil on the fiber tips makes carpet look flat and dull. Agitation and a hot water rinse lift that film off.'],
+          ['titulo' => 'A musty or stale smell', 'texto' => 'Most room odor comes from residue sitting in the fibers, and it leaves when that residue is extracted.'],
+        ],
+        'cta' => [
+          'texto' => 'Text a photo of the stains',
+          'mensagem' => 'Hi Leo! I need carpet cleaning. I’ll text you a photo of the stains and the rooms.',
+        ],
+        'midia' => ['V04'],
+      ],
+      [
+        'id' => 'room-by-room',
         'papel' => 'assinatura',
-        'tipo' => 'tabela',
-        'kicker' => 'Cada tecido com o seu cuidado',
-        'titulo' => 'Suede, veludo, linho ou chenille, cada tecido é limpo do jeito dele',
-        'paragrafos' => 
-        array (
-          0 => 'Se você tem receio de ver o sofá manchado, desbotado ou marcado depois da limpeza, ele tem fundamento: isso acontece quando o mesmo produto e a mesma quantidade de água vão para qualquer tecido.',
-          1 => 'Na PJ, o tecido é identificado pela etiqueta, pelo toque e pela trama antes de começar, e o produto passa antes por um ponto que não aparece, como a parte de trás ou o lado de baixo de uma almofada. A tabela mostra o que muda em cada caso.',
-        ),
-        'colunas' => 
-        array (
-          0 => 'Tecido',
-          1 => 'Como ele se comporta',
-          2 => 'O cuidado na limpeza',
-        ),
-        'linhas' => 
-        array (
-          0 => 
-          array (
-            0 => 'Suede e microfibra',
-            1 => 'Fibra sintética, de toque macio. Aceita bem a limpeza a úmido, mas marca se secar com a fibra deitada para lados diferentes.',
-            2 => 'Produto aplicado por partes, extração uniforme e escovação final no mesmo sentido, para o tecido secar por igual.',
-          ),
-          1 => 
-          array (
-            0 => 'Veludo',
-            1 => 'O pelo tem direção. Amassa com facilidade e mostra marcas de mão e de umidade em excesso.',
-            2 => 'Pouca água, escova macia sempre a favor do pelo e atenção às bordas, que é onde costuma marcar.',
-          ),
-          2 => 
-          array (
-            0 => 'Linho e algodão',
-            1 => 'Fibras naturais. Absorvem muita água, podem encolher e soltar tinta, e mancham com halo se molharem demais.',
-            2 => 'Teste de cor obrigatório, umidade controlada e extração caprichada, para a água não ficar parada no tecido.',
-          ),
-          3 => 
-          array (
-            0 => 'Chenille',
-            1 => 'Fios grossos e em relevo, que seguram poeira entre eles. Puxa fio se for esfregado com força.',
-            2 => 'Aspiração demorada antes de tudo e escovação suave, sem raspar o relevo do tecido.',
-          ),
-          4 => 
-          array (
-            0 => 'Sarja, jacquard e tramas fechadas',
-            1 => 'Tecidos resistentes, comuns em sofás de uso pesado. A sujeira fica mais na superfície.',
-            2 => 'Aceitam escovação mais firme, inclusive mecânica, e respondem bem à extração.',
-          ),
-          5 => 
-          array (
-            0 => 'Couro sintético',
-            1 => 'Superfície plástica, que não absorve água. Racha se receber produto agressivo.',
-            2 => 'Limpeza de superfície com produto suave e pano. Nada de encharcar as costuras.',
-          ),
-        ),
-        'objecao' => 
-        array (
-          'pergunta' => 'E se o meu tecido for delicado?',
-          'resposta' => 'Se o teste no ponto escondido mostrar que o tecido solta tinta ou marca, você fica sabendo ali, antes de a limpeza chegar à frente do sofá, e decide com a gente como seguir.',
-        ),
-        'nota' => 'Sofá de couro natural pede outro tipo de produto e de cuidado. Mande uma foto pelo WhatsApp antes, para avaliarmos caso a caso.',
-        'midia' => 
-        array (
-          0 => 'V9',
-          1 => 'V10',
-        ),
-      ),
-      2 => 
-      array (
-        'id' => 'que-sofa',
-        'papel' => 'materiais',
         'tipo' => 'cartoes',
-        'kicker' => 'Modelos atendidos',
-        'titulo' => 'Retrátil, de canto ou com chaise, o seu sofá é limpo montado e no lugar',
-        'paragrafos' => 
-        array (
-          0 => 'Cada modelo esconde sujeira num ponto diferente. No retrátil, é o vão que só aparece com o assento puxado. No de canto, a emenda entre os módulos. Conhecer o modelo é o que garante que nenhuma parte fique para trás.',
-        ),
-        'itens' => 
-        array (
-          0 => 
-          array (
-            'titulo' => 'Retrátil e reclinável',
-            'texto' => 'O assento é puxado e o encosto inclinado para alcançar a parte escondida no dia a dia, onde migalha e pelo se juntam.',
-            'midia' => 'V8',
-          ),
-          1 => 
-          array (
-            'titulo' => 'Com chaise',
-            'texto' => 'É onde as pessoas deitam, e por isso costuma ser a parte mais marcada do sofá. Recebe atenção própria na escovação.',
-          ),
-          2 => 
-          array (
-            'titulo' => 'Capitonê',
-            'texto' => 'Os botões e os vincos do capitonê acumulam pó. A limpeza entra em cada dobra sem forçar as costuras.',
-            'midia' => 'F8',
-          ),
-          3 => 
-          array (
-            'titulo' => 'De canto e em L',
-            'texto' => 'Os módulos são limpos um a um, e a emenda entre eles, que junta migalha, entra no serviço.',
-          ),
-          4 => 
-          array (
-            'titulo' => 'Dois e três lugares',
-            'texto' => 'O sofá clássico da sala, de assento fixo ou com almofadas soltas, que são limpas uma por uma.',
-            'midia' => 'V14',
-          ),
-          5 => 
-          array (
-            'titulo' => 'Almofadas, futons e pelúcias',
-            'texto' => 'Almofadas decorativas, futons e pelúcias grandes podem entrar no mesmo atendimento. Avise no orçamento.',
-          ),
-        ),
-      ),
-      3 => 
-      array (
-        'id' => 'como-funciona',
+        'kicker' => 'Carpet cleaning room by room',
+        'titulo' => 'Each room soils its carpet in a different place',
+        'paragrafos' => [
+          'A bedroom gets dirty along the side of the bed. Stairs wear on the front edge of every step. A hallway takes the whole house’s foot traffic in one narrow lane. Leo looks at where your carpet works hardest before he starts, and spends the time there.',
+          'That is why the quote asks how many rooms, whether there are stairs and what sits on the floor. Each card shows what usually turns up in that space and how it is handled.',
+        ],
+        'itens' => [
+          [
+            'titulo' => 'Bedrooms',
+            'texto' => 'Often the lightest carpet in the house, which makes every spot show.',
+            'sujeira' => 'Spots beside the bed, a darker path to the closet and bathroom, dust lines along the baseboards.',
+            'cuidado' => 'The edges and the path get extra agitation. Small items come off the floor before the work begins.',
+            'midia' => 'F16',
+          ],
+          [
+            'titulo' => 'Stairs',
+            'texto' => 'The hardest-working carpet in a two-story home.',
+            'sujeira' => 'A dark band on the front edge of each step, where every foot lands.',
+            'cuidado' => 'Each step is pre-treated and extracted one by one, including the front edge where the wear shows.',
+            'midia' => 'F03',
+          ],
+          [
+            'titulo' => 'Hallways and traffic lanes',
+            'texto' => 'The busiest strip of carpet in the house.',
+            'sujeira' => 'A gray lane down the middle that stays the same color after you vacuum.',
+            'cuidado' => 'Pre-treatment and agitation focus on the lane before the extraction passes.',
+            'midia' => 'F09',
+          ],
+          [
+            'titulo' => 'Living and family rooms',
+            'texto' => 'Where people, pets and food all meet.',
+            'sujeira' => 'Spills in front of the couch, pet spots and hair woven into the pile.',
+            'cuidado' => 'Spots are treated first. Tell Leo what furniture is in the room when you text, and he will say what he can work around.',
+            'midia' => 'V06',
+          ],
+          [
+            'titulo' => 'Bonus rooms and home offices',
+            'texto' => 'Rooms that get used hard and cleaned rarely.',
+            'sujeira' => 'Rolling-chair wear, dust from storage and spots that have been there since move-in.',
+            'cuidado' => 'A walk-through with you first, so you know which spots should lift and which may only fade.',
+            'midia' => 'F04',
+          ],
+        ],
+        'objecao' => [
+          'pergunta' => 'What if a stain has been there for years?',
+          'resposta' => 'Some old stains lift completely and some only fade. Bleach marks and dye loss cannot be cleaned out, because the color itself is gone. Point the stain out in your photo and Leo will tell you what to expect before he starts.',
+        ],
+      ],
+      [
+        'id' => 'how-it-works',
         'papel' => 'como-funciona',
         'tipo' => 'etapas',
-        'kicker' => 'Passo a passo',
-        'titulo' => 'Da foto no WhatsApp ao sofá limpo na sua sala',
-        'itens' => 
-        array (
-          0 => 
-          array (
-            'titulo' => 'Orçamento pelo WhatsApp',
-            'texto' => 'Mande uma foto do sofá, diga quantos lugares ele tem e onde estão as manchas. O orçamento sai sem custo, e a data fica marcada na mesma conversa.',
-          ),
-          1 => 
-          array (
-            'titulo' => 'Lona no chão antes de tudo',
-            'texto' => 'Uma lona é estendida embaixo e em volta do sofá antes de abrir qualquer frasco. Piso, tapete e móveis ficam protegidos de respingos.',
-            'midia' => 'F3',
-          ),
-          2 => 
-          array (
-            'titulo' => 'Aspiração das frestas',
-            'texto' => 'Sai o que está solto: pó, pelos, areia e migalhas. Sem essa etapa, a sujeira seca vira barro quando recebe o produto.',
-          ),
-          3 => 
-          array (
-            'titulo' => 'Produto e escovação',
-            'texto' => 'O produto, biodegradável e não tóxico, é borrifado por partes e escovado para soltar a sujeira presa nas fibras. As manchas são tratadas primeiro.',
-            'midia' => 'V9',
-          ),
-          4 => 
-          array (
-            'titulo' => 'Extração',
-            'texto' => 'A extratora aplica e puxa de volta a solução, levando a sujeira que estava no tecido e na espuma. É a água escura que aparece no tanque.',
-            'midia' => 'V2',
-          ),
-          5 => 
-          array (
-            'titulo' => 'Acabamento e orientação',
-            'texto' => 'O tecido é penteado para secar por igual, a lona sai e a sala fica como estava. Você fica sabendo como arejar a sala e quando o sofá pode voltar ao uso.',
-            'midia' => 'V13',
-          ),
-        ),
-        'cta' => 
-        array (
-          'texto' => 'Marcar a limpeza do sofá',
-          'mensagem' => 'Olá! Quero marcar a limpeza do meu sofá. Posso mandar a foto?',
-        ),
-      ),
-      4 => 
-      array (
-        'id' => 'depois-a-protecao',
+        'kicker' => 'How it works',
+        'titulo' => 'From your text to clean carpet in seven steps',
+        'itens' => [
+          ['titulo' => 'Quote by text', 'texto' => 'Send a photo of each room and the stairs, and point out the stains. Leo replies with a free quote, and the price is confirmed before any work begins.'],
+          ['titulo' => 'Fiber check and walk-through', 'texto' => 'Leo looks at the carpet with you, identifies the fiber and notes the spots that worry you. You hear what should come out and what may only fade.'],
+          ['titulo' => 'Dry soil removal', 'texto' => 'A thorough vacuum takes out sand, grit and hair first. Dry soil left in the pile turns into mud the moment water reaches it.'],
+          ['titulo' => 'Pre-treatment', 'texto' => 'A cleaning solution goes on the traffic lanes and stains and gets time to loosen the soil.', 'midia' => 'V16'],
+          ['titulo' => 'Agitation', 'texto' => 'The solution is worked into the pile so it reaches the soil packed around the base of the fibers.'],
+          ['titulo' => 'Hot water extraction and rinse', 'texto' => 'Hot water rinses through the carpet and the machine pulls it straight back out, carrying the loosened dirt into the tank.', 'midia' => 'V03'],
+          ['titulo' => 'Final check', 'texto' => 'Leo walks the room with you once more, checks the spots you pointed out and tells you how to care for the carpet while it dries.'],
+        ],
+        'cta' => [
+          'texto' => 'Book my carpet cleaning',
+          'mensagem' => 'Hi Leo! I’d like to book carpet cleaning. Here are my rooms and stairs:',
+        ],
+      ],
+      [
+        'id' => 'right-order',
+        'papel' => 'por-que-profissional',
+        'tipo' => 'comparativo',
+        'kicker' => 'Before you rent a machine',
+        'titulo' => 'What changes when carpet is cleaned in the right order',
+        'paragrafos' => [
+          'A rental machine and a spray bottle can make a spot look better for a week. The trouble is the order of things. Water on sandy carpet makes mud, and solution left in the fibers grabs the next layer of dirt.',
+        ],
+        'colunas' => ['The problem', 'Rental machine or spot spray', 'Leo’s hot water extraction'],
+        'linhas' => [
+          ['Sand and grit in the pile', 'Often skipped, so the water turns grit into mud', 'Vacuumed out before any water goes down'],
+          ['Gray traffic lanes', 'One pass of solution over the whole floor', 'Pre-treatment and agitation focused on the lane'],
+          ['Solution left behind', 'Residue can feel sticky and attract new dirt', 'A hot water rinse goes in and comes back out'],
+          ['Individual stains', 'Scrubbing spreads the stain and frays the fiber', 'Each stain gets its own pre-treatment first'],
+        ],
+        'cta' => [
+          'texto' => 'Ask Leo about my carpet',
+          'mensagem' => 'Hi Leo! I tried cleaning my carpet myself and it still looks dirty. Can I send you a photo?',
+        ],
+        'midia' => ['F02'],
+      ],
+      [
+        'id' => 'where-we-clean',
         'papel' => 'extra',
         'tipo' => 'texto',
-        'kicker' => 'Impermeabilização de sofá',
-        'titulo' => 'Já que o sofá ficou limpo, vale proteger na mesma visita',
-        'paragrafos' => 
-        array (
-          0 => 'Com o tecido limpo, a impermeabilização pode ser aplicada no mesmo atendimento. Ela deixa o café, o suco ou a água parados por cima do tecido, em gotinhas, enquanto você vai buscar o papel toalha.',
-          1 => 'Faz mais diferença onde o sofá é claro, onde criança come no estofado e onde o cachorro dorme no assento. Um cliente que impermeabilizou o sofá com a PJ escreveu nas avaliações que gostou muito do resultado.',
-        ),
-        'cta' => 
-        array (
-          'texto' => 'Quero limpar e impermeabilizar o sofá',
-          'mensagem' => 'Olá! Quero um orçamento de limpeza de sofá com impermeabilização.',
-        ),
-        'link' => 
-        array (
-          'href' => '/services/impermeabilizacao-de-estofados',
-          'texto' => 'Como funciona a impermeabilização',
-        ),
-        'midia' => 
-        array (
-          0 => 'V15',
-        ),
-      ),
-      5 => 
-      array (
-        'id' => 'onde-atendemos',
-        'papel' => 'extra',
-        'tipo' => 'texto',
-        'kicker' => 'Regiões atendidas',
-        'titulo' => 'Onde a PJ faz limpeza de sofá a domicílio',
-        'paragrafos' => 
-        array (
-          0 => 'A sede da PJ fica em Osasco, e o atendimento vai até você em Pinheiros, Perdizes, na Lapa, na Vila Leopoldina e no Alto de Pinheiros. Fora da capital, chega a Alphaville, Barueri, à Granja Viana e a Santana de Parnaíba. Escolha a sua região para ver como é o atendimento aí.',
-          1 => 'Se o seu bairro não está na lista, mande o endereço pelo WhatsApp e a gente confirma se chega até você.',
-        ),
-        'links' => 
-        array (
-          0 => 
-          array (
-            'href' => '/limpeza-de-sofa-alphaville',
-            'texto' => 'Limpeza de sofá em Alphaville',
-          ),
-          1 => 
-          array (
-            'href' => '/limpeza-de-sofa-granja-viana',
-            'texto' => 'Limpeza de sofá na Granja Viana',
-          ),
-          2 => 
-          array (
-            'href' => '/limpeza-de-sofa-presidente-altino',
-            'texto' => 'Limpeza de sofá em Presidente Altino',
-          ),
-          3 => 
-          array (
-            'href' => '/limpeza-de-sofa-barueri',
-            'texto' => 'Limpeza de sofá em Barueri',
-          ),
-          4 => 
-          array (
-            'href' => '/limpeza-de-sofa-vila-leopoldina',
-            'texto' => 'Limpeza de sofá na Vila Leopoldina',
-          ),
-          5 => 
-          array (
-            'href' => '/limpeza-de-sofa-pinheiros',
-            'texto' => 'Limpeza de sofá em Pinheiros',
-          ),
-          6 => 
-          array (
-            'href' => '/limpeza-de-sofa-osasco',
-            'texto' => 'Limpeza de sofá em Osasco',
-          ),
-          7 => 
-          array (
-            'href' => '/limpeza-de-sofa-lapa',
-            'texto' => 'Limpeza de sofá na Lapa',
-          ),
-          8 => 
-          array (
-            'href' => '/limpeza-de-sofa-alto-de-pinheiros',
-            'texto' => 'Limpeza de sofá no Alto de Pinheiros',
-          ),
-          9 => 
-          array (
-            'href' => '/limpeza-de-sofa-perdizes',
-            'texto' => 'Limpeza de sofá em Perdizes',
-          ),
-          10 => 
-          array (
-            'href' => '/limpeza-de-sofa-santana-de-parnaiba',
-            'texto' => 'Limpeza de sofá em Santana de Parnaíba',
-          ),
-        ),
-        'link' => 
-        array (
-          'href' => '/service-areas',
-          'texto' => 'Ver as áreas atendidas',
-        ),
-      ),
-      6 => 
-      array (
-        'id' => 'por-que-profissional',
+        'kicker' => 'Carpet cleaning near you',
+        'titulo' => 'Carpet cleaning across Orlando, Kissimmee and nearby cities',
+        'paragrafos' => [
+          'Leo cleans carpet at homes in Orlando, Kissimmee, Winter Park, Windermere, Winter Garden and Lake Nona, and in other parts of Greater Orlando. Pick your city to see how it works there.',
+          'If your neighborhood is not on the list, text the address and Leo will confirm whether he can get to you.',
+        ],
+        'links' => [
+          ['href' => '/carpet-cleaning-orlando', 'texto' => 'Carpet cleaning in Orlando'],
+          ['href' => '/carpet-cleaning-kissimmee', 'texto' => 'Carpet cleaning in Kissimmee'],
+          ['href' => '/carpet-cleaning-winter-park', 'texto' => 'Carpet cleaning in Winter Park'],
+          ['href' => '/carpet-cleaning-windermere', 'texto' => 'Carpet cleaning in Windermere'],
+          ['href' => '/carpet-cleaning-winter-garden', 'texto' => 'Carpet cleaning in Winter Garden'],
+          ['href' => '/carpet-cleaning-lake-nona', 'texto' => 'Carpet cleaning in Lake Nona'],
+        ],
+        'link' => ['href' => '/service-areas', 'texto' => 'See all service areas'],
+      ],
+    ],
+    'faq' => [
+      ['pergunta' => 'Is steam cleaning the same as hot water extraction?', 'resposta' => 'Yes, in everyday use. “Steam cleaning” is the common name for hot water extraction: hot water and solution rinse through the carpet and the machine pulls them back out. Leo uses this method after the dry soil is vacuumed and the stains are pre-treated.'],
+      ['pergunta' => 'How is my carpet cleaning quote calculated?', 'resposta' => 'By the number of rooms, the stairs, the size of the space and how soiled the carpet is. That is why Leo asks for photos first. The quote is free, and the final price is confirmed with you before work begins.'],
+      ['pergunta' => 'Do I need to move the furniture?', 'resposta' => 'Pick up small items, toys and anything fragile from the floor. Tell Leo what furniture is in each room when you text, and he will tell you before the visit what he can work around.'],
+      ['pergunta' => 'Why do some spots come back after the carpet dries?', 'resposta' => 'A spill that soaked into the backing can wick back up to the surface as the carpet dries. Thorough extraction keeps that to a minimum. If you notice a spot returning, text Leo a photo so he can see it.'],
+      ['pergunta' => 'When can we walk on the carpet again?', 'resposta' => 'It depends on the carpet, the humidity that day and the airflow in the room. Leo tells you at the end of the visit what to expect for your carpet. Running the AC and a fan helps it along.'],
+      ['pergunta' => 'Can I book only some rooms or just the stairs?', 'resposta' => 'Text Leo exactly which rooms and how many steps, with a photo, and the quote covers that scope. One customer booked a few rooms and asked for the whole house once Leo was there.'],
+      ['pergunta' => 'How often should carpet be cleaned?', 'resposta' => 'There is no single rule. Homes with pets, kids or heavy foot traffic need it sooner. A good sign is the hallway: when it looks a shade darker than the bedrooms, the soil has built up.'],
+    ],
+    'cta' => [
+      'titulo' => 'Text a photo of your carpet and get your quote by text',
+      'texto' => 'The quote is free, and the price is confirmed before any work begins. Leo cleans carpet at homes in Orlando, Kissimmee and across Greater Orlando, FL.',
+      'botao' => 'Text Leo for a Carpet Quote',
+      'mensagem' => 'Hi Leo! I’d like a free quote for carpet cleaning. I can send photos of the rooms.',
+    ],
+    'relacionados' => ['area-rug-cleaning', 'pet-stain-odor-treatment', 'couch-sectional-cleaning'],
+  ],
+
+  // =====================================================================================================
+  'upholstery-cleaning' => [
+    'nome' => 'Upholstery Cleaning',
+    'palavra_chave' => 'upholstery cleaning Orlando',
+    'titulo' => 'Upholstery cleaning in Orlando for dining chairs, recliners and headboards',
+    'resumo' => 'Upholstery cleaning at your Greater Orlando home with controlled moisture, so dining chairs, recliners, ottomans and headboards get clean without soaking the padding.',
+    'meta' => [
+      'title' => 'Upholstery Cleaning in Orlando & Kissimmee | BY LEO',
+      'description' => 'Upholstery cleaning for dining chairs, recliners, ottomans and headboards in Greater Orlando, with controlled moisture. Text Leo a photo for a free quote.',
+    ],
+    'kicker' => 'Dining chairs, recliners, ottomans and headboards across Greater Orlando',
+    'intro' => 'The dining chairs carry every dinner, the recliner holds the shape of whoever owns it, and the headboard collects hair oil night after night. Fabric like this needs cleaning that reaches the soil without soaking the padding underneath. Leo cleans upholstery with controlled moisture, at your home, one piece at a time.',
+    'beneficios' => [
+      'Fabric checked and the care tag read before cleaning',
+      'Controlled moisture to avoid soaking the padding underneath',
+      'Seat, back, arms and the seams between them cleaned',
+      'Chairs and headboards cleaned in place, in your home',
+    ],
+    'apoio' => 'Text Leo a photo of each piece and say how many chairs there are. Your quote comes back by text.',
+    'card' => [
+      'titulo' => 'Upholstery Cleaning',
+      'frase' => 'Dining chairs, recliners, ottomans and headboards cleaned with controlled moisture.',
+      'midia' => 'F17',
+    ],
+    'midia' => [
+      'hero' => 'V08',
+      'fotos' => ['F17'],
+      'videos' => ['V08', 'V17', 'V09', 'V10'],
+      'pares' => [],
+    ],
+    'secoes' => [
+      [
+        'id' => 'what-it-fixes',
+        'papel' => 'resolve',
+        'tipo' => 'lista',
+        'kicker' => 'What upholstery cleaning fixes',
+        'titulo' => 'The marks that build up on fabric you sit on every day',
+        'paragrafos' => [
+          'Upholstery takes soil from skin, hair, food and pets, and it holds on to it in the weave. Chair seats darken where people slide in and out. Armrests turn shiny where hands rest. Headboards pick up a band at exactly the height of your pillow.',
+          'A customer who had paid for upholstery cleaning before wrote that it had “never” been done “to this extent” until Leo did it. Check your own pieces against the list.',
+        ],
+        'itens' => [
+          ['titulo' => 'Darkened seats and armrests', 'texto' => 'Body oil holds dust against the fabric. Pre-treatment and gentle agitation loosen that film before extraction.'],
+          ['titulo' => 'Food and drink spots on dining chairs', 'texto' => 'Spots are pre-treated first, then the whole seat is cleaned evenly so no lighter patch is left behind.'],
+          ['titulo' => 'A hair-oil band on headboards', 'texto' => 'Fabric headboards are cleaned where they stand, with moisture kept low near the wall and the frame.'],
+          ['titulo' => 'Pet hair in the weave', 'texto' => 'Hair comes out with vacuuming and agitation before any moisture is used.'],
+          ['titulo' => 'A stale smell in the fabric', 'texto' => 'Odor sits in the residue trapped in the fabric. As the residue is extracted, the smell leaves with it.'],
+        ],
+        'cta' => [
+          'texto' => 'Text photos of my chairs',
+          'mensagem' => 'Hi Leo! I’d like a quote for upholstery cleaning. I’ll send photos of my chairs.',
+        ],
+        'midia' => ['V17'],
+      ],
+      [
+        'id' => 'controlled-moisture',
+        'papel' => 'assinatura',
+        'tipo' => 'teste',
+        'kicker' => 'Controlled moisture upholstery cleaning',
+        'titulo' => 'Enough moisture to clean the fabric, little enough to spare the padding',
+        'paragrafos' => [
+          'Upholstery has one enemy worse than dirt: water that goes too deep. Padding that soaks up water dries slowly, and the fabric above it can end up with water rings or a musty smell.',
+          'So the method changes for each piece. Leo checks the fabric and the tag, uses only as much moisture as the soil needs and pulls it straight back out.',
+        ],
+        'itens' => [
+          ['titulo' => 'Read the tag and the fabric', 'texto' => 'The care code and the feel of the weave tell Leo how much moisture the fabric accepts. Delicate fabrics get a test spot first.', 'midia' => 'V09'],
+          ['titulo' => 'Vacuum the seams and crevices', 'texto' => 'Crumbs and hair hide where the seat meets the back. They come out dry, before any solution.', 'midia' => 'V09'],
+          ['titulo' => 'Light pre-treatment, gentle agitation', 'texto' => 'The solution goes on lightly and is worked in with a soft touch, so the fibers are not roughed up.', 'midia' => 'V10'],
+          ['titulo' => 'Low-moisture extraction and rinse', 'texto' => 'The fabric is rinsed and the moisture comes back out on the same pass, leaving the padding as dry as possible.', 'midia' => 'V10'],
+        ],
+        'objecao' => [
+          'pergunta' => 'What if my fabric is delicate?',
+          'resposta' => 'Then it gets tested in a hidden spot first, like the back or the underside of a cushion. If the fabric bleeds color or marks, you find out there, before the front is touched, and decide with Leo how to proceed.',
+        ],
+        'nota' => 'Leather and vinyl need different products and a different process. Text Leo a photo first, and they are quoted case by case.',
+      ],
+      [
+        'id' => 'pieces',
+        'papel' => 'materiais',
+        'tipo' => 'cartoes',
+        'kicker' => 'What Leo cleans',
+        'titulo' => 'The upholstered pieces that need it most, cleaned where they sit',
+        'paragrafos' => [
+          'Each piece hides soil in its own spot. On a dining chair it is the front edge of the seat. On a recliner it is the footrest and the gap behind it. Knowing the piece is how nothing gets missed.',
+        ],
+        'itens' => [
+          ['titulo' => 'Dining chairs', 'texto' => 'Seat and back cleaned one chair at a time. Text how many there are so the quote covers the whole set.', 'midia' => 'F17'],
+          ['titulo' => 'Recliners', 'texto' => 'The footrest is opened to reach the folds that stay hidden in daily use, where crumbs and hair collect.'],
+          ['titulo' => 'Accent chairs and armchairs', 'texto' => 'Arms and headrest get extra attention, since that is where hands and hair touch the fabric.'],
+          ['titulo' => 'Ottomans', 'texto' => 'Top and sides cleaned, with care around buttons, piping and seams.'],
+          ['titulo' => 'Fabric headboards', 'texto' => 'Cleaned in place against the wall, with moisture kept low near the frame and the paint.'],
+          ['titulo' => 'Sofas and loveseats', 'texto' => 'Couches and sectionals have their own page, with a fabric-by-fabric guide.'],
+        ],
+        'link' => ['href' => '/services/couch-sectional-cleaning', 'texto' => 'See couch and sectional cleaning'],
+      ],
+      [
+        'id' => 'how-it-works',
+        'papel' => 'como-funciona',
+        'tipo' => 'etapas',
+        'kicker' => 'How it works',
+        'titulo' => 'How an upholstery cleaning visit goes, start to finish',
+        'itens' => [
+          ['titulo' => 'Photos by text', 'texto' => 'Send a photo of each piece, plus the care tag if you can find it. Leo replies with a free quote, and you set the date in the same thread.'],
+          ['titulo' => 'Inspection with you', 'texto' => 'Leo checks the fabric, the seams and the spots you want gone, and tells you honestly which ones should come out.'],
+          ['titulo' => 'Clean, piece by piece', 'texto' => 'Vacuum, light pre-treatment, gentle agitation and low-moisture extraction, in that order, on each piece.', 'midia' => 'V08'],
+          ['titulo' => 'Rinse and a final look', 'texto' => 'A rinse pass takes out leftover solution. Then you and Leo look at each piece together before he packs up.'],
+          ['titulo' => 'Care tips for after the visit', 'texto' => 'You get simple advice for drying, like keeping air moving in the room and waiting before anyone sits down.'],
+        ],
+        'cta' => [
+          'texto' => 'Book upholstery cleaning',
+          'mensagem' => 'Hi Leo! I’d like to book upholstery cleaning for a few pieces. When is your next opening?',
+        ],
+      ],
+      [
+        'id' => 'why-the-ring',
         'papel' => 'por-que-profissional',
         'tipo' => 'texto',
-        'kicker' => 'Antes de tentar em casa',
-        'titulo' => 'Por que a mancha esfregada em casa costuma voltar com auréola',
-        'paragrafos' => 
-        array (
-          0 => 'Esfregar uma mancha com pano úmido espalha a sujeira e deixa um anel em volta, porque a água entra no tecido e não tem por onde voltar. O produto de mercado limpa a superfície, mas o que desceu para a espuma continua lá, e é de lá que o cheiro volta.',
-          1 => 'Na limpeza profissional, a solução entra e é puxada de volta na mesma passada, levando a sujeira junto. Com o produto escolhido para o tecido, isso evita encharcar o sofá, diminui o risco de marca de água e deixa a cor uniforme de um braço ao outro.',
-          2 => 'E tem a casa. Nas avaliações, os clientes da PJ falam de pontualidade, educação e organização. A lona fica no chão o tempo todo, nada sai do lugar e a sala é entregue limpa junto com o sofá.',
-        ),
-        'midia' => 
-        array (
-          0 => 'F1',
-          1 => 'V5',
-        ),
-      ),
-    ),
-    'faq' => 
-    array (
-      0 => 
-      array (
-        'pergunta' => 'Qual a diferença entre limpeza e higienização de sofá?',
-        'resposta' => 'Na prática, as duas palavras são usadas para o mesmo serviço. O que importa é o que entra nele. Na PJ, são aspiração, produto escolhido para o tecido, escovação e extração, que tira a sujeira de dentro da espuma. Uma limpeza só de superfície, com pano e spray, não alcança essa parte.',
-      ),
-      1 => 
-      array (
-        'pergunta' => 'Como é calculado o orçamento do sofá?',
-        'resposta' => 'Pelo número de lugares, pelo modelo (fixo, retrátil ou de canto), pelo tecido e pelo estado das manchas. Por isso a gente pede uma foto pelo WhatsApp antes de passar o valor, e o orçamento não tem custo. Nas avaliações, os clientes falam em "preço justo" e "ótimo custo-benefício".',
-      ),
-      2 => 
-      array (
-        'pergunta' => 'Posso usar o sofá no mesmo dia?',
-        'resposta' => 'Depende de quanto a espuma é grossa, do tipo de tecido e de como a sala ventila. Janelas abertas e um ventilador apontado para o sofá ajudam bastante. No fim do serviço, a gente orienta quando dá para voltar a sentar, pensando no seu sofá e no clima daquele dia.',
-      ),
-      3 => 
-      array (
-        'pergunta' => 'A limpeza tira qualquer mancha?',
-        'resposta' => 'Muitas manchas saem por completo, e várias que estavam ali há anos clareiam bastante. Algumas não saem: tinta de caneta antiga, marcas de água sanitária (que tiram a cor do tecido) e queimaduras. Se você mostrar a mancha na foto do orçamento, a gente já diz o que esperar.',
-      ),
-      4 => 
-      array (
-        'pergunta' => 'Meu sofá tem cheiro de xixi de cachorro ou de gato. Tem jeito?',
-        'resposta' => 'Na maior parte dos casos, sim, porque o cheiro vem da urina que ficou no tecido e na espuma, e a extração tira boa parte dela. Quando o pet urinou muitas vezes no mesmo lugar e a espuma ficou encharcada por baixo, o cheiro pode diminuir sem sumir. A gente avisa antes se for o caso.',
-      ),
-      5 => 
-      array (
-        'pergunta' => 'Preciso tirar as capas ou desmontar o sofá?',
-        'resposta' => 'Não. O sofá é limpo montado, no lugar onde está. Almofadas soltas são limpas uma a uma, e as partes retráteis são abertas para alcançar o que fica escondido.',
-      ),
-      6 => 
-      array (
-        'pergunta' => 'Vocês limpam sofá de couro?',
-        'resposta' => 'Couro sintético, sim, com limpeza de superfície. Couro natural pede produto e cuidado próprios, e é avaliado caso a caso. Mande uma foto pelo WhatsApp que a gente responde.',
-      ),
-      7 => 
-      array (
-        'pergunta' => 'De quanto em quanto tempo vale limpar o sofá?',
-        'resposta' => 'Não há uma regra única. Sofá de casa com criança pequena, pet ou muito uso diário suja mais rápido do que o sofá da sala de visitas. Um bom sinal é olhar os braços e o encosto: quando começam a escurecer, já está na hora.',
-      ),
-    ),
-    'cta' => 
-    array (
-      'titulo' => 'Quanto fica a limpeza do seu sofá? Pergunte com uma foto',
-      'texto' => 'Você recebe o valor pelo WhatsApp, sem custo, e decide com calma. A PJ atende de segunda a sábado, das 8h às 19h, na Zona Oeste de São Paulo, em Osasco e nas cidades vizinhas.',
-      'botao' => 'Pedir orçamento do meu sofá',
-      'mensagem' => 'Olá! Quero um orçamento de limpeza de sofá a domicílio. Vou mandar a foto.',
-    ),
-    'relacionados' => 
-    array (
-      0 => 'impermeabilizacao-de-estofados',
-      1 => 'cadeiras-e-poltronas',
-      2 => 'higienizacao-de-colchao',
-    ),
-  ),
-);
+        'kicker' => 'Before you try a spray',
+        'titulo' => 'Why a spot scrubbed at home often leaves a ring',
+        'paragrafos' => [
+          'Scrubbing a spot with a wet cloth pushes water into the fabric with nowhere to go. As it dries, the soil travels to the edge and leaves a ring, often bigger than the original spot. Store sprays clean the top layer and leave residue that catches the next spill.',
+          'Professional extraction puts the rinse in and takes it out on the same pass, with the method chosen for the fabric. It also keeps water away from the padding and leaves the color even from one arm to the other.',
+          'Reviews keep coming back to the same detail: Leo “took the time to explain the process and was careful with the fabric.” You know what will happen to each piece before it starts.',
+        ],
+      ],
+    ],
+    'faq' => [
+      ['pergunta' => 'What is the difference between upholstery and couch cleaning?', 'resposta' => 'Upholstery covers any fabric-covered furniture: dining chairs, recliners, ottomans, headboards and accent chairs. Couches and sectionals are upholstery too, and they have their own page because of their size and fabric mix. One visit can include both.'],
+      ['pergunta' => 'How do you price upholstery cleaning?', 'resposta' => 'By the number and size of the pieces, the fabric and how soiled they are. Photos let Leo quote accurately, and the quote is free. The final price is confirmed before work starts.'],
+      ['pergunta' => 'Can you clean dining chairs with light fabric?', 'resposta' => 'Light fabric is common on dining chairs, and it shows every spot. Spots are pre-treated first and the whole seat is cleaned evenly, so no lighter patch is left where the spot was. Send a photo of the worst chair.'],
+      ['pergunta' => 'Do you clean leather or vinyl chairs?', 'resposta' => 'Leather and vinyl are quoted case by case, because they need different products and a different process. Text Leo a photo of the piece and the tag.'],
+      ['pergunta' => 'Will cleaning shrink or discolor my fabric?', 'resposta' => 'That risk comes from too much water or the wrong product for the fiber. Leo reads the tag, tests a hidden spot on delicate fabrics and keeps moisture controlled. If a fabric reacts in the test, you hear about it before anything else is cleaned.'],
+      ['pergunta' => 'Can a headboard be cleaned without taking it off the wall?', 'resposta' => 'Fabric headboards are cleaned in place. Moisture is kept low near the wall and the frame. Clear the nightstands and pull the pillows off the bed before the visit.'],
+      ['pergunta' => 'How do I keep upholstery clean longer?', 'resposta' => 'Vacuum the seats with an upholstery brush now and then, blot spills right away instead of rubbing, and rotate loose cushions. Leo leaves tips specific to your fabric at the end of the visit.'],
+    ],
+    'cta' => [
+      'titulo' => 'Text a photo of your chairs and get an upholstery quote',
+      'texto' => 'You pay nothing for the quote and see the price before Leo starts. He cleans upholstery at homes in Orlando, Kissimmee and Greater Orlando, FL.',
+      'botao' => 'Text Leo for an Upholstery Quote',
+      'mensagem' => 'Hi Leo! I’d like a free upholstery cleaning quote. I have a few pieces to send photos of.',
+    ],
+    'relacionados' => ['couch-sectional-cleaning', 'mattress-cleaning', 'carpet-cleaning'],
+  ],
+
+  // =====================================================================================================
+  'couch-sectional-cleaning' => [
+    'nome' => 'Couch & Sectional Cleaning',
+    'palavra_chave' => 'sectional couch cleaning',
+    'titulo' => 'Couch and sectional cleaning in Orlando, before you price a new one',
+    'resumo' => 'Couch and sectional cleaning at your Greater Orlando home, matched to the fabric: microfiber, polyester, olefin, cotton and linen. Leather and vinyl by quote.',
+    'meta' => [
+      'title' => 'Couch & Sectional Cleaning in Orlando, FL | BY LEO',
+      'description' => 'Sectional and couch cleaning in Greater Orlando, matched to the fabric: microfiber, polyester, olefin, cotton, linen. Text Leo a photo for a free quote.',
+    ],
+    'kicker' => 'Sectionals, sofas, loveseats and chaises across Greater Orlando',
+    'intro' => 'The seat everyone uses went a shade darker, the arms look greasy and the dog has claimed one corner of the chaise. Before you price a new sectional, see what comes out of this one. Leo identifies the fabric, then cleans every seat, back and seam with the method that fabric can take.',
+    'beneficios' => [
+      'Fabric identified first, method matched to it',
+      'Pet hair worked out of the weave before cleaning',
+      'Every module and the gaps between them cleaned',
+      'Leather and vinyl quoted case by case from a photo',
+    ],
+    'apoio' => 'Text Leo a photo of the couch and say how many seats or modules it has.',
+    'card' => [
+      'titulo' => 'Couch & Sectional',
+      'frase' => 'Sectionals, sofas and loveseats cleaned to match the fabric, module by module.',
+      'midia' => 'F14',
+    ],
+    'midia' => [
+      'hero' => 'V18',
+      'fotos' => ['F14', 'F15'],
+      'videos' => ['V18'],
+      'pares' => [],
+    ],
+    'secoes' => [
+      [
+        'id' => 'what-comes-out',
+        'papel' => 'resolve',
+        'tipo' => 'lista',
+        'kicker' => 'What comes out of a couch',
+        'titulo' => 'You notice the dirt when one cushion comes out clean',
+        'paragrafos' => [
+          'A couch gets dirty slowly, one shade at a time, so nobody notices. Then the first cushion is cleaned and sits next to the others, and the difference is hard to unsee.',
+          'One customer with a dog wrote that there was “so much embedded pet hair that I thought would never come out,” and that Leo “took the time to remove it all.”',
+        ],
+        'itens' => [
+          ['titulo' => 'Body oil on arms and headrests', 'texto' => 'Skin and hair oil darken the places people touch most. Pre-treatment breaks the film down so extraction can lift it.'],
+          ['titulo' => 'Embedded pet hair', 'texto' => 'Hair woven into the fabric comes out with vacuuming and agitation, before any moisture reaches it.'],
+          ['titulo' => 'Coffee, wine and soda spills', 'texto' => 'Each spill gets its own pre-treatment. Fresh ones often lift completely, and old ones usually lighten.'],
+          ['titulo' => 'Crumbs and grit in the seams', 'texto' => 'The gaps between seat, back and modules are vacuumed out first, so grit is not ground into the fabric.'],
+          ['titulo' => 'Makeup, ink and dye transfer', 'texto' => 'Transfer from jeans and makeup is treated by type. Ink and dye can lighten without disappearing, and Leo says so up front.'],
+        ],
+        'cta' => [
+          'texto' => 'Text a photo of my couch',
+          'mensagem' => 'Hi Leo! I need my couch cleaned. I’ll send a photo of the stains and the fabric tag.',
+        ],
+        'midia' => ['F15'],
+      ],
+      [
+        'id' => 'fabric-by-fabric',
+        'papel' => 'assinatura',
+        'tipo' => 'tabela',
+        'kicker' => 'Couch cleaning by fabric',
+        'titulo' => 'Microfiber, polyester, olefin, cotton or linen, each gets its own method',
+        'paragrafos' => [
+          'If you worry about a couch coming out with water rings, faded color or a stiff patch, the worry is fair. It happens when one product and one amount of water go on every fabric.',
+          'Leo reads the tag, feels the weave and tests a hidden spot before the front is touched. The table shows what changes from one fabric to the next.',
+        ],
+        'colunas' => ['Fabric', 'How it behaves', 'How it is cleaned'],
+        'linhas' => [
+          ['Microfiber and microsuede', 'Soft synthetic that holds oil on the surface. Can dry with visible marks if the nap is left uneven.', 'Pre-treatment for body oil, even extraction, and the nap brushed in one direction at the end.'],
+          ['Polyester', 'Durable and common on family couches. Handles water well and releases most everyday soil.', 'Hot water extraction with pre-treatment on the arms, the seats and any spills.'],
+          ['Olefin', 'Resists water-based stains but attracts oily soil, so it grays where people sit.', 'Pre-treatment aimed at oil, then agitation and extraction.'],
+          ['Cotton', 'Natural fiber that absorbs water fast and can shrink or bleed color.', 'Color test first, low moisture and careful extraction, so water does not sit in the fabric.'],
+          ['Linen', 'Natural fiber prone to water rings and browning if it stays wet.', 'The lightest moisture of all, quick extraction passes and a test spot before anything else.'],
+          ['Leather and vinyl', 'Do not absorb water and need products made for them.', 'Quoted case by case from a photo, before the visit.'],
+        ],
+        'objecao' => [
+          'pergunta' => 'What if my tag says “S” or has no code at all?',
+          'resposta' => 'An “S” code means the maker recommends solvent cleaning only, and some fabrics carry it for a reason. Send Leo a photo of the tag, or of the fabric if the tag is gone. He will tell you before the visit whether it can be cleaned, and how.',
+        ],
+      ],
+      [
+        'id' => 'module-by-module',
+        'papel' => 'materiais',
+        'tipo' => 'cartoes',
+        'kicker' => 'Sectionals and couch styles',
+        'titulo' => 'L-shaped, U-shaped or with a chaise, cleaned module by module',
+        'paragrafos' => [
+          'Large sectionals hide dirt in places a quick clean misses. Think of the seam between modules, the back corner of the L and the end of the chaise.',
+        ],
+        'itens' => [
+          ['titulo' => 'L-shaped and U-shaped sectionals', 'texto' => 'Each module is cleaned on its own, and the joint between them, where crumbs collect, is part of the job.', 'midia' => 'F14'],
+          ['titulo' => 'Chaise ends', 'texto' => 'The chaise is where people lie down, so it usually carries the most body oil. It gets its own pre-treatment.'],
+          ['titulo' => 'Loveseats and two-seat sofas', 'texto' => 'Loose seat and back cushions are cleaned one by one, on every side that needs it.'],
+          ['titulo' => 'Throw pillows', 'texto' => 'Mention fabric throw pillows in your text, and Leo will include them in the quote if they can be cleaned.'],
+        ],
+        'cta' => [
+          'texto' => 'Get a sectional quote',
+          'mensagem' => 'Hi Leo! I have a sectional to clean. Here is a photo and how many modules it has:',
+        ],
+      ],
+      [
+        'id' => 'how-it-works',
+        'papel' => 'como-funciona',
+        'tipo' => 'etapas',
+        'kicker' => 'How it works',
+        'titulo' => 'What happens from the first photo to the last cushion',
+        'itens' => [
+          ['titulo' => 'Send photos and the fabric tag', 'texto' => 'A wide photo of the couch, a close-up of the worst spots and the care tag tell Leo most of what he needs. He replies with a free quote.'],
+          ['titulo' => 'Fabric check in your living room', 'texto' => 'Leo confirms the fabric, tests a hidden spot when needed and points out which stains should lift.'],
+          ['titulo' => 'Pet hair and crumbs out', 'texto' => 'Vacuuming and agitation pull hair and grit out of the seams before any water.'],
+          ['titulo' => 'Pre-treat and extract', 'texto' => 'Spills and oily areas are pre-treated, then hot water extraction rinses each cushion and pulls the soil into the machine.'],
+          ['titulo' => 'A final look together', 'texto' => 'You check the couch with Leo before he leaves, and he tells you how to help it dry evenly.'],
+        ],
+        'cta' => [
+          'texto' => 'Schedule couch cleaning',
+          'mensagem' => 'Hi Leo! I want to schedule a couch cleaning. What days do you have open?',
+        ],
+      ],
+      [
+        'id' => 'clean-or-replace',
+        'papel' => 'por-que-profissional',
+        'tipo' => 'texto',
+        'kicker' => 'Clean it or replace it',
+        'titulo' => 'What to check before you replace a stained couch',
+        'paragrafos' => [
+          'A new sectional usually costs far more than a cleaning, and the frame and cushions of the one you have are often fine. What wears out first is how the fabric looks.',
+          'Cleaning will not repair torn fabric, flattened foam or sun-faded color, so look for those first. If the fabric is intact and the problem is dirt, oil, hair and spills, cleaning is the cheaper test.',
+          'Send Leo a photo and ask him straight: is this one worth cleaning? You get an honest answer before you spend anything.',
+        ],
+        'cta' => [
+          'texto' => 'Ask if my couch is worth cleaning',
+          'mensagem' => 'Hi Leo! Is my couch worth cleaning or should I replace it? I’ll send you a photo.',
+        ],
+      ],
+    ],
+    'faq' => [
+      ['pergunta' => 'Do you clean the couch in my home?', 'resposta' => 'Yes. The couch stays where it is. Leo brings the equipment and cleans it in your living room, cushion by cushion.'],
+      ['pergunta' => 'What does sectional cleaning cost?', 'resposta' => 'It depends on the number of seats or modules, the fabric and the stains. Text a photo and the module count, and Leo sends a free quote. The price is confirmed before he starts.'],
+      ['pergunta' => 'Can you get dog and cat hair out of a sectional?', 'resposta' => 'Embedded hair is one of the most common requests. It comes out with vacuuming and agitation before the wet cleaning. If there is also urine odor, the pet stain and odor treatment can be added to the same visit.'],
+      ['pergunta' => 'My couch is “performance fabric.” Can it be cleaned?', 'resposta' => 'Performance fabrics are usually synthetics like polyester or olefin with a stain-resistant finish. Send the tag so Leo can confirm the fiber and the cleaning code before the visit.'],
+      ['pergunta' => 'Will the cushions be soaking wet afterward?', 'resposta' => 'They should feel damp, not soaked. Extraction pulls most of the water back out on each pass. Airflow from a fan or the AC helps them finish drying evenly.'],
+      ['pergunta' => 'Should I take off the cushion covers before you arrive?', 'resposta' => 'Leave the covers on and the couch as it is. Just clear off blankets, toys and anything you do not want cleaned. Machine-washing zip-off covers can shrink them, so ask Leo before you try it.'],
+      ['pergunta' => 'Can you clean a white or cream couch?', 'resposta' => 'Light fabrics show every spot, which is why they get cleaned so often. They get the same fabric check and test as any other, and Leo tells you which marks should lift before he starts.'],
+    ],
+    'cta' => [
+      'titulo' => 'Text a photo of your couch before shopping for a new one',
+      'texto' => 'There is no charge for the quote, and you approve the price before the first cushion is touched. Couches and sectionals cleaned at homes across Greater Orlando, FL.',
+      'botao' => 'Text Leo for a Couch Quote',
+      'mensagem' => 'Hi Leo! I’d like a free quote for my couch or sectional. I’ll send a photo.',
+    ],
+    'relacionados' => ['upholstery-cleaning', 'pet-stain-odor-treatment', 'area-rug-cleaning'],
+  ],
+
+  // =====================================================================================================
+  'area-rug-cleaning' => [
+    'nome' => 'Area Rug Cleaning',
+    'palavra_chave' => 'area rug cleaning Orlando',
+    'titulo' => 'Area rug cleaning in Orlando, with a color test before any water',
+    'resumo' => 'Area rug cleaning at your Greater Orlando home, with a color-fastness test before cleaning and a method matched to wool, synthetic or blended fiber.',
+    'meta' => [
+      'title' => 'Area Rug Cleaning in Orlando & Kissimmee | BY LEO',
+      'description' => 'Area rug cleaning at your Greater Orlando home, with a color test and fiber check before any water. Text Leo a photo and the size for a free quote.',
+    ],
+    'kicker' => 'Wool, synthetic and blended rugs, cleaned at your home in Greater Orlando',
+    'intro' => 'The same cleaning that brightens a synthetic rug can make a wool rug bleed its dyes into the cream border. The difference is one test done before anything else. Leo checks the fiber, tests each color in a hidden corner and only then picks the method for your rug.',
+    'beneficios' => [
+      'Color-fastness test on every rug before cleaning',
+      'Fiber identified by feel, weave and backing',
+      'Antique and handmade rugs assessed before any quote',
+      'Cleaned at your home, so the rug stays with you',
+    ],
+    'apoio' => 'Text Leo a photo of the front, the back and the label, plus the rug size.',
+    'card' => [
+      'titulo' => 'Area Rug Cleaning',
+      'frase' => 'Wool, synthetic and blended rugs, color-tested before any cleaning.',
+      'midia' => 'F07',
+    ],
+    'midia' => [
+      'hero' => 'V01',
+      'fotos' => ['F07', 'F20'],
+      'videos' => ['V01'],
+      'pares' => [],
+    ],
+    'secoes' => [
+      [
+        'id' => 'what-it-fixes',
+        'papel' => 'resolve',
+        'tipo' => 'lista',
+        'kicker' => 'What rug cleaning fixes',
+        'titulo' => 'Why the rug looks darker than the floor around it',
+        'paragrafos' => [
+          'An area rug sits where the house is busiest: under the coffee table, beside the bed, in front of the door. It traps sand and hair the way a doormat does, and spills soak straight through to the backing.',
+          'One customer’s 8x10 was about five years old and, in his words, “in bad shape.” Afterward he wrote: “The areas that were most walked on look new.”',
+        ],
+        'itens' => [
+          ['titulo' => 'Grit deep in the pile', 'texto' => 'Sand works down to the base of the pile. It comes out with thorough vacuuming before any moisture.'],
+          ['titulo' => 'Walking paths and furniture shadows', 'texto' => 'The lane from the door and the edges around furniture darken first. They get pre-treatment before the full clean.'],
+          ['titulo' => 'Spills that reached the backing', 'texto' => 'Liquid soaks through to the back of the rug. Extraction pulls it out from the pile down.'],
+          ['titulo' => 'Pet hair and pet spots', 'texto' => 'Hair is worked out of the pile first. Urine spots get their own treatment, explained on the pet stain page.'],
+          ['titulo' => 'Muted colors', 'texto' => 'A film of soil dulls the pattern. When it comes off, the colors read clearer.'],
+        ],
+        'cta' => [
+          'texto' => 'Text a photo of my rug',
+          'mensagem' => 'Hi Leo! I have an area rug to clean. I’ll send photos of the front, the back and the size.',
+        ],
+        'midia' => ['F07'],
+      ],
+      [
+        'id' => 'before-water',
+        'papel' => 'assinatura',
+        'tipo' => 'perguntas',
+        'kicker' => 'The color test',
+        'titulo' => 'Four questions Leo answers before your rug gets wet',
+        'paragrafos' => [
+          'Rug damage usually starts in the first minutes, when water meets dyes that were not made to take it. So the questions come first, and the cleaning method comes from the answers.',
+        ],
+        'itens' => [
+          ['pergunta' => 'What is it made of?', 'texto' => 'Wool, synthetic or a blend. Leo checks by feel, by the weave and by the backing, before trusting the label.'],
+          ['pergunta' => 'Will the colors run?', 'texto' => 'A damp white cloth is pressed on each color in a hidden corner. If dye transfers, the method changes, or the rug is not wet-cleaned at all.'],
+          ['pergunta' => 'How was it made?', 'texto' => 'Machine-made rugs and hand-knotted or hand-tufted rugs behave differently. The back of the rug tells which one you have.'],
+          ['pergunta' => 'How old and how fragile is it?', 'texto' => 'Antique, heirloom and very fragile rugs are assessed first. If one needs a rug specialist, Leo tells you instead of risking it.'],
+        ],
+        'nota' => 'Persian-style and oriental rugs go through the same four questions. A photo of the back helps Leo answer them before the visit.',
+        'midia' => ['F20'],
+      ],
+      [
+        'id' => 'rug-types',
+        'papel' => 'materiais',
+        'tipo' => 'cartoes',
+        'kicker' => 'Rugs Leo cleans',
+        'titulo' => 'From the entry runner to the 8x10 in the living room',
+        'paragrafos' => [
+          'Each type of rug asks for a slightly different approach. The fiber and the construction decide how much moisture, how much agitation and how the edges are treated.',
+        ],
+        'itens' => [
+          ['titulo' => 'Wool rugs', 'texto' => 'A natural fiber that hides soil well and gives it up with care. Cleaned with controlled moisture and a gentle touch.'],
+          ['titulo' => 'Synthetic rugs', 'texto' => 'Polypropylene, nylon and polyester rugs handle hot water extraction well and respond to stain pre-treatment.'],
+          ['titulo' => 'Blended rugs', 'texto' => 'Mixed fibers are cleaned for the most delicate fiber in the blend.'],
+          ['titulo' => 'Persian-style and oriental rugs', 'texto' => 'Every shade in the pattern is color-tested before anything else.'],
+          ['titulo' => 'Runners and entry rugs', 'texto' => 'The busiest rugs in the house, full of sand from the doorway. Vacuuming takes extra time here.'],
+        ],
+        'cta' => [
+          'texto' => 'Get a quote for my rug',
+          'mensagem' => 'Hi Leo! I’d like a rug cleaning quote. I’ll text you the rug size and a photo.',
+        ],
+      ],
+      [
+        'id' => 'how-it-works',
+        'papel' => 'como-funciona',
+        'tipo' => 'etapas',
+        'kicker' => 'How it works',
+        'titulo' => 'How your rug goes from dusty to clean without leaving home',
+        'itens' => [
+          ['titulo' => 'Photo, size and label', 'texto' => 'Text the front, the back, the label if there is one, and the size. The quote is free, and the price is confirmed before work starts.'],
+          ['titulo' => 'Fiber and color test', 'texto' => 'At your home, Leo confirms the fiber and runs the color test on each shade, somewhere out of sight.'],
+          ['titulo' => 'Dry soil out', 'texto' => 'The rug is vacuumed thoroughly, because grit at the base of the pile is the hardest soil to rinse out.'],
+          ['titulo' => 'Pre-treat and agitate', 'texto' => 'Walking paths, spots and darker edges get pre-treatment, worked in as gently as the fiber needs.'],
+          ['titulo' => 'Rinse and extraction', 'texto' => 'Hot water extraction rinses the pile and pulls the soil and the moisture back out.'],
+          ['titulo' => 'Final check', 'texto' => 'You and Leo look at the rug together, front and edges, before he packs up.'],
+        ],
+        'cta' => [
+          'texto' => 'Book my rug cleaning',
+          'mensagem' => 'Hi Leo! I’d like to book an area rug cleaning. When can you come?',
+        ],
+      ],
+      [
+        'id' => 'rug-vs-carpet',
+        'papel' => 'por-que-profissional',
+        'tipo' => 'texto',
+        'kicker' => 'Before you scrub a rug',
+        'titulo' => 'What goes wrong when a rug is cleaned like carpet',
+        'paragrafos' => [
+          'Wall-to-wall carpet is usually synthetic and stretched over a pad. An area rug can be wool, cotton or a blend, with dyes that were never set for hot water.',
+          'Clean both the same way and you risk bleeding colors, browning on natural fibers or a rug that dries out of shape. Store spot sprays add their own residue on top.',
+          'Leo cleans both, and he treats them as two different jobs. If your rug sits on wall-to-wall carpet, both can be cleaned on the same visit and quoted together.',
+        ],
+        'link' => ['href' => '/services/carpet-cleaning', 'texto' => 'See carpet cleaning'],
+      ],
+    ],
+    'faq' => [
+      ['pergunta' => 'Do you take the rug away to clean it?', 'resposta' => 'No. The rug is cleaned at your home with the equipment Leo brings, and it stays with you the whole time.'],
+      ['pergunta' => 'How do you price area rug cleaning?', 'resposta' => 'By size, fiber and condition. Send the measurements and photos of the front and back, and Leo replies with a free quote. The price is confirmed before he starts.'],
+      ['pergunta' => 'Can you clean a wool rug?', 'resposta' => 'Yes, after the color test. Wool gets controlled moisture and gentle agitation. If the dyes are unstable, Leo tells you before cleaning and suggests the safest option.'],
+      ['pergunta' => 'How do I know what my rug is made of?', 'resposta' => 'Check the label on the back first. If there is none, the back tells a lot: rows of visible knots usually mean handmade, and a glued canvas backing usually means tufted. Send a photo and Leo will help you read it.'],
+      ['pergunta' => 'Can you get pet urine out of a rug?', 'resposta' => 'The odor and the stain can often be improved a lot, especially on synthetic rugs. Results depend on how old the spot is, how deep it went and the fiber. Text Leo a photo of the spot.'],
+      ['pergunta' => 'What can I do between cleanings?', 'resposta' => 'Vacuum in both directions, rotate the rug every few months so wear evens out, and blot spills right away with a white cloth. A rug pad also keeps grit from grinding in from below.'],
+    ],
+    'cta' => [
+      'titulo' => 'Text Leo your rug size and a photo for a quote',
+      'texto' => 'Free quote by text. The price is confirmed before work starts, and the rug is cleaned at your home in Greater Orlando, FL.',
+      'botao' => 'Text Leo for a Rug Quote',
+      'mensagem' => 'Hi Leo! I’d like a free area rug cleaning quote. Here is the size and a photo:',
+    ],
+    'relacionados' => ['carpet-cleaning', 'pet-stain-odor-treatment', 'upholstery-cleaning'],
+  ],
+
+  // =====================================================================================================
+  'mattress-cleaning' => [
+    'nome' => 'Mattress Cleaning',
+    'palavra_chave' => 'mattress cleaning Orlando',
+    'titulo' => 'Mattress cleaning in Orlando with low moisture, for the bed you sleep on',
+    'resumo' => 'Low-moisture mattress cleaning at your Greater Orlando home for sweat stains, spills, accidents and odor, without soaking the layers inside.',
+    'meta' => [
+      'title' => 'Mattress Cleaning in Orlando & Kissimmee, FL | BY LEO',
+      'description' => 'Low-moisture mattress cleaning at your Greater Orlando home for sweat stains, spills and odor. Text Leo a photo and the mattress size for a free quote.',
+    ],
+    'kicker' => 'Low-moisture mattress cleaning at your home in Greater Orlando',
+    'intro' => 'A mattress takes sweat, skin oil and the occasional spill every night, and changing the sheets never reaches any of it. The yellow patches and the stale smell live in the top layers. Leo cleans mattresses with low moisture, so the surface gets clean and the foam underneath does not soak.',
+    'beneficios' => [
+      'Low-moisture method that keeps the inner layers from soaking',
+      'Surface vacuumed before any solution goes on',
+      'Sweat stains and spills pre-treated one by one',
+      'Cleaned in your bedroom, no hauling the mattress anywhere',
+    ],
+    'apoio' => 'Text Leo a photo of the mattress, its size and any stains.',
+    'card' => [
+      'titulo' => 'Mattress Cleaning',
+      'frase' => 'Low-moisture cleaning for sweat stains, spills and odor, at your home.',
+      'midia' => 'F18',
+    ],
+    'midia' => [
+      'hero' => 'F18',
+      'fotos' => ['F18', 'F13'],
+      'videos' => [],
+      'pares' => [],
+    ],
+    'secoes' => [
+      [
+        'id' => 'what-it-fixes',
+        'papel' => 'resolve',
+        'tipo' => 'lista',
+        'kicker' => 'What mattress cleaning fixes',
+        'titulo' => 'What builds up in a mattress under clean sheets',
+        'paragrafos' => [
+          'Sheets get washed every week. The mattress under them does not, and it collects everything the sheets let through. Over time that shows up as yellow patches, a smell when you strip the bed and a gray tone along the piping.',
+          'One customer added her mattresses to a couch and rug visit and wrote that it “was very worth it.”',
+        ],
+        'itens' => [
+          ['titulo' => 'Yellow sweat stains', 'texto' => 'Sweat and body oil leave yellow patches where people sleep. They are pre-treated before the whole surface is cleaned.'],
+          ['titulo' => 'Spills and accidents', 'texto' => 'Coffee in bed, kids’ accidents and pet spots soak into the top layer. Each one is treated on its own.'],
+          ['titulo' => 'A stale smell', 'texto' => 'Odor comes from residue in the cover and the comfort layer. Extracting that residue is what changes how the bed smells.'],
+          ['titulo' => 'Debris along quilting and seams', 'texto' => 'Vacuuming comes first, along the quilting lines and the piping, where debris collects.'],
+        ],
+        'cta' => [
+          'texto' => 'Text a photo of my mattress',
+          'mensagem' => 'Hi Leo! I need a mattress cleaned. I’ll send a photo of the stains and the size.',
+        ],
+        'midia' => ['F13'],
+      ],
+      [
+        'id' => 'layers',
+        'papel' => 'assinatura',
+        'tipo' => 'camadas',
+        'kicker' => 'Low-moisture mattress cleaning',
+        'titulo' => 'A mattress is built in layers, so it gets low moisture',
+        'paragrafos' => [
+          'A mattress is a stack. The fabric you see sits on quilting and comfort foam, and under that is the core. Water that goes too deep has no easy way out, and a damp core dries slowly.',
+          'So Leo works on the layers where soil actually sits, with as little moisture as the job needs, and pulls it back out right away.',
+        ],
+        'itens' => [
+          ['titulo' => 'Cover fabric', 'texto' => 'Where sweat, skin oil and spills land first. Most visible stains live here.'],
+          ['titulo' => 'Quilting and pillow top', 'texto' => 'Stitched channels that trap debris and hold moisture. Vacuumed along each line before cleaning.'],
+          ['titulo' => 'Comfort foam', 'texto' => 'Soft foam that absorbs whatever reaches it. Low moisture keeps the cleaning above this layer as much as possible.'],
+          ['titulo' => 'Support core', 'texto' => 'Springs or dense foam that give the mattress its shape. The aim is to leave it dry and untouched.'],
+        ],
+        'objecao' => [
+          'pergunta' => 'What if the stain went deep into the mattress?',
+          'resposta' => 'Then it may lighten without disappearing. Low moisture limits how far the cleaning reaches, on purpose. Leo looks at the stain first and tells you what to expect before he starts.',
+        ],
+      ],
+      [
+        'id' => 'how-it-works',
+        'papel' => 'como-funciona',
+        'tipo' => 'etapas',
+        'kicker' => 'How it works',
+        'titulo' => 'From stripped bed to clean mattress, step by step',
+        'itens' => [
+          ['titulo' => 'Size and photo by text', 'texto' => 'Tell Leo the size and send a photo with the stains visible. He replies with a free quote.'],
+          ['titulo' => 'Strip the bed', 'texto' => 'Take off the sheets, the protector and any pads before the visit. Leo starts with the bare mattress.'],
+          ['titulo' => 'Vacuum the surface', 'texto' => 'Debris comes out of the quilting, the seams and the piping first.'],
+          ['titulo' => 'Pre-treat the stains', 'texto' => 'Sweat stains, spills and odor spots each get their own pre-treatment.'],
+          ['titulo' => 'Low-moisture extraction', 'texto' => 'The surface is cleaned and the moisture is pulled straight back out, keeping it away from the deeper layers.'],
+          ['titulo' => 'Airing out', 'texto' => 'Leo tells you how to help the mattress finish drying, like keeping air moving and leaving the bed unmade for a while.'],
+        ],
+        'cta' => [
+          'texto' => 'Book mattress cleaning',
+          'mensagem' => 'Hi Leo! I’d like to book mattress cleaning. How many mattresses can you do in one visit?',
+        ],
+      ],
+      [
+        'id' => 'home-remedies',
+        'papel' => 'por-que-profissional',
+        'tipo' => 'texto',
+        'kicker' => 'Before you try baking soda',
+        'titulo' => 'What home remedies do for a mattress, and what they miss',
+        'paragrafos' => [
+          'Baking soda and a vacuum pick up surface odor and loose debris, and they are worth doing between cleanings. They stay on top, though, and the sweat and oil that soaked into the cover and the quilting stay put.',
+          'Wet scrubbing goes the other way. It pushes water and soap into the comfort foam, where they dry slowly and can leave a ring larger than the stain.',
+          'Low-moisture extraction rinses the top layers and takes the moisture back out on the same pass. That is the part a spray bottle cannot do.',
+        ],
+      ],
+      [
+        'id' => 'who-books',
+        'papel' => 'extra',
+        'tipo' => 'texto',
+        'kicker' => 'Who books it',
+        'titulo' => 'Kids, pets and guest rooms are the usual reasons',
+        'paragrafos' => [
+          'Mattress cleaning usually starts with something specific. A child had an accident, the dog sleeps on the bed, or the guest room mattress smells stored.',
+          'Hosts of vacation rentals around Kissimmee and Orlando ask too, when a bed needs attention before the next guest. Text Leo the address and how many beds, and the scope and timing are confirmed case by case.',
+          'After the cleaning, a waterproof mattress protector is the simplest way to keep the next spill on the surface, where it can be wiped off.',
+        ],
+        'cta' => [
+          'texto' => 'Ask about my rental beds',
+          'mensagem' => 'Hi Leo! I host a vacation rental and need mattresses cleaned. Here is the address and the number of beds:',
+        ],
+      ],
+    ],
+    'faq' => [
+      ['pergunta' => 'Will my mattress get wet?', 'resposta' => 'The surface gets damp, not soaked. Low-moisture cleaning puts in only what the job needs and pulls it right back out, so the inner layers stay as dry as possible.'],
+      ['pergunta' => 'Can you remove yellow sweat stains?', 'resposta' => 'Pre-treatment and extraction often lighten them a lot. Stains that have set for years may not disappear completely. A photo lets Leo tell you what to expect.'],
+      ['pergunta' => 'Can you get urine out of a mattress?', 'resposta' => 'Fresh accidents respond better than old ones. Urine that reached the foam is harder to reach with low moisture, so the odor may improve without vanishing. Leo tells you which case yours is before he starts.'],
+      ['pergunta' => 'Should I just buy a new mattress?', 'resposta' => 'If the mattress sags, has broken springs or hurts your back, cleaning will not fix that. If it is still supportive and the problem is stains and smell, cleaning is the cheaper first step.'],
+      ['pergunta' => 'How often should a mattress be cleaned?', 'resposta' => 'There is no fixed schedule. Kids, pets, night sweats and guest use all shorten it. A smell when you strip the bed is the sign it is time.'],
+      ['pergunta' => 'How do I get the room ready?', 'resposta' => 'Strip the bed, clear the nightstands and leave space around the mattress so Leo can reach every side. If the bed is pushed against a wall, mention it in your text.'],
+      ['pergunta' => 'Can I add mattresses to a carpet or couch visit?', 'resposta' => 'Yes, and customers often do. Mention it in your text so the quote covers everything in one visit.'],
+    ],
+    'cta' => [
+      'titulo' => 'Get a mattress cleaning quote with one photo by text',
+      'texto' => 'There is no cost for the quote, and the price is confirmed before any work begins. Mattresses cleaned at homes in Orlando, Kissimmee and Greater Orlando, FL.',
+      'botao' => 'Text Leo for a Mattress Quote',
+      'mensagem' => 'Hi Leo! I’d like a free mattress cleaning quote. Here is the size and a photo:',
+    ],
+    'relacionados' => ['upholstery-cleaning', 'pet-stain-odor-treatment', 'carpet-cleaning'],
+  ],
+
+  // =====================================================================================================
+  'pet-stain-odor-treatment' => [
+    'nome' => 'Pet Stain & Odor Treatment',
+    'palavra_chave' => 'pet stain and odor treatment',
+    'titulo' => 'Pet stain and odor treatment for carpet, rugs and couches in Orlando',
+    'resumo' => 'Pet stain and odor treatment for carpet, rugs, couches and mattresses in Greater Orlando, with enzymes when the spot calls for it and an honest read of what can come out.',
+    'meta' => [
+      'title' => 'Pet Stain & Odor Treatment in Orlando, FL | BY LEO',
+      'description' => 'Pet stain and odor treatment for carpet, rugs and couches in Greater Orlando, with enzymes when needed. Text Leo a photo of the spot for a free quote.',
+    ],
+    'kicker' => 'Dog and cat urine, accidents and pet odor across Greater Orlando',
+    'intro' => 'You clean the spot, it looks fine, and on the first humid day the smell is back. Pet urine soaks below the surface, into the backing or the cushion, where a store spray rarely reaches. Leo checks where it spread, treats it with enzymes when the spot calls for it and rinses it out with extraction.',
+    'beneficios' => [
+      'Spots checked for how far the urine spread',
+      'Enzyme treatment when the spot calls for it',
+      'Extraction rinses the residue out of the fibers',
+      'An honest read on what should come out, before you pay',
+    ],
+    'apoio' => 'Text Leo a photo of the spot and tell him how old it is and what it is on.',
+    'card' => [
+      'titulo' => 'Pet Stain & Odor',
+      'frase' => 'Urine spots and pet odor treated in carpet, rugs and couches, with an honest read first.',
+      'midia' => 'V12',
+    ],
+    'midia' => [
+      'hero' => 'V11',
+      'fotos' => ['F08'],
+      'videos' => ['V11', 'V12'],
+      'pares' => [],
+    ],
+    'secoes' => [
+      [
+        'id' => 'why-it-comes-back',
+        'papel' => 'resolve',
+        'tipo' => 'lista',
+        'kicker' => 'Why pet odor comes back',
+        'titulo' => 'The smell returns because the urine went deeper than the stain',
+        'paragrafos' => [
+          'What you see on the surface is the smallest part of a pet accident. Urine runs down the fibers and spreads in the backing, the pad or the cushion, often wider than the mark on top. Wiping and spraying treat the mark, and humidity brings the rest back up.',
+          'A customer whose dog had lived in the house for four years wrote that after Leo’s visit the carpets had “no smell at all.”',
+        ],
+        'itens' => [
+          ['titulo' => 'Yellow and brown spots', 'texto' => 'Urine darkens as it dries and reacts with the fiber. Older spots can leave a stain that lightens without disappearing.'],
+          ['titulo' => 'Odor on humid days', 'texto' => 'Residue in the backing or the cushion gives off smell when the air turns humid, so it has to come out of the fabric.'],
+          ['titulo' => 'Repeat spots', 'texto' => 'Pets go back to the same place. Each round adds to what is already in the pad or the cushion.'],
+          ['titulo' => 'Hair and drool on furniture', 'texto' => 'Hair works into the weave and drool marks the arms where pets rest. Vacuuming, pre-treatment and extraction take both out.'],
+          ['titulo' => 'Vomit and hairball stains', 'texto' => 'Acidic stains that can set fast on light fibers. They get a pre-treatment matched to the stain.'],
+        ],
+        'cta' => [
+          'texto' => 'Text a photo of the spot',
+          'mensagem' => 'Hi Leo! My pet had an accident and the spot still smells. I’ll send a photo.',
+        ],
+        'midia' => ['V12'],
+      ],
+      [
+        'id' => 'by-age',
+        'papel' => 'assinatura',
+        'tipo' => 'comparativo',
+        'kicker' => 'Pet stain treatment by age',
+        'titulo' => 'How old the accident is changes what you can expect',
+        'paragrafos' => [
+          'Leo will not promise that every pet stain disappears. The honest answer depends on three things: how old the spot is, how deep it went and what fiber it landed on. The table shows how those play out.',
+        ],
+        'colunas' => ['The accident', 'Treated at home with a spray', 'Treated by Leo'],
+        'linhas' => [
+          ['Fresh, this week', 'The mark fades, but urine left in the backing can bring the smell back.', 'Treating it early, with extraction, gives the best chance of a full result.'],
+          ['A few weeks or months old', 'The spot turns yellow or brown, and the smell rises when it is humid.', 'Enzyme treatment when indicated, then extraction. Odor often improves a lot; the stain may lighten more than vanish.'],
+          ['The same spot, many times', 'The pad or the cushion fills up, and the smell spreads past the visible mark.', 'The whole affected area is treated. Severe cases can need more than one treatment, and Leo tells you before he starts.'],
+          ['Soaked into a cushion or mattress', 'Surface sprays rarely reach the foam, where the smell stays.', 'Treated with controlled moisture. If urine reached the core, Leo tells you what can be recovered.'],
+        ],
+        'objecao' => [
+          'pergunta' => 'What if the stain does not come out?',
+          'resposta' => 'Some pet stains change the color of the fiber itself, and cleaning cannot bring that color back. Leo tells you which spots look like that before he begins, so you are not paying for a promise.',
+        ],
+        'cta' => [
+          'texto' => 'Ask what my stain needs',
+          'mensagem' => 'Hi Leo! I have an old pet stain. Can you tell me from a photo what to expect?',
+        ],
+        'midia' => ['F08'],
+      ],
+      [
+        'id' => 'how-it-works',
+        'papel' => 'como-funciona',
+        'tipo' => 'etapas',
+        'kicker' => 'How it works',
+        'titulo' => 'How a pet stain visit goes, from photo to final check',
+        'itens' => [
+          ['titulo' => 'A photo and the story', 'texto' => 'Send a photo of the spot and tell Leo what it is on, how old it is and whether your pet keeps going back to it.'],
+          ['titulo' => 'Find the full spot', 'texto' => 'Urine spreads wider below than on top. Leo checks the area around the mark so the treatment covers all of it.'],
+          ['titulo' => 'Dry soil and hair out', 'texto' => 'Vacuuming comes first, so hair and grit do not get in the way of the treatment.'],
+          ['titulo' => 'Treat the residue', 'texto' => 'Enzyme treatment is applied when the spot calls for it and given time to work on the urine residue.'],
+          ['titulo' => 'Rinse and extract', 'texto' => 'Hot water extraction on carpet and rugs, controlled moisture on couches and mattresses, pulling the loosened residue out.'],
+          ['titulo' => 'Check and next steps', 'texto' => 'You look at the result together, and Leo tells you what to do if your pet heads back to the same spot.'],
+        ],
+        'cta' => [
+          'texto' => 'Book a pet stain treatment',
+          'mensagem' => 'Hi Leo! I’d like to book a pet stain and odor treatment. Here is what needs it:',
+        ],
+      ],
+      [
+        'id' => 'where-pets-go',
+        'papel' => 'materiais',
+        'tipo' => 'cartoes',
+        'kicker' => 'Where the treatment is done',
+        'titulo' => 'Carpet, rugs, couches and mattresses each hold urine differently',
+        'paragrafos' => [
+          'Urine behaves differently on each surface, and the treatment follows it. Tell Leo where the accident happened and he plans the visit around it.',
+        ],
+        'itens' => [
+          ['titulo' => 'Wall-to-wall carpet', 'texto' => 'Urine can reach the backing and the pad below. The treatment covers the area under the spot, beyond the top of the pile.'],
+          ['titulo' => 'Area rugs', 'texto' => 'Rugs get the color test first, since some dyes react to urine and to cleaning.'],
+          ['titulo' => 'Couches and sectionals', 'texto' => 'Pets favor one corner or one cushion. That area is treated with controlled moisture to protect the foam.'],
+          ['titulo' => 'Mattresses', 'texto' => 'Accidents on a bed soak into the top layers. Low moisture keeps the treatment from pushing them deeper.'],
+        ],
+        'links' => [
+          ['href' => '/services/carpet-cleaning', 'texto' => 'Carpet cleaning'],
+          ['href' => '/services/area-rug-cleaning', 'texto' => 'Area rug cleaning'],
+          ['href' => '/services/couch-sectional-cleaning', 'texto' => 'Couch and sectional cleaning'],
+          ['href' => '/services/mattress-cleaning', 'texto' => 'Mattress cleaning'],
+        ],
+      ],
+    ],
+    'faq' => [
+      ['pergunta' => 'Will the pet odor be completely gone?', 'resposta' => 'In many cases the smell improves a lot, and customers have written that it was gone entirely. It depends on how old the urine is, how deep it went and the fiber. Leo gives you an honest read from your photo before the visit.'],
+      ['pergunta' => 'Do you use enzymes?', 'resposta' => 'When the spot calls for it, yes. Enzyme treatment works on urine residue, and it is followed by extraction to rinse what was loosened out of the fiber.'],
+      ['pergunta' => 'What should I do with my pets during the visit?', 'resposta' => 'Keep pets out of the room during the visit and until the area is dry. If your pet has sensitivities, mention it when you text, and ask Leo about the products he plans to use.'],
+      ['pergunta' => 'Why does my pet keep going back to the same spot?', 'resposta' => 'Pets return to places that still smell like urine to them, even when you can no longer smell it. Treating the residue below the surface takes away as much of that signal as possible.'],
+      ['pergunta' => 'Should I clean the spot myself before you come?', 'resposta' => 'Blot fresh accidents with a white towel and plain water. Skip scented sprays and heat from a home steamer, since heat can set the stain and perfume hides the smell Leo needs to find.'],
+      ['pergunta' => 'Can the rest of the carpet be cleaned on the same visit?', 'resposta' => 'Yes. Pet treatment is often combined with a full carpet or couch cleaning, so the treated spots blend in with the rest. Mention it in your text so the quote covers both.'],
+    ],
+    'cta' => [
+      'titulo' => 'Text Leo a photo of the spot and hear what to expect',
+      'texto' => 'The quote is free, and Leo tells you what to expect from your spot before you approve the price. Pet stain and odor treatment at homes across Orlando, Kissimmee and Greater Orlando, FL.',
+      'botao' => 'Text Leo About a Pet Stain',
+      'mensagem' => 'Hi Leo! I’d like a quote for pet stain and odor treatment. I’ll send a photo of the spot.',
+    ],
+    'relacionados' => ['carpet-cleaning', 'couch-sectional-cleaning', 'mattress-cleaning'],
+  ],
+];
