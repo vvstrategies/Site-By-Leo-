@@ -1,3 +1,6 @@
 /* Seção: Chamada final
-   Partial: app/partials/home/chamada-final.php · Dono na Fase 2: B3
-   Prefixo de classes sugerido: .chamada-final__* (evita colisão entre agentes). */
+   Partial: app/partials/home/chamada-final.php · B3b. Fundo: .secao-preta (components.css), sem imagem. */
+
+/* botão de ligação: contorno claro com texto branco legível sobre o preto */
+.chamada-final .btn--secundario { --btn-bg: transparent; --btn-fg: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .6); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.chamada-final .btn--secundario:hover { box-shadow: inset 0 0 0 1.5px #fff; }

@@ -1,9 +1,9 @@
 <?php
 /**
- * Seção: Mural de vídeos (Herbo 06) com link do Instagram @pjhigienizacaosp.
- * Dono: B4 (Fase 2). CSS: assets/src/css/secoes/mural-videos.css (fitas: base em avaliacoes.css).
- * JS: fitas.js (loop, carga adiada de imagens/pôsteres e vídeo só toca quando visível; usa data-fita-video, não o video-preguicoso.js) · Mídia: app/data/midia.php (V1–V16, F#).
- * Duas fitas alternadas misturando vídeos, fotos e cartões de avaliação. Fundo azul-50 (home predominantemente clara).
+ * Seção: Mural de vídeos (Herbo 06). B3b. CSS: assets/src/css/secoes/mural-videos.css (fitas: base em avaliacoes.css).
+ * JS: fitas.js (loop, carga adiada de imagens/pôsteres; vídeo só toca quando visível; usa data-fita-video). Mídia: app/data/midia.php (V01–V22, F#).
+ * Botão do Instagram só aparece com href em textos-home (hoje vazio: perfil BY LEO pendente); o CTA por SMS (`cta`) sempre aparece.
+ * Duas fitas alternadas misturando vídeos, fotos e cartões de avaliação. Fundo off-white.
  * Contrato: um único elemento raiz <section class="mural-videos ..."> (o orquestrador posiciona pela home.php).
  */
 data('avaliacoes'); // carrega os dados e as funções avaliacoes_*()
@@ -15,28 +15,25 @@ if (!empty($t['destaque'])) {
         $titulo = str_replace(e($t['destaque']), '<strong class="font-bold text-azul">' . e($t['destaque']) . '</strong>', $titulo);
     }
 }
-// Rótulos curtos dos vídeos (o assunto de cada um); fotos com rótulo e object-position (retrato recortado em moldura mais larga).
-$rotulos = [
-    'V1' => 'Our services in a minute', 'V2' => 'Couch extraction', 'V3' => 'Liquid protection', 'V4' => 'Mattress extraction',
-    'V5' => 'From start to finish', 'V6' => 'Equipment setup', 'V7' => 'Patio chairs', 'V8' => 'Reclining sofa',
-    'V9' => 'Scrubbing the sofa', 'V10' => 'Brushing the fabric', 'V11' => 'Chaise extraction', 'V12' => 'Chair seat',
-    'V13' => 'Beige sofa', 'V14' => 'Finishing with a cloth', 'V15' => 'Water test', 'V16' => 'Drying the drops',
-];
+// Rótulos dos vídeos: textos-home['mural-videos']['rotulos'] (V01..V22, EN). Fotos aprovadas com rótulo e object-position.
+// (F01, F05, F08, F11, F13, F18, F19, F20 NÃO são aprovadas: não entram aqui.)
+$rotulos = $t['rotulos'] ?? [];
 $fotos = [
-    ['F1', 'Carpet cleaning', '50% 55%'], ['F5', 'Upholstery', '50% 45%'], ['F7', 'Area rugs', '50% 50%'],
-    ['F3', 'Staircase', '50% 60%'], ['F8', 'Living room', '50% 50%'], ['F4', 'Bonus room', '50% 55%'], ['F11', 'Stairs', '50% 55%'],
+    ['F07', 'Area rug', '50% 60%'], ['F03', 'Staircase', '50% 60%'], ['F16', 'Bedroom', '50% 60%'], ['F14', 'Sectional, halfway', '50% 50%'],
+    ['F17', 'Dining chairs', '50% 55%'], ['F10', 'Living room', '50% 55%'], ['F02', 'Carpet, halfway', '50% 60%'],
 ];
-// Ordem dos vídeos: primeiro os escolhidos em textos-home, depois os demais (todos os 16 entram).
+$temInstagram = trim((string) ($t['botao']['href'] ?? '')) !== '';
+// Ordem dos vídeos: primeiro os escolhidos em textos-home, depois os demais (V01–V22, todos entram).
 $ids = $t['midia'] ?? [];
-for ($i = 1; $i <= 16; $i++) {
-    if (!in_array("V$i", $ids, true)) {
-        $ids[] = "V$i";
+for ($i = 1; $i <= 22; $i++) {
+    $vid = sprintf('V%02d', $i);
+    if (!in_array($vid, $ids, true)) {
+        $ids[] = $vid;
     }
 }
 $videos = array_values(array_filter(array_map(fn ($id) => ($m = midia($id)) ? ['id' => $id] + $m : null, $ids)));
-// Cartões de avaliação do mural: textos de 131 a 260 caracteres (os da fita das Avaliações têm 50–130, sem repetição) para encher o cartão.
-$avals = array_values(array_filter(avaliacoes_todas(false), fn ($a) => mb_strlen($a['texto']) > 130 && mb_strlen($a['texto']) <= 260));
-$avals = array_slice($avals, 0, 5);
+// Cartões de avaliação do mural: as marcadas `mural` em avaliacoes.php (curtas; a fita das Avaliações usa as demais, sem repetição).
+$avals = array_values(array_filter(avaliacoes_todas(false), fn ($a) => !empty($a['mural'])));
 
 // Sequência misturada (R R F R A) e distribuição alternada por tipo entre as duas fitas.
 $fila = ['v' => $videos, 'f' => $fotos, 'a' => $avals];
@@ -64,23 +61,24 @@ $estrela = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" 
       <p class="t-eyebrow text-azul" data-reveal><?= e($t['kicker']) ?></p>
       <h2 id="mural-titulo" class="t-h2 mt-4 text-ink" data-reveal="lines"><?= $titulo ?></h2>
       <p class="mt-5 max-w-[520px] text-ink/72" data-reveal><?= e($t['texto']) ?></p>
-      <a href="<?= e($t['botao']['href']) ?>" class="btn btn--primario mt-8" target="_blank" rel="noopener" data-reveal>
-        <?= icon('instagram', 'btn__icon') ?><span class="btn__label"><?= e($t['botao']['texto']) ?></span>
-      </a>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
+        <?php if (!empty($t['cta'])): ?><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? SITE['mensagem_sms']]) ?><?php endif; ?>
+        <?php if ($temInstagram): ?><?= btn($t['botao']['texto'], $t['botao']['href'], ['external' => true, 'tipo' => !empty($t['cta']) ? 'secundario' : 'primario', 'icone' => 'instagram', 'class' => !empty($t['cta']) ? 'mural-videos__btn-sec' : '']) ?><?php endif; ?>
+      </div>
     </div>
   </div>
 
   <div class="mural-videos__fitas mt-10 flex flex-col gap-3 pb-[72px] md:mt-14 md:gap-4 md:pb-[100px]" data-reveal="fade">
     <?php foreach ($fitas as $n => $pecas): ?>
-      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 34 : 38 ?>" tabindex="0" role="group" aria-label="Videos and photos from our jobs, row <?= $n + 1 ?>">
+      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 34 : 38 ?>" tabindex="0" role="group" aria-label="Videos and photos from real jobs, row <?= $n + 1 ?>">
         <div class="fita__pista">
           <div class="fita__trilho" data-fita-trilho>
             <?php foreach ($pecas as [$tipo, $item]): ?>
               <?php if ($tipo === 'v'): ?>
                 <figure class="mural-peca mural-peca--reel">
                   <video data-fita-video muted playsinline loop preload="none" width="<?= (int) $item['w'] ?>" height="<?= (int) $item['h'] ?>" data-poster="<?= e(asset(ltrim($item['poster'], '/'))) ?>" data-src="<?= e(asset(ltrim($item['src'], '/'))) ?>" aria-label="<?= e($item['alt']) ?>"></video>
-                  <span class="mural-peca__selo"><?= icon('instagram') ?></span>
-                  <figcaption class="mural-peca__rotulo"><?= e($rotulos[$item['id']] ?? 'Atendimento') ?></figcaption>
+                  <?php if ($temInstagram): ?><span class="mural-peca__selo"><?= icon('instagram') ?></span><?php endif; ?>
+                  <figcaption class="mural-peca__rotulo"><?= e($rotulos[$item['id']] ?? 'On the job') ?></figcaption>
                 </figure>
               <?php elseif ($tipo === 'f'): ?>
                 <?php [$fid, $rotulo, $pos] = $item; $m = midia($fid); ?>

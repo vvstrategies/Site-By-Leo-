@@ -1,7 +1,7 @@
 <?php
 /**
- * Seção: Regiões atendidas (no lugar de "Garantia" da Riveliny) — dono: B3 (Fase 2).
- * Pílulas com link para /limpeza-de-sofa-<slug> (app/data/regioes.php), link para /areas-atendidas.
+ * Seção: Regiões atendidas (no lugar de "Garantia" da Riveliny) — B3b.
+ * Pílulas com link para a página de cada cidade (app/data/regioes.php) + link para /service-areas + CTA SMS (ZIP).
  * Textos: app/data/textos-home.php['regioes']. CSS: assets/src/css/secoes/regioes.css.
  */
 $t = data('textos-home')['regioes'] ?? [];
@@ -15,7 +15,7 @@ $paragrafos = $t['paragrafos'] ?? ['We come to you. Not sure we cover your neigh
 $caixa = $t['caixa'] ?? ['titulo' => 'Service area', 'texto' => SITE['area'] . '.'];
 $botao = $t['botao'] ?? ['texto' => 'See service areas', 'href' => '/service-areas'];
 $regioes = data('regioes');
-$foto = midia('F8');
+$foto = midia('F06'); // foto real aprovada (quarto, extração); F08 não é aprovada
 ?>
 <section class="regioes relative isolate overflow-hidden bg-white" data-light>
   <div class="wrap grid gap-12 py-[72px] lg:grid-cols-[1fr_480px] lg:items-center lg:gap-16 lg:py-[110px]">
@@ -41,7 +41,7 @@ $foto = midia('F8');
     <div class="regioes__painel relative mx-auto w-full max-w-[480px] lg:mx-0" data-reveal="scale">
       <?php if ($foto): ?>
         <div class="regioes__foto">
-          <?= img(preg_replace('/\.webp$/', '', ltrim($foto['src'], '/')), $foto['alt'], 'h-full w-full object-cover object-[50%_55%]', ['sizes' => '(min-width: 1024px) 480px, 92vw']) ?>
+          <?= img(preg_replace('/\.webp$/', '', ltrim($foto['src'], '/')), $foto['alt'], 'h-full w-full object-cover object-[50%_60%]', ['sizes' => '(min-width: 1024px) 480px, 92vw']) ?>
         </div>
       <?php endif; ?>
       <div class="regioes__caixa">

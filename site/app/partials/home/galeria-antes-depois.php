@@ -1,16 +1,15 @@
 <?php
 /**
- * Seção: Galeria de antes e depois (Herbo 05, LIGADA; divisor AZUL).
- * Dono: B4 (Fase 2). CSS: assets/src/css/secoes/galeria-antes-depois.css (fitas: base em avaliacoes.css).
- * JS: assets/src/js/modulos/fitas.js · Mídia: app/data/midia.php ('pares'; par12 = real da PJ, os demais do banco).
- * Dípticos parados (antes e depois lado a lado) em duas fitas de sentidos opostos. Pares do banco levam legenda
- * neutra ("imagem ilustrativa"); só o par12 é apresentado como atendimento da PJ. Pares 01, 02 e 07 ficam de fora.
+ * Seção: Galeria de antes e depois (Herbo 05; divisor dourado).
+ * Dono: B3a. CSS: assets/src/css/secoes/galeria-antes-depois.css (fitas: base em avaliacoes.css).
+ * JS: assets/src/js/modulos/fitas.js · Mídia: app/data/midia.php ('pares').
+ * Dípticos parados (antes e depois lado a lado) em duas fitas de sentidos opostos. Só pares REAIS do cliente (midia.php).
  * Contrato: um único elemento raiz <section class="galeria-antes-depois ..."> (o orquestrador posiciona pela home.php).
  */
 $t = data('textos-home')['galeria-antes-depois'];
 $titulo = e($t['titulo']);
 if (!empty($t['destaque'])) {
-    $titulo = str_replace(e($t['destaque']), '<strong class="font-bold text-azul">' . e($t['destaque']) . '</strong>', $titulo);
+    $titulo = str_replace(e($t['destaque']), '<strong class="font-bold">' . e($t['destaque']) . '</strong>', $titulo);
 }
 $pares = [];
 foreach (data('midia')['pares'] ?? [] as $p) {
@@ -18,23 +17,23 @@ foreach (data('midia')['pares'] ?? [] as $p) {
 }
 // Duas fitas (ordem de leitura; o par real da PJ abre a primeira). Só pares com o mesmo enquadramento.
 $fitas = [
-    ['par12', 'par03', 'par05', 'par10', 'par09'],
-    ['par04', 'par08', 'par06', 'par11'],
+    ['par01', 'par04'],
+    ['par02', 'par03'],
 ];
 $rot = $t['rotulos'];
 $legenda = function (array $p): string {
-    $nome = rtrim(preg_replace('/^(Antes|Depois):\s*/u', '', $p['antes']['alt']), '.');
+    $nome = rtrim($p['legenda'] ?? preg_replace('/^(Before|After):\s*/u', '', $p['antes']['alt']), '.');
     $nome = mb_strtoupper(mb_substr($nome, 0, 1)) . mb_substr($nome, 1);
     return $nome; // sem selo "imagem ilustrativa" na foto (pedido do usuário 16/11); a nota da seção cobre os pares do banco
 };
-$pos = '50% 40%';
+$pos = '50% 50%';
 ?>
 <section class="galeria-antes-depois relative overflow-hidden bg-white" aria-labelledby="galeria-titulo" data-light>
   <div class="wrap section-y !pb-0 text-center">
     <div class="mx-auto flex max-w-[640px] flex-col items-center">
       <span class="mb-4 block h-[3px] w-10 rounded-full bg-vermelho" aria-hidden="true"></span>
       <p class="t-eyebrow text-azul" data-reveal><?= e($t['kicker']) ?></p>
-      <h2 id="galeria-titulo" class="t-h2 mt-4 text-ink" data-reveal="lines"><?= $titulo ?></h2>
+      <h2 id="galeria-titulo" class="t-h2 mt-4 text-ink" data-reveal><?= $titulo ?></h2>
       <p class="mt-5 max-w-[520px] text-ink/72" data-reveal><?= e($t['texto']) ?></p>
     </div>
   </div>
@@ -56,7 +55,7 @@ $pos = '50% 40%';
                     <span class="par-card__rotulo par-card__rotulo--depois"><?= e($rot['depois']) ?></span>
                   </div>
                 </div>
-                <figcaption class="par-card__legenda"><span class="par-card__num"><?= str_pad((string) ($i + 1 + $n * 5), 2, '0', STR_PAD_LEFT) ?></span><?= e($legenda($p)) ?></figcaption>
+                <figcaption class="par-card__legenda"><span class="par-card__num"><?= str_pad((string) ($i + 1 + $n * 2), 2, '0', STR_PAD_LEFT) ?></span><?= e($legenda($p)) ?></figcaption>
               </figure>
             <?php endforeach; ?>
           </div>

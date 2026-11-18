@@ -1,19 +1,24 @@
-/* Seção: Cuidado técnico em cada etapa (dono: B1). 3 pilares: branco, azul-50 e um único bloco azul. */
-.cuidado-tecnico__foto { aspect-ratio: 4 / 3; }
-.cuidado-tecnico__pilar--claro .cuidado-tecnico__texto { background: #fff; color: var(--color-ink); }
-.cuidado-tecnico__pilar--suave .cuidado-tecnico__texto { background: var(--color-azul-50); color: var(--color-ink); }
-.cuidado-tecnico__pilar--azul .cuidado-tecnico__texto { background: var(--color-azul); color: #fff; }
+/* Seção: Cuidado técnico em cada etapa (dono: B1). 3 pilares: branco, off-white e dourado claro (sem faixa escura: a preta do grupo é a por-que). */
+.cuidado-tecnico__grade { display: grid; gap: 32px; padding-block: 56px; align-items: center; justify-items: center; }
+.cuidado-tecnico__foto { aspect-ratio: 4 / 5; width: 100%; max-width: 400px; border-radius: var(--radius-card, 24px); }
+.cuidado-tecnico__texto { display: flex; align-items: center; width: 100%; justify-content: center; }
+.cuidado-tecnico__pilar--claro { background: #fff; }
+.cuidado-tecnico__pilar--suave { background: var(--color-azul-50); }
+.cuidado-tecnico__pilar--azul { background: var(--color-gold-100); }
 .cuidado-tecnico__pilar--claro .cuidado-tecnico__p,
-.cuidado-tecnico__pilar--suave .cuidado-tecnico__p { color: rgb(14 24 48 / 0.78); }
-.cuidado-tecnico__pilar--azul .cuidado-tecnico__p { color: rgb(255 255 255 / 0.92); }
+.cuidado-tecnico__pilar--suave .cuidado-tecnico__p { color: rgb(42 38 36 / 0.78); }
+.cuidado-tecnico__pilar--azul .cuidado-tecnico__p { color: rgb(42 38 36 / 0.82); }
 .cuidado-tecnico__pilar--claro h3,
-.cuidado-tecnico__pilar--suave h3 { color: var(--color-navy); }
+.cuidado-tecnico__pilar--suave h3,
+.cuidado-tecnico__pilar--azul h3 { color: var(--color-navy); }
 .cuidado-tecnico__eyebrow { color: var(--color-azul); }
-.cuidado-tecnico__pilar--azul .cuidado-tecnico__eyebrow { color: rgb(255 255 255 / 0.8); }
 .cuidado-tecnico__cta { padding-block: 56px; }
 @media (width >= 64rem) {
-  .cuidado-tecnico__foto { aspect-ratio: auto; min-height: 580px; }
-  .cuidado-tecnico__texto { padding-block: 48px; }
+  .cuidado-tecnico__grade { grid-template-columns: 440px minmax(0, 560px); justify-content: center; gap: 104px; padding-block: 88px; justify-items: stretch; }
+  .cuidado-tecnico__grade--inversa { grid-template-columns: minmax(0, 560px) 440px; }
+  .cuidado-tecnico__grade--inversa .cuidado-tecnico__foto { order: 2; }
+  .cuidado-tecnico__foto { max-width: none; }
+  .cuidado-tecnico__texto { justify-content: flex-start; }
 }
 .cuidado-tecnico__topo { background: var(--color-azul-50); }
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Antes e depois (comparador Herbo 01) — dono: B1. Logo abaixo da faixa rolante (D5).
+ * Seção: Antes e depois (comparador Herbo 01) — dono: B1/B3a. Logo abaixo da faixa rolante (D5).
  * Textos: textos-home.php['antes-e-depois'] (beneficios, objecao e cta opcionais); par: midia.php['pares'].
  * JS: modulos/comparador.js (genérico, [data-comparador]). CSS: secoes/antes-e-depois.css.
  */
@@ -10,12 +10,12 @@ foreach (data('midia')['pares'] as $p) {
     if ($p['id'] === $t['par']) { $par = $p; break; }
 }
 if (!$par) { return; }
-$real = ($par['origem'] ?? '') === 'pj';
+$real = ($par['origem'] ?? '') === 'cliente';
 $beneficios = $t['beneficios'] ?? [];
 $objecao = $t['objecao'] ?? null;
 $cta = $t['cta'] ?? null;
-// recorte vertical por foto (object-position) para alinhar o colchão do par12; outros pares usam 40%
-$pos = ['par12' => ['antes' => '15%', 'depois' => '55%']][$par['id']] ?? ['antes' => '40%', 'depois' => '40%'];
+// recorte vertical (object-position): os recortes de midia.php['pares'] já são 4:5, então 50% nos dois lados
+$pos = ['antes' => '50%', 'depois' => '50%'];
 $legenda = $real ? $t['legenda'] : $t['legenda_banco'];
 $partes = $t['destaque'] !== '' && str_contains($t['titulo'], $t['destaque']) ? explode($t['destaque'], $t['titulo'], 2) : null;
 ?>

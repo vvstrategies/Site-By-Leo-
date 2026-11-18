@@ -1,5 +1,5 @@
 /* Seção: Regiões atendidas
-   Partial: app/partials/home/regioes.php · Dono na Fase 2: B3 */
+   Partial: app/partials/home/regioes.php · B3b */
 .regioes__pilula {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
   border: 1px solid color-mix(in srgb, var(--color-azul) 40%, transparent); border-radius: 999px;
@@ -7,7 +7,7 @@
   transition: background-color .25s, color .25s, border-color .25s;
 }
 .regioes__pilula:hover { background: var(--color-azul); border-color: var(--color-azul); color: #fff; }
-.regioes__foto { height: 380px; overflow: hidden; border-radius: 32px; background: var(--color-azul-100); }
+.regioes__foto { aspect-ratio: 4 / 5; max-height: 440px; width: 100%; overflow: hidden; border-radius: 32px; background: var(--color-azul-100); }
 .regioes__caixa {
   position: relative; display: flex; align-items: center; gap: 16px;
   margin: -44px 16px 0; padding: 18px 20px; border-radius: 20px;
@@ -15,6 +15,6 @@
 }
 .regioes__btn-sec { --btn-bg: transparent; --btn-fg: var(--color-azul); box-shadow: inset 0 0 0 1.5px var(--color-azul); }
 @media (min-width: 1024px) {
-  .regioes__foto { height: 520px; border-radius: 40px; }
+  .regioes__foto { aspect-ratio: auto; max-height: none; height: 560px; border-radius: 40px; }
   .regioes__caixa { margin: -56px 28px 0; padding: 22px 26px; }
 }

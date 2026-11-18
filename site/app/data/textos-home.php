@@ -322,9 +322,9 @@ return [
     // 14. Galeria de antes e depois (Herbo 05). Com mídia REAL do cliente; se usar par de banco, preencher 'nota'.
     'galeria-antes-depois' => [
         'kicker' => 'Gallery',
-        'titulo' => 'More before and after, from carpet to sectionals',
+        'titulo' => 'More before and after, straight from real jobs',
         'destaque' => 'before and after',
-        'texto' => 'Traffic lanes, stairs, bedroom carpet, sectional cushions and dining chairs, photographed during the job. If yours looks like one of these, text Leo a photo and he will tell you what cleaning can do for it.',
+        'texto' => 'Gray traffic lanes in a living room carpet and a stained upholstered recliner, captured on the job, with the dirty side and the cleaned side in the same frame. If yours looks like one of these, text Leo a photo and he will tell you what cleaning can do for it.',
         'rotulos' => ['antes' => 'Before', 'depois' => 'After'],
         'cta' => ['texto' => 'Send Leo a Photo of Yours', 'sms' => true, 'mensagem' => "Hi Leo! I saw the gallery on your website. Here's a photo of mine, can you tell me what to expect?"],
         // Só preencher se a galeria usar pares de banco (origem banco-terceiros). Com mídia real do cliente: vazio.

@@ -30,7 +30,7 @@
   .faq-painel .faq__item > h3 { width: 100%; }
   .faq-painel .faq__btn { min-height: 56px; }
   .faq-painel .faq__painel { align-self: stretch; padding: 32px; }
-  .faq-painel .faq__rodape { margin-top: 8px; padding-top: 28px; border-top: 1px solid rgb(30 91 198 / .25); }
+  .faq-painel .faq__rodape { margin-top: 8px; padding-top: 28px; border-top: 1px solid color-mix(in srgb, var(--color-azul) 30%, transparent); }
   .faq-painel .faq__texto { font-size: 19px; }
 }
 @media (min-width: 1280px) {

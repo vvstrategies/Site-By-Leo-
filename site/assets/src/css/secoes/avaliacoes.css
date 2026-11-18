@@ -1,5 +1,5 @@
 /* Seção: Avaliações do Google (Herbo 02)
-   Partial: app/partials/home/avaliacoes.php · Dono na Fase 2: B4
+   Partial: app/partials/home/avaliacoes.php · B3b
    JS: assets/src/js/modulos/fitas.js
    Também define o CSS BASE DAS FITAS (.fita*), usado por avaliacoes, mural-videos e galeria-antes-depois.
    Sem JS ou com movimento reduzido: a fita vira rolagem horizontal manual (overflow-x). */
@@ -75,13 +75,13 @@
 }
 /* paleta dos avatares (cor por nome, ver avaliacao_cor() em avaliacoes.php); todas >= 5,9:1 com branco */
 .av-0 { --av: #9a3f12; } /* terracota 6,8 */
-.av-1 { --av: #7d6119; } /* azul 6,3 */
-.av-2 { --av: #7d6119; } /* azul-aço 6,7 */
+.av-1 { --av: #7d6119; } /* dourado escuro 5,8 */
+.av-2 { --av: #35577d; } /* azul-ardósia 7,6 */
 .av-3 { --av: #0a6f7a; } /* turquesa escuro 5,9 */
 .av-4 { --av: #3f6b1f; } /* verde-oliva 6,3 */
 .av-5 { --av: #7a2440; } /* vinho 9,8 */
 .av-6 { --av: #5d4f8c; } /* roxo acinzentado 7,1 */
-.av-7 { --av: #7a5a00; } /* ocre 6,4 */
+.av-7 { --av: #4a3f39; } /* marrom grafite 10,2 */
 .avaliacao-card__nome { color: var(--color-ink); font-size: 15px; font-weight: 700; line-height: 20px; }
 .avaliacao-card__meta { display: flex; align-items: center; gap: 12px; }
 .avaliacao-card__estrelas { display: inline-flex; gap: 1px; color: #d99100; }

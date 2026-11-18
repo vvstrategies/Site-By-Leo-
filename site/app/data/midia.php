@@ -563,4 +563,43 @@ return [
       'mudo' => true,
     ],
   ],
+  'pares' => [
+    // Pares REAIS (B3a). Sem foto 'antes' aprovada: montados com recortes 4:5 do mesmo quadro (foto 'meio') ou de quadros dos videos (SDR).
+    [
+      'id' => 'par01',
+      'legenda' => 'Office carpet, same frame',
+      'origem' => 'cliente',
+      'orig' => 'F09 (recorte dos dois lados da linha de limpeza)',
+      'nota' => 'mesmo quadro, lados sujo e limpo',
+      'antes' => ['src' => '/assets/img/pares/sala-antes.webp', 'w' => 520, 'h' => 650, 'alt' => 'Before: the uncleaned side of the carpet in the same room'],
+      'depois' => ['src' => '/assets/img/pares/sala-depois.webp', 'w' => 520, 'h' => 650, 'alt' => 'After: the same carpet, cleaned with a visible grooming pattern'],
+    ],
+    [
+      'id' => 'par02',
+      'legenda' => 'Bedroom carpet, same frame',
+      'origem' => 'cliente',
+      'orig' => 'F02 (recorte dos dois lados)',
+      'nota' => 'mesmo quadro, lados sujo e limpo; limpo aparece molhado/escuro',
+      'antes' => ['src' => '/assets/img/pares/quarto-antes.webp', 'w' => 540, 'h' => 675, 'alt' => 'Before: bedroom carpet with blotchy stains'],
+      'depois' => ['src' => '/assets/img/pares/quarto-depois.webp', 'w' => 540, 'h' => 675, 'alt' => 'After: the same bedroom carpet after extraction'],
+    ],
+    [
+      'id' => 'par03',
+      'legenda' => 'Office carpet, extraction',
+      'origem' => 'cliente',
+      'orig' => 'V13 (2.9s) -> V14 (0.6s)',
+      'nota' => 'mesma sala, enquadramentos diferentes',
+      'antes' => ['src' => '/assets/img/pares/escritorio-antes.webp', 'w' => 720, 'h' => 900, 'alt' => 'Before: office carpet with dark stains'],
+      'depois' => ['src' => '/assets/img/pares/escritorio-depois.webp', 'w' => 720, 'h' => 900, 'alt' => 'After: the same office carpet, cleaned'],
+    ],
+    [
+      'id' => 'par04',
+      'legenda' => 'Gray recliner',
+      'origem' => 'cliente',
+      'orig' => 'V09 (13.3s) -> V10 (7.6s)',
+      'nota' => 'mesma poltrona, enquadramentos diferentes',
+      'antes' => ['src' => '/assets/img/pares/reclinavel-antes.webp', 'w' => 720, 'h' => 900, 'alt' => 'Before: gray recliner seat with spots'],
+      'depois' => ['src' => '/assets/img/pares/reclinavel-depois.webp', 'w' => 720, 'h' => 900, 'alt' => 'After: the same gray recliner, cleaned'],
+    ],
+  ],
 ];

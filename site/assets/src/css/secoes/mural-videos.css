@@ -1,5 +1,5 @@
 /* Seção: Mural de vídeos (Herbo 06)
-   Partial: app/partials/home/mural-videos.php · Dono na Fase 2: B4
+   Partial: app/partials/home/mural-videos.php · B3b
    JS: assets/src/js/modulos/fitas.js (loop) + video-preguicoso.js
    Base das fitas (.fita*): ver avaliacoes.css. Prefixo: .mural-videos__* / .mural-peca*. */
 .mural-videos__fitas { --fita-gap: 12px; --mural-h: 220px; }
@@ -38,7 +38,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgb(4 14 41 / 0.18) 0%, rgb(4 14 41 / 0) 38%, rgb(4 14 41 / 0.82) 100%);
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0) 38%, rgb(0 0 0 / 0.82) 100%);
 }
 .mural-peca__rotulo {
   position: absolute;
@@ -77,3 +77,6 @@
 .mural-peca__quem { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
 .mural-peca__nome { color: var(--color-ink); font-size: 14px; font-weight: 700; line-height: 18px; }
 .mural-peca__estrelas { display: inline-flex; flex: none; gap: 1px; color: #d99100; }
+
+/* botão secundário (Instagram) sobre fundo claro, quando o perfil BY LEO estiver configurado */
+.mural-videos__btn-sec { --btn-bg: transparent; --btn-fg: var(--color-azul); box-shadow: inset 0 0 0 1.5px var(--color-azul); }

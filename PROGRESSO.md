@@ -7,7 +7,7 @@ Cliente: **BY LEO** (ex-Mint Carpet & Upholstery Cleaning, Greater Orlando/FL) �
 - [x] **B0** (coleta e FICHA fechadas 18/11/2026; falta só resposta do usuário à pergunta única) Ficha do cliente e plano — `docs/blocos/B0.md`
 - [x] **B1** Fundação + hero (checkpoint aprovado 18/11: hero branca off-white, header quadrado; ver `docs/preferencias.md`) — `B1.md`
 - [x] **B2** Copy (3 Opus em paralelo; aprovado por amostra 18/11, sem rodada extra) — `B2.md`
-- [ ] **B3** Seções da home (B3a, B3b) — `B3.md`
+- [x] **B3** Seções da home (B3a ∥ B3b Sonnet; checar 4/4, 0 avisos de layout; montagem 390 olhada 18/11) — `B3.md`
 - [ ] **B4** Serviços, hub e institucionais — `B4.md`
 - [ ] **B5** Regiões e hub — `B5.md`
 - [ ] **B6** Revisão final + correções (≤ 2 rodadas) — `B6.md`
@@ -31,6 +31,16 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 - **Frente C concluída e aprovada** (Kissimmee lido: vacation homes "case by case", fontes em `fontes`). Campos `angulo`/`fontes` são internos (PT) e não podem ser renderizados. Para B3/B5: `' - SP'` em `pages/regiao.php:24` (schema); textos PT em breadcrumb/hero/avaliações/contexto; `avaliacoes_escolhidas` no formato "Nome I." deve casar com `avaliacoes.php`.
 - **B2 FECHADO e commitado.** Próximo: **B3** (seções da home, B3a ∥ B3b Sonnet). Ler antes: `_handoff/entregas/B2-a.md` (campos novos da home, `par01`, mural, Instagram vazio).
 
+**18/11 — B3 iniciado** (orquestrador): todas as seções ligadas em `home.php`; classe compartilhada `.secao-preta` criada no fim de `components.css` (seções pretas: `por-que-a-pj` e `chamada-final`). Sem par de fotos com "antes" aprovado → pares reais saem de quadros de vídeo (V13→V14, V09→V10) ou fotos "meio" (F02/F09/F14).
+- B3a (Sonnet): faixa, antes-e-depois, cuidado-tecnico, grade, por-que, assinatura, **galeria** + dono de `midia.php` (`pares`) e comparador.js → `_handoff/entregas/B3a.md`.
+- B3b (Sonnet): quem-somos, avaliações, regiões, mural, FAQ, chamada-final, rodapé + dono de `fitas.js` → `_handoff/entregas/B3b.md`.
+- **B3b concluído** (checar 4/4; avaliações.php reescrito com 20 reais EN; pendências p/ B5: `partials/regiao/avaliacoes.php` imprime "Rated  on Google" com nota vazia e "Ler mais" PT; `mesAno` relativo envelhece). Aguardando B3a.
+- **B3a concluído**: `midia.php['pares']` par01 F09 e par02 F02 (fotos "meio", sujo/limpo no mesmo quadro), par03 V13→V14 e par04 V09→V10 (quadros de vídeo; ordem a confirmar com o Leo), recortes em `public/assets/img/pares/`.
+- **B3 FECHADO e commitado.** Orquestrador: copy da galeria ajustada aos 4 pares reais; `checar` em série 4/4 (em paralelo o servidor PHP embutido falha por concorrência → usar `--paralelo=1`); mídias não usadas = só as 8 proibidas.
+- **Para o B4:** `servicos.php` ainda referencia fotos PROIBIDAS (F18/F13 em mattress, F20 em upholstery?, F08 em outro serviço; linhas ~520, 564, 659-688, 803, 855) → trocar por aprovadas; o card de mattress na grade da home está mascarado no partial (V08) até lá.
+- **Para o B5:** `partials/regiao/avaliacoes.php` imprime "Rated  on Google" com nota vazia e "Ler mais" em PT; `mesAno` relativo envelhece.
+- **Próximo: B4** (serviços, hub e institucionais).
+
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
 
@@ -41,3 +51,4 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 | Bloco | Agentes (modelo) | Rodadas de correção | Obs. |
 |---|---|---|---|
 | B2 | 3 × Opus (A ~191k, B ~216k, C ~228k tokens) | 0 | Orquestrador aprovou por amostra; php -l ok |
+| B3 | 2 × Sonnet (B3a ~189k, B3b ~181k) | 0 | Orquestrador: montagem 390 + 1 print; ajuste de copy da galeria |

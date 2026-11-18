@@ -1,6 +1,6 @@
 # HANDOFF — leia isto primeiro
 
-**Estado (18/11/2026):** Fase 0, B0, B1 e **B2 (copy EN completa: home, institucional, 6 serviços, 6 regiões + hub) concluídos e commitados**. **Próximo: B3 (seções da home; `docs/blocos/B3.md`; ler `_handoff/entregas/B2-a.md` e as notas do B2 em `PROGRESSO.md`).** Só o hero foi construído: a home hoje é header + hero + footer; as demais seções estão comentadas em `site/app/pages/home.php` até o B3.
+**Estado (18/11/2026):** Fase 0, B0, B1, B2 (copy EN) e **B3 (home completa, todas as seções ligadas) concluídos e commitados**. **Próximo: B4 (serviços, hub e institucionais; `docs/blocos/B4.md`; ler as notas "Para o B4" em `PROGRESSO.md` e `_handoff/entregas/B2-b.md`).** Seções pretas usam a classe `.secao-preta` (`components.css`). Pares antes/depois reais em `midia.php['pares']`.
 
 **Decisões do usuário (definitivas; detalhe em `docs/preferencias.md` §Decisões do checkpoint B1):**
 - Hero **branca** aprovada, fundo off-white `#FAF9F6`. Variante escura removida da home, mas o CSS (`.home-hero--escuro` em `site/assets/src/css/secoes/hero.css`: preto → marrom quase preto, brilho dourado muito leve, grão anti-banding) é o **padrão para seções/páginas alternadas em fundo PRETO**.

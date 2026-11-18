@@ -1,6 +1,6 @@
 <?php
 /**
- * Seção: Grade de serviços (Herbo 03, véu AZUL). Dados: app/data/servicos.php (chave 'card') + textos-home.php.
+ * Seção: Grade de serviços (Herbo 03, véu preto). Dados: app/data/servicos.php (chave 'card') + textos-home.php.
  * Dono: B2 (Fase 2). CSS: assets/src/css/secoes/grade-servicos.css · vídeo do card: modulos/video-preguicoso.js.
  * Card inteiro é um <a> (foco visível); mídia do card pode ser foto (F#) ou vídeo (V#, só com poster até entrar na tela).
  * Contrato: um único elemento raiz <section class="grade-servicos ..."> (o orquestrador posiciona pela home.php).
@@ -11,7 +11,9 @@ $destacar = static function (string $titulo, ?string $dest): string {
     return $dest && str_contains($titulo, $dest) ? str_replace(e($dest), '<strong class="font-bold">' . e($dest) . '</strong>', $h) : $h;
 };
 // recorte por mídia (object-position), para não cortar o assunto no quadrado
-$pos = ['F8' => '50% 62%', 'F10' => '50% 60%', 'F11' => '50% 88%', 'F7' => '50% 50%', 'F5' => '50% 40%'];
+$pos = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%'];
+// mídia NÃO aprovada pelo usuário (F01 F05 F08 F11 F13 F18 F19 F20) nunca aparece: troca por vídeo aprovado até o servicos.php ser corrigido
+$trocas = ['F18' => 'V08', 'F13' => 'V08', 'F01' => 'F06', 'F05' => 'F03', 'F08' => 'F10', 'F11' => 'F12', 'F19' => 'F06', 'F20' => 'F07'];
 ?>
 <section class="grade-servicos relative isolate overflow-hidden bg-white" aria-labelledby="grade-servicos-titulo">
   <div class="wrap section-y">
@@ -26,15 +28,16 @@ $pos = ['F8' => '50% 62%', 'F10' => '50% 60%', 'F11' => '50% 88%', 'F7' => '50% 
       <?php foreach (data('servicos') as $slug => $s):
           $c = $s['card'] ?? null;
           if (!$c) { continue; }
-          $m = midia($c['midia']);
-          $video = str_starts_with($c['midia'], 'V');
+          $mid = $trocas[$c['midia']] ?? $c['midia'];
+          $m = midia($mid);
+          $video = str_starts_with($mid, 'V');
       ?>
         <li>
           <a href="/services/<?= e($slug) ?>" class="grade-servicos__card group">
             <?php if ($m && $video): ?>
               <video class="grade-servicos__midia" data-video-preguicoso muted loop playsinline preload="none" poster="<?= e(asset(ltrim($m['poster'], '/'))) ?>" data-src="<?= e(asset(ltrim($m['src'], '/'))) ?>" aria-hidden="true" tabindex="-1" width="<?= (int) $m['w'] ?>" height="<?= (int) $m['h'] ?>"></video>
             <?php elseif ($m): ?>
-              <?= img(ltrim(preg_replace('/\.webp$/', '', $m['src']), '/'), '', 'grade-servicos__midia', ['sizes' => '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw', 'attrs' => ['style' => 'object-position:' . ($pos[$c['midia']] ?? '50% 50%'), 'aria-hidden' => 'true']]) ?>
+              <?= img(ltrim(preg_replace('/\.webp$/', '', $m['src']), '/'), '', 'grade-servicos__midia', ['sizes' => '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw', 'attrs' => ['style' => 'object-position:' . ($pos[$mid] ?? '50% 50%'), 'aria-hidden' => 'true']]) ?>
             <?php endif; ?>
             <span class="grade-servicos__corpo">
               <span class="t-h3 grade-servicos__titulo"><?= e($c['titulo']) ?></span>
@@ -46,6 +49,9 @@ $pos = ['F8' => '50% 62%', 'F10' => '50% 60%', 'F11' => '50% 88%', 'F7' => '50% 
       <?php endforeach; ?>
     </ul>
 
-    <div class="mt-12 text-center" data-reveal><?= btn($t['botao']['texto'], $t['botao']['href']) ?></div>
+    <div class="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
+      <?php if (!empty($t['cta'])): ?><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?><?php endif; ?>
+      <?= btn($t['botao']['texto'], $t['botao']['href'], ['tipo' => !empty($t['cta']) ? 'secundario' : 'primario', 'class' => !empty($t['cta']) ? 'btn--sobre-claro' : '']) ?>
+    </div>
   </div>
 </section>

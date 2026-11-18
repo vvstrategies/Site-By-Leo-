@@ -1,4 +1,4 @@
-/* Seção: Grade de serviços (Herbo 03, véu azul)
+/* Seção: Grade de serviços (Herbo 03, véu preto)
    Partial: app/partials/home/grade-servicos.php · Dono na Fase 2: B2
    Prefixo: .grade-servicos__* */
 
@@ -27,7 +27,7 @@
   text-decoration: none;
   transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
 }
-@media (max-width: 639px) { .grade-servicos__card { aspect-ratio: auto; } }
+@media (max-width: 639px) { .grade-servicos__card { aspect-ratio: 4 / 5; } }
 @media (min-width: 640px) { .grade-servicos__card { aspect-ratio: 1 / 1; } }
 .grade-servicos__grade > li { min-width: 0; }
 

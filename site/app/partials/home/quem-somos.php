@@ -1,11 +1,12 @@
 <?php
 /**
- * Seção: Quem somos (no lugar de "Quatro décadas" da Riveliny) — dono: B3 (Fase 2).
- * Texto gigante vazado "DESDE 2020" + fotos F6 (técnico) e F2 (equipe) + cartão branco.
+ * Seção: Quem somos (no lugar de "Quatro décadas" da Riveliny) — B3b.
+ * Texto gigante vazado "BY LEO" + retrato do Leo (F22, logo BY LEO na polo) e F15 (sectional em extração) + cartão branco.
+ * Sem selo de nota Google (pendente: Leo confirmar). Fotos vêm de textos-home['quem-somos']['midia'].
  * Textos: app/data/textos-home.php['quem-somos']. CSS: assets/src/css/secoes/quem-somos.css.
  */
 $t = data('textos-home')['quem-somos'] ?? [];
-$vazado = $t['vazado'] ?? ('DESDE ' . SITE['desde']);
+$vazado = $t['vazado'] ?? 'BY LEO';
 $titulo = $t['titulo'] ?? 'Carpet and upholstery care, done personally by Leo';
 $dest = $t['destaque'] ?? '';
 $tituloHtml = e($titulo);
@@ -13,10 +14,11 @@ if ($dest !== '' && str_contains($titulo, $dest)) {
     $tituloHtml = str_replace(e($dest), '<strong class="font-bold text-azul">' . e($dest) . '</strong>', $tituloHtml);
 }
 $texto = $t['texto'] ?? 'BY LEO is Leo Barros Guimaraes, who cleans carpet and upholstery at your home in Orlando, Kissimmee and Greater Orlando, FL.';
-$selos = $t['selos'] ?? SITE['nota_google'] !== '' ? [SITE['nota_google'] . ' on Google', SITE['total_avaliacoes'] . ' reviews'] : [];
+$selos = $t['selos'] ?? [];
 $botao = $t['botao'] ?? ['texto' => 'Meet Leo', 'href' => '/about'];
-$f6 = midia('F6');
-$f2 = midia('F2');
+$ids = $t['midia'] ?? ['F22', 'F15'];
+$f6 = midia($ids[0] ?? 'F22');
+$f2 = midia($ids[1] ?? 'F15');
 $semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
 $partes = preg_split('/\s+/', trim($vazado)) ?: [$vazado];
 ?>
@@ -28,12 +30,12 @@ $partes = preg_split('/\s+/', trim($vazado)) ?: [$vazado];
       </p>
       <?php if ($f6): ?>
         <div class="quem-somos__foto quem-somos__foto--f6" data-reveal="scale">
-          <?= img($semExt($f6), $f6['alt'], 'h-full w-full object-cover object-[55%_32%]', ['sizes' => '(min-width: 1024px) 440px, 78vw']) ?>
+          <?= img($semExt($f6), $f6['alt'], 'h-full w-full object-cover object-[50%_22%]', ['sizes' => '(min-width: 1024px) 440px, 78vw']) ?>
         </div>
       <?php endif; ?>
       <?php if ($f2): ?>
         <div class="quem-somos__foto quem-somos__foto--f2" data-reveal="scale">
-          <?= img($semExt($f2), $f2['alt'], 'h-full w-full object-cover object-[28%_22%]', ['sizes' => '(min-width: 1024px) 240px, 44vw']) ?>
+          <?= img($semExt($f2), $f2['alt'], 'h-full w-full object-cover object-[50%_45%]', ['sizes' => '(min-width: 1024px) 240px, 44vw']) ?>
         </div>
       <?php endif; ?>
       <img src="<?= asset('assets/img/marca/by-leo-quadrada.svg') ?>" alt="" aria-hidden="true" class="quem-somos__selo" width="120" height="120" loading="lazy">
@@ -45,7 +47,7 @@ $partes = preg_split('/\s+/', trim($vazado)) ?: [$vazado];
       <ul class="mt-8 flex max-w-[507px] flex-col gap-3 max-xl:mx-auto" data-stagger>
         <?php foreach ($selos as $i => $selo): ?>
           <li class="flex h-[72px] items-center gap-5 rounded-card border border-azul px-6 text-azul md:pl-10">
-            <?= $i === 0 ? icon('selo-excelencia', 'size-[34px] flex-none') : icon('gestao', 'h-[32px] w-[34px] flex-none') ?><span class="t-h3"><?= e($selo) ?></span>
+            <?= $i === 0 ? icon('sms', 'size-[30px] flex-none') : icon('selo-excelencia', 'size-[34px] flex-none') ?><span class="t-h3"><?= e($selo) ?></span>
           </li>
         <?php endforeach; ?>
       </ul>
