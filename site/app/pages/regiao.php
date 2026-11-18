@@ -1,7 +1,7 @@
 <?php
-/** /limpeza-de-sofa-<slug> — página de cada região (dados em app/data/regioes.php). Recebe $slug do roteador.
- *  Dono: P3 (Fase 3). Partials em app/partials/regiao/. CSS: assets/src/css/pages/regiao.css (prefixo .rg-).
- *  Tolerante a campos a mais e a campos opcionais ausentes (kicker, contexto, assinatura, bairros, midia, cta). */
+/** /carpet-cleaning-<slug>: region page (data in app/data/regioes.php). Receives $slug from the router.
+ *  Partials in app/partials/regiao/. CSS: assets/src/css/pages/regiao.css (prefix .rg-).
+ *  Internal fields (angulo, fontes) are never rendered. */
 require_once APP . '/partials/regiao/_helpers.php';
 data('avaliacoes'); // carrega as funções avaliacoes_*()
 $todas = data('regioes');
@@ -9,7 +9,7 @@ $r = $todas[$slug];
 $r['kicker'] = $r['kicker'] ?? '';
 $r['intro'] = $r['intro'] ?? '';
 $r['faq'] = $r['faq'] ?? [];
-$r['midia'] = ($r['midia'] ?? []) + ['hero' => 'F8', 'contexto' => 'F11', 'video' => 'V15'];
+$r['midia'] = ($r['midia'] ?? []) + ['hero' => 'F06', 'contexto' => 'F09', 'video' => 'V03'];
 $r['cta'] = ($r['cta'] ?? []) + [
     'h2' => 'Get a free quote ' . rg_com_prep($r),
     'texto' => 'Text or call Leo at ' . SITE['telefone_label'] . '.',
@@ -21,7 +21,7 @@ $meta = $r['meta'];
 $url = SITE['url'] . url_regiao($slug);
 $lugar = $r['tipo'] === 'cidade'
     ? ['@type' => 'City', 'name' => $r['nome']]
-    : ['@type' => 'Place', 'name' => $r['nome'] . ', ' . $r['municipio'] . ' - SP'];
+    : ['@type' => 'Place', 'name' => $r['nome'] . ', ' . 'FL'];
 $schema = [
     [
         '@context' => 'https://schema.org',
@@ -39,7 +39,7 @@ $schema = [
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => SITE['url'] . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas atendidas', 'item' => SITE['url'] . '/service-areas'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Service Areas', 'item' => SITE['url'] . '/service-areas'],
             ['@type' => 'ListItem', 'position' => 3, 'name' => $r['nome'], 'item' => $url],
         ],
     ],

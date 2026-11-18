@@ -1,9 +1,9 @@
-<?php /** Contexto local (fatos com fonte) ao lado de uma foto da PJ. Vars: $r. */ ?>
+<?php /** Local context next to an approved photo. Vars: $r. */ ?>
 <section class="rg-secao rg-secao--tom" data-light aria-labelledby="rg-contexto">
   <div class="wrap rg-contexto">
     <div class="rg-contexto__texto">
       <span class="rg-filete" aria-hidden="true"></span>
-      <h2 id="rg-contexto" class="t-h2 text-navy" data-reveal="lines"><?= e($r['contexto']['h2'] ?? 'Sobre ' . $r['nome']) ?></h2>
+      <h2 id="rg-contexto" class="t-h2 text-navy" data-reveal="lines"><?= e($r['contexto']['h2'] ?? 'About ' . $r['nome']) ?></h2>
       <div class="rg-prosa" data-reveal>
         <?php foreach ($r['contexto']['paragrafos'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
       </div>

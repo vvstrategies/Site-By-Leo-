@@ -9,7 +9,7 @@ Cliente: **BY LEO** (ex-Mint Carpet & Upholstery Cleaning, Greater Orlando/FL) �
 - [x] **B2** Copy (3 Opus em paralelo; aprovado por amostra 18/11, sem rodada extra) — `B2.md`
 - [x] **B3** Seções da home (B3a ∥ B3b Sonnet; checar 4/4, 0 avisos de layout; montagem 390 olhada 18/11) — `B3.md`
 - [x] **B4** Serviços, hub e institucionais (1 Sonnet; checar 13 rotas ok, avisos de layout = recortes de cards olhados e aprovados 18/11) — `B4.md`
-- [ ] **B5** Regiões e hub — `B5.md`
+- [x] **B5** Regiões e hub (1 Sonnet; checar 80/80, avisos = recortes de card já aceitos; montagens 390 Orlando + hub olhadas 18/11) — `B5.md`
 - [ ] **B6** Revisão final + correções (≤ 2 rodadas) — `B6.md`
 - [ ] **B7** SEO e entrega — `B7.md`
 
@@ -46,6 +46,10 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 - **Para o B5:** `pages/regiao.php` defaulta F11 (proibida) e `posCard` antigo; `partials/regiao/avaliacoes.php` "Rated  on Google"/"Ler mais"; `partials/regiao/cta.php` cita WhatsApp em comentário; comentários HTML em PT disparam `--proibidas`.
 - **Próximo: B5** (regiões e hub `/service-areas`).
 
+**18/11 — B5 iniciado:** 1 Sonnet (6 regiões + hub; correções "Para o B5"). Relatório em `_handoff/entregas/B5.md`. Ao voltar: ler relatório, olhar montagem 390 de 1 região + hub, `checar` rotas de região, commit.
+- **B5 FECHADO e commitado.** Defaults F11/F08 → F06/F09/V03; schema "<Cidade>, FL"; partials de região em EN (sem nota Google vazia); fix de rolagem lateral em Windermere @360 (`regiao.css`). Hub lista só as candidatas da FICHA. Pendências do cliente: vacation rentals (Kissimmee), cidade-base, lista/raio do hub, faixa de secagem; `mesAno` relativo envelhece (tratar no B6/B7).
+- **Próximo: B6** (revisão final Opus, ≤ 2 rodadas).
+
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
 
@@ -58,3 +62,4 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 | B2 | 3 × Opus (A ~191k, B ~216k, C ~228k tokens) | 0 | Orquestrador aprovou por amostra; php -l ok |
 | B3 | 2 × Sonnet (B3a ~189k, B3b ~181k) | 0 | Orquestrador: montagem 390 + 1 print; ajuste de copy da galeria |
 | B4 | 1 × Sonnet (~182k) | 0 | Orquestrador: hero mattress 390 + cards carpet 1440; checar 13 rotas |
+| B5 | 1 × Sonnet (~103k) | 0 | Orquestrador: montagens 390 Orlando + hub; checar 20 rotas (80/80) |

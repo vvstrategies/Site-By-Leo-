@@ -1,4 +1,4 @@
-<?php /** Bloco-assinatura: conteúdo próprio de cada região (cards H3; "rotulo" opcional vira etiqueta). Vars: $r. */
+<?php /** Signature block: region-specific content (H3 cards; optional "rotulo" becomes a label). Vars: $r. */
 $a = $r['assinatura'];
 ?>
 <section class="rg-secao" data-light id="<?= e($a['id'] ?? 'assinatura') ?>" aria-labelledby="rg-assinatura">

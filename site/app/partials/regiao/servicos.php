@@ -1,4 +1,4 @@
-<?php /** Cards de serviço (visual da grade da home), com o "por que importa aqui" da região. Vars: $r. */
+<?php /** Service cards (home grid look) with the region-specific blurb. Vars: $r. */
 $servicos = data('servicos');
 ?>
 <section class="rg-secao rg-secao--tom rg-servicos" data-light aria-labelledby="rg-servicos">

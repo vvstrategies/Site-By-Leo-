@@ -1,6 +1,5 @@
 <?php
-/** /areas-atendidas — hub das regiões (base: página "Lojas" da Riveliny, sem o mapa do Nordeste). Dono: P3 (Fase 3).
- *  Texto: data('areas-atendidas'). CSS: assets/src/css/pages/areas-atendidas.css (prefixo .aa-). */
+/** /service-areas: regions hub. Text: data('areas-atendidas'). CSS: assets/src/css/pages/areas-atendidas.css (prefix .aa-). */
 require_once APP . '/partials/regiao/_helpers.php';
 $t = data('areas-atendidas');
 $regioes = data('regioes');
@@ -13,7 +12,7 @@ $schema = [
         '@type' => 'BreadcrumbList',
         'itemListElement' => [
             ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => SITE['url'] . '/'],
-            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Áreas atendidas', 'item' => SITE['url'] . '/service-areas'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Service Areas', 'item' => SITE['url'] . '/service-areas'],
         ],
     ],
     [
@@ -78,7 +77,7 @@ $cta = ($t['cta'] ?? []) + ['h2' => 'Talk to Leo', 'texto' => '', 'sms' => SITE[
         <?php foreach ($regioes as $s => $o): ?>
           <li>
             <a href="<?= e(url_regiao($s)) ?>" class="aa-card">
-              <span class="aa-card__foto"><?= rg_img($o['midia']['hero'] ?? 'F8', '', ['sizes' => '(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw', 'alt' => '', 'attrs' => ['aria-hidden' => 'true']]) ?></span>
+              <span class="aa-card__foto"><?= rg_img($o['midia']['hero'] ?? 'F06', '', ['sizes' => '(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 92vw', 'alt' => '', 'attrs' => ['aria-hidden' => 'true']]) ?></span>
               <span class="aa-card__corpo">
                 <span class="aa-card__local"><?= e($o['municipio']) ?></span>
                 <span class="t-h3 text-navy"><?= e($o['nome']) ?></span>

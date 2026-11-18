@@ -1,4 +1,4 @@
-<?php /** CTA de WhatsApp com a mensagem da região; vídeo curto da PJ (carrega só ao chegar na tela; só em telas largas). Vars: $r. */
+<?php /** SMS/call CTA with the region message; short video (lazy). Vars: $r. */
 $vid = midia($r['midia']['video']);
 ?>
 <section class="rg-cta relative isolate overflow-hidden bg-navy text-white">

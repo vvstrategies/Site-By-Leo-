@@ -1,4 +1,4 @@
-<?php /** Bairros e cidades próximos (link quando a vizinha tem página própria). Vars: $r. */
+<?php /** Nearby cities and communities (linked when they have a page). Vars: $r. */
 $mapa = rg_nomes_para_slug();
 ?>
 <section class="rg-secao rg-secao--tom rg-secao--curta" data-light aria-labelledby="rg-proximos">

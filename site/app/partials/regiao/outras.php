@@ -1,4 +1,4 @@
-<?php /** Links para as outras regiões atendidas. Vars: $slug, $todas. */ ?>
+<?php /** Links to the other service areas. Vars: $slug, $todas. */ ?>
 <section class="rg-secao rg-secao--curta" data-light aria-labelledby="rg-outras">
   <div class="wrap">
     <header class="rg-cabeca rg-cabeca--centro" data-reveal>
