@@ -17,7 +17,6 @@ $semExt = static fn (string $p): string => preg_replace('/\.webp$/', '', ltrim($
 ?>
 <section class="home-hero home-hero--<?= $heroVariante ?? 'branco' ?> relative isolate overflow-hidden" data-hero>
   <div class="home-hero__fundo absolute inset-0 -z-10" aria-hidden="true"></div>
-  <img src="<?= asset('assets/img/deco/curvas.svg') ?>" alt="" aria-hidden="true" class="home-hero__curves pointer-events-none absolute -z-10 max-w-none" width="2305" height="1151" data-parallax="0.1">
   <div class="home-hero__veu pointer-events-none absolute inset-x-0 top-10 -z-10 h-[520px]" aria-hidden="true"></div>
 
   <div class="wrap relative flex min-h-[inherit] flex-col lg:flex-row lg:items-center">

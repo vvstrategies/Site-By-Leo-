@@ -106,7 +106,8 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
 .home-hero--escuro .home-hero__fundo {
   /* gradiente suave de várias paradas (sem faixas): preto → grafite quente → toque dourado discreto, + grão fino contra banding */
   background:
-    radial-gradient(90% 80% at 88% 8%, rgba(201,170,92,.10) 0%, rgba(201,170,92,.07) 18%, rgba(201,170,92,.04) 36%, rgba(201,170,92,.015) 56%, rgba(201,170,92,0) 75%),
+    radial-gradient(70% 60% at 86% 6%, rgba(201,170,92,.17) 0%, rgba(201,170,92,.12) 16%, rgba(201,170,92,.07) 34%, rgba(201,170,92,.03) 54%, rgba(201,170,92,0) 76%),
+    radial-gradient(60% 55% at 12% 108%, rgba(201,170,92,.10) 0%, rgba(201,170,92,.05) 35%, rgba(201,170,92,.015) 60%, rgba(201,170,92,0) 80%),
     linear-gradient(165deg, #000 0%, #030302 22%, #070604 42%, #0b0906 62%, #100d08 82%, #14100a 100%);
 }
 .home-hero--escuro .home-hero__fundo::after {
