@@ -11,9 +11,9 @@ $destacar = static function (string $titulo, ?string $dest): string {
     return $dest && str_contains($titulo, $dest) ? str_replace(e($dest), '<strong class="font-bold">' . e($dest) . '</strong>', $h) : $h;
 };
 // recorte por mídia (object-position), para não cortar o assunto no quadrado
-$pos = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%'];
-// mídia NÃO aprovada pelo usuário (F01 F05 F08 F11 F13 F18 F19 F20) nunca aparece: troca por vídeo aprovado até o servicos.php ser corrigido
-$trocas = ['F18' => 'V08', 'F13' => 'V08', 'F01' => 'F06', 'F05' => 'F03', 'F08' => 'F10', 'F11' => 'F12', 'F19' => 'F06', 'F20' => 'F07'];
+$pos = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%', 'F23' => '50% 58%'];
+// serviços.php só usa mídia aprovada: sem trocas (o card de mattress usa F23, imagem gerada)
+$trocas = [];
 ?>
 <section class="grade-servicos relative isolate overflow-hidden bg-white" aria-labelledby="grade-servicos-titulo">
   <div class="wrap section-y">

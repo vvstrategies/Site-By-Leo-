@@ -6,7 +6,7 @@ $page = 'sobre';
 $headerTema = 'escuro';
 $meta = $t['meta'];
 $semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
-$f1 = midia('F1');
+$f1 = midia('F22');
 $f6 = midia('F6');
 $f2 = midia('F2');
 require APP . '/partials/layout-start.php';
@@ -22,7 +22,7 @@ require APP . '/partials/layout-start.php';
       <p class="pg-hero__intro" data-hero-item><?= e($t['intro']) ?></p>
       <div class="mt-8 flex flex-wrap gap-4 max-lg:justify-center" data-hero-item>
         <?= btn_sms($t['botao']['texto'] ?? SITE['cta_sms'], ['msg' => $t['botao']['mensagem'] ?? SITE['mensagem_sms']]) ?>
-        <?= btn('Como trabalhamos', '/how-we-work', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
+        <?= btn('How we work', '/how-we-work', ['tipo' => 'claro', 'class' => 'btn--contorno']) ?>
       </div>
     </div>
     <?php if ($f1): ?>

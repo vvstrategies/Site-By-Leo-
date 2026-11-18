@@ -340,3 +340,16 @@ th.sv-com { color: var(--color-azul-700); }
 /* texto com foto vertical: foto mais estreita para a altura bater com a do texto */
 @media (width >= 64rem) { .sv-topo--texto .sv-fig--topo.sv-fig--vert { width: 220px; } }
 @media (width >= 64rem) { .sv-topo { grid-template-columns: minmax(0, 640px) auto; justify-content: center; gap: 96px; } }
+
+/* Nota discreta de imagem gerada (rodapé da página, nunca sobre a foto) */
+.sv-nota-img { margin: 0 auto; padding: 8px 20px 24px; max-width: 720px; text-align: center; font-size: 13px; line-height: 1.5; color: rgb(0 0 0 / .5); }
+
+/* Sem buraco na última linha: 5 cartões = 3 + 2 largos; 4 = 2x2; 2 colunas com ímpar = último inteiro */
+@media (width >= 40rem) { .sv-cards--n3:last-child, .sv-cards--n5 > li:last-child, .sv-cards--n7 > li:last-child { grid-column: 1 / -1; } }
+@media (width >= 64rem) {
+  .sv-cards--n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sv-cards--n5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sv-cards--n5 > li { grid-column: span 2; }
+  .sv-cards--n5 > li:nth-child(n+4) { grid-column: span 3; }
+  .sv-cards--n3 > li:last-child, .sv-cards--n7 > li:last-child { grid-column: auto; }
+}

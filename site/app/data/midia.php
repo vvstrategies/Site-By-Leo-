@@ -4,6 +4,17 @@
 // 'ordem_a_confirmar' = par antes/depois inferido pelo visual; confirmar com o Leo antes de publicar.
 return [
   'fotos' => [
+    'F23' => [
+      'src' => '/assets/img/by-leo/gerada/mattress-bedroom.webp',
+      'sm' => '/assets/img/by-leo/gerada/mattress-bedroom-sm.webp',
+      'w' => 1086,
+      'h' => 1448,
+      'alt' => 'A queen mattress on a bed frame in a bedroom, with a handheld upholstery extraction tool resting on top.',
+      'origem' => 'gerada-ia',
+      'orig' => 'Codex (imagegen), 18/11/2026',
+      'papel' => 'processo',
+      'servico' => 'mattress-cleaning',
+    ],
     'F22' => [
       'src' => '/assets/img/home/leo-retrato.webp',
       'sm' => '/assets/img/home/leo-retrato-sm.webp',

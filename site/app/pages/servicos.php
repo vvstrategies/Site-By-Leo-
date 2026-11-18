@@ -29,7 +29,7 @@ $schema = [
         ],
     ],
 ];
-$posicao = ['F8' => '50% 62%', 'F10' => '50% 60%', 'F11' => '50% 88%', 'F7' => '50% 50%', 'F5' => '50% 15%', 'V15' => '50% 75%'];
+$posicao = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%', 'F23' => '50% 58%', 'V12' => '50% 55%'];
 $fatos = ['We come to your home', 'Free quote by text, call or photo', 'Final price confirmed before we start'];
 require APP . '/partials/layout-start.php';
 ?>

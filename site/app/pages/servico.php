@@ -1,5 +1,5 @@
 <?php
-/** /servicos/<slug> — página de cada serviço (dados em app/data/servicos.php). Recebe $slug do roteador. Dono: P1 (Fase 3).
+/** /services/<slug> — página de cada serviço (dados em app/data/servicos.php). Recebe $slug do roteador. Dono: P1 (Fase 3).
  *
  *  CONTRATO: cada bloco de $sv['secoes'] é renderizado por app/partials/servico/bloco-<tipo>.php,
  *  que recebe ['b' => bloco, 'sv' => serviço, 'slug' => slug]. P1: texto, lista, cartoes, etapas, tabela, camadas,
@@ -78,7 +78,7 @@ if ($faq) {
     ];
 }
 $schema = [['@context' => 'https://schema.org', '@graph' => $grafo]];
-$posCard = ['F8' => '50% 62%', 'F10' => '50% 60%', 'F11' => '50% 88%', 'F7' => '50% 50%', 'F5' => '50% 15%'];
+$posCard = ['F06' => '50% 55%', 'F17' => '50% 50%', 'F14' => '50% 45%', 'F07' => '50% 50%', 'F23' => '50% 58%'];
 require APP . '/partials/layout-start.php';
 ?>
 <div class="servico servico--<?= e($slug) ?>">
@@ -107,13 +107,15 @@ require APP . '/partials/layout-start.php';
         <?php endif; ?>
         <div class="sv-hero__acoes" data-hero-item>
           <?= btn_sms($cta['botao'] ?? SITE['cta_sms'], ['msg' => $msgSms]) ?>
-          <?php if ($irComo): ?><?= btn('Ver como funciona', $irComo, ['tipo' => 'claro', 'class' => 'btn--contorno']) ?><?php endif; ?>
+          <?php if ($irComo): ?><?= btn('See how it works', $irComo, ['tipo' => 'claro', 'class' => 'btn--contorno']) ?><?php endif; ?>
         </div>
         <?php if (!empty($sv['apoio'])): ?><p class="sv-hero__apoio" data-hero-item><?= e($sv['apoio']) ?></p><?php endif; ?>
+        <?php if (!empty($resumo['nota']) && !empty($resumo['total'])): ?>
         <p class="sv-hero__selo" data-hero-item>
           <span class="sv-hero__estrelas" aria-hidden="true"><?= str_repeat($estrela, 5) ?></span>
           <span><strong><?= e($resumo['nota']) ?></strong> on Google · <?= (int) $resumo['total'] ?> reviews</span>
         </p>
+        <?php endif; ?>
       </div>
       <?php if ($hero): ?>
         <div class="sv-hero__midia" data-hero-item="media">
@@ -140,8 +142,8 @@ require APP . '/partials/layout-start.php';
         <div class="sv-cabeca sv-cabeca--centro" data-reveal>
           <span class="sv-filete" aria-hidden="true"></span>
           <p class="t-eyebrow sv-kicker">Google reviews</p>
-          <h2 id="sv-aval-t" class="t-h2 text-navy">O que clientes dizem, nota <strong class="font-bold text-azul"><?= e($resumo['nota']) ?></strong></h2>
-          <p class="sv-aval__sub"><?= (int) $resumo['total'] ?> reviews on our profile. <?= $avalPropria ? 'Here are the ones about this service.' : 'Here are a few of them.' ?></p>
+          <h2 id="sv-aval-t" class="t-h2 text-navy">What customers say <strong class="font-bold text-azul">about our work</strong></h2>
+          <p class="sv-aval__sub">Real Google reviews. <?= $avalPropria ? 'Here are the ones about this service.' : 'Here are a few of them.' ?></p>
         </div>
       </div>
       <div class="sv-aval__fitas" data-reveal="fade">
@@ -193,7 +195,7 @@ require APP . '/partials/layout-start.php';
     <?php partial('faq-painel', [
         'faq_id' => 'duvidas',
         'faq_itens' => $faq,
-        'faq_kicker' => 'Perguntas frequentes',
+        'faq_kicker' => 'FAQ',
         'faq_h2' => 'Questions about <strong class="font-bold text-azul">' . e(mb_strtolower($sv['nome'])) . '</strong>',
         'faq_sms_msg' => $msgSms,
         'faq_schema' => false,
@@ -203,13 +205,13 @@ require APP . '/partials/layout-start.php';
 
   <?php $rel = array_values(array_filter((array) ($sv['relacionados'] ?? []), fn ($s) => isset($todos[$s]['card']))); ?>
   <?php if ($rel): ?>
-  <!-- ============================================================ OUTROS SERVIÇOS -->
+  <!-- ============================================================ OTHER SERVICES -->
   <div class="sv-bloco <?= $alt ? 'sv-bloco--alt' : '' ?>">
     <section class="wrap section-y" aria-labelledby="sv-outros-t">
       <div class="sv-head">
         <div class="sv-cabeca sv-cabeca--centro" data-reveal>
           <span class="sv-filete" aria-hidden="true"></span>
-          <p class="t-eyebrow sv-kicker">Na mesma visita</p>
+          <p class="t-eyebrow sv-kicker">Same visit</p>
           <h2 id="sv-outros-t" class="t-h2 text-navy">Other BY LEO services</h2>
         </div>
       </div>
@@ -234,6 +236,12 @@ require APP . '/partials/layout-start.php';
     </section>
   </div>
   <?php $alt = !$alt; endif; ?>
+
+  <?php
+  $ids = array_merge([$sv['card']['midia'] ?? ''], (array) ($sv['midia']['fotos'] ?? []), [$heroId]);
+  foreach (array_unique(array_filter($ids)) as $idm) { if ((midia($idm)['origem'] ?? '') === 'gerada-ia') { $notaGerada = true; } }
+  ?>
+  <?php if (!empty($notaGerada)): ?><p class="wrap sv-nota-img">Note: the mattress photos on this page are illustrations, not a BY LEO job.</p><?php endif; ?>
 
   <!-- ============================================================ CTA -->
   <section class="sv-cta wrap<?= $alt ? '' : ' sv-cta--pad' ?>" aria-labelledby="sv-cta-t">

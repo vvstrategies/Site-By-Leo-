@@ -1,5 +1,6 @@
 <?php
 /** Utilitários das páginas de serviço (P1). Seguro para require_once em qualquer bloco (P2 pode usar). */
+const SV_SO_QUADRO = ['V08', 'V09', 'V10', 'V16'];
 if (!function_exists('sv_midia')) {
     /** Mídia do manifesto: V# = vídeo preguiçoso mudo com poster; F# = foto. Nunca estica: object-fit cover. */
     function sv_midia(string $id, array $o = []): string
@@ -8,6 +9,13 @@ if (!function_exists('sv_midia')) {
         if (!$m) { return ''; }
         $cls = $o['class'] ?? 'sv-fig__m';
         $pos = $o['pos'] ?? '50% 45%';
+        // vídeos não aprovados na íntegra (V08 V09 V10 V16): só o quadro (poster) como foto
+        if (in_array($id, SV_SO_QUADRO, true) && !empty($m['poster'])) {
+            return img(ltrim(preg_replace('/\.webp$/', '', $m['poster']), '/'), $m['alt'], $cls, [
+                'sizes' => $o['sizes'] ?? '(min-width: 1024px) 40vw, 90vw',
+                'attrs' => ['style' => 'object-position:' . $pos],
+            ]);
+        }
         if (str_starts_with($id, 'V')) {
             return '<video class="' . e($cls) . '" data-video-preguicoso muted loop playsinline preload="none" poster="' . e(asset(ltrim($m['poster'], '/'))) . '" data-src="' . e(asset(ltrim($m['src'], '/'))) . '" aria-label="' . e($m['alt']) . '" width="' . (int) $m['w'] . '" height="' . (int) $m['h'] . '" style="object-position:' . e($pos) . '"></video>';
         }
@@ -63,7 +71,7 @@ if (!function_exists('sv_midia')) {
             foreach ($b['links'] as $l) { $h .= '<li><a href="' . e($l['href']) . '">' . e($l['texto']) . sv_ico('seta') . '</a></li>'; }
             $h .= '</ul>';
         }
-        if (!empty($b['link']['href'])) { $h .= '<p class="sv-link"><a href="' . e($b['link']['href']) . '">' . e($b['link']['texto'] ?? 'Saiba mais') . sv_ico('seta') . '</a></p>'; }
+        if (!empty($b['link']['href'])) { $h .= '<p class="sv-link"><a href="' . e($b['link']['href']) . '">' . e($b['link']['texto'] ?? 'Learn more') . sv_ico('seta') . '</a></p>'; }
         if (!empty($b['cta']['texto'])) {
             $h .= '<div class="sv-cta-bloco">' . btn_sms($b['cta']['texto'], ['msg' => $b['cta']['mensagem'] ?? SITE['mensagem_sms']]) . '</div>';
         }

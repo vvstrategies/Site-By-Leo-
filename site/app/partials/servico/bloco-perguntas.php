@@ -20,7 +20,7 @@ $arq = $m && !empty($m['src']) ? ltrim(preg_replace('/\.webp$/', '', $m['src']),
       <?php if ($arq): ?>
       <figure class="perg__foto" data-reveal>
         <?= img($arq, $m['alt'] ?? '', 'perg__img', ['sizes' => '(min-width: 1024px) 40vw, 100vw']) ?>
-        <figcaption class="perg__chip">Mande a foto da etiqueta</figcaption>
+        <figcaption class="perg__chip">Text Leo a photo of the back</figcaption>
       </figure>
       <?php endif; ?>
       <ol class="perg__lista" data-stagger="0.1">

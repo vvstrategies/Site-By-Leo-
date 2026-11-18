@@ -8,7 +8,7 @@ Cliente: **BY LEO** (ex-Mint Carpet & Upholstery Cleaning, Greater Orlando/FL) �
 - [x] **B1** Fundação + hero (checkpoint aprovado 18/11: hero branca off-white, header quadrado; ver `docs/preferencias.md`) — `B1.md`
 - [x] **B2** Copy (3 Opus em paralelo; aprovado por amostra 18/11, sem rodada extra) — `B2.md`
 - [x] **B3** Seções da home (B3a ∥ B3b Sonnet; checar 4/4, 0 avisos de layout; montagem 390 olhada 18/11) — `B3.md`
-- [ ] **B4** Serviços, hub e institucionais — `B4.md`
+- [x] **B4** Serviços, hub e institucionais (1 Sonnet; checar 13 rotas ok, avisos de layout = recortes de cards olhados e aprovados 18/11) — `B4.md`
 - [ ] **B5** Regiões e hub — `B5.md`
 - [ ] **B6** Revisão final + correções (≤ 2 rodadas) — `B6.md`
 - [ ] **B7** SEO e entrega — `B7.md`
@@ -41,6 +41,11 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 - **Para o B5:** `partials/regiao/avaliacoes.php` imprime "Rated  on Google" com nota vazia e "Ler mais" em PT; `mesAno` relativo envelhece.
 - **Próximo: B4** (serviços, hub e institucionais).
 
+**18/11 — B4 iniciado:** 1 Sonnet (serviços + hub + institucionais + troca das fotos proibidas em `servicos.php` + desmascarar card mattress). Relatório em `_handoff/entregas/B4.md`. Ao voltar: ler relatório, conferir montagem 390 de 1 serviço, `checar` B4, commit.
+- **B4 FECHADO e commitado.** Fotos proibidas fora de `servicos.php`; V08/V09/V10/V16 só como quadro (`SV_SO_QUADRO`). Mattress usa **F23 gerada via Codex** (nota "illustrations" acima do CTA) → pendência do cliente: foto real ou aprovação. Contato grava em `storage/contato/mensagens.jsonl` (testado). Slug do pet = `pet-stain-odor-treatment`.
+- **Para o B5:** `pages/regiao.php` defaulta F11 (proibida) e `posCard` antigo; `partials/regiao/avaliacoes.php` "Rated  on Google"/"Ler mais"; `partials/regiao/cta.php` cita WhatsApp em comentário; comentários HTML em PT disparam `--proibidas`.
+- **Próximo: B5** (regiões e hub `/service-areas`).
+
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
 
@@ -52,3 +57,4 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 |---|---|---|---|
 | B2 | 3 × Opus (A ~191k, B ~216k, C ~228k tokens) | 0 | Orquestrador aprovou por amostra; php -l ok |
 | B3 | 2 × Sonnet (B3a ~189k, B3b ~181k) | 0 | Orquestrador: montagem 390 + 1 print; ajuste de copy da galeria |
+| B4 | 1 × Sonnet (~182k) | 0 | Orquestrador: hero mattress 390 + cards carpet 1440; checar 13 rotas |

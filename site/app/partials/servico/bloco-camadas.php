@@ -10,7 +10,7 @@ $mid = array_values((array) ($b['midia'] ?? []));
   <div class="sv-camadas-grade<?= $mid ? ' sv-camadas-grade--fig' : '' ?>">
     <?php if ($mid): ?><div data-reveal><?= sv_fig($mid[0], 'sv-fig--lado') ?></div><?php endif; ?>
     <div>
-      <p class="sv-camadas__eixo" aria-hidden="true">De cima para baixo</p>
+      <p class="sv-camadas__eixo" aria-hidden="true">Top to bottom</p>
       <ol class="sv-camadas" data-stagger="0.12">
         <?php foreach ($itens as $i => $it): ?>
           <li class="sv-camada" style="--i:<?= $i ?>;--n:<?= $n ?>">

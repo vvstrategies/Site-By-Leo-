@@ -221,9 +221,9 @@ return [
       'midia' => 'F17',
     ],
     'midia' => [
-      'hero' => 'V08',
+      'hero' => 'V17',
       'fotos' => ['F17'],
-      'videos' => ['V08', 'V17', 'V09', 'V10'],
+      'videos' => ['V17'],
       'pares' => [],
     ],
     'secoes' => [
@@ -248,7 +248,7 @@ return [
           'texto' => 'Text photos of my chairs',
           'mensagem' => 'Hi Leo! I’d like a quote for upholstery cleaning. I’ll send photos of my chairs.',
         ],
-        'midia' => ['V17'],
+        'midia' => ['F17'],
       ],
       [
         'id' => 'controlled-moisture',
@@ -517,7 +517,7 @@ return [
     ],
     'midia' => [
       'hero' => 'V01',
-      'fotos' => ['F07', 'F20'],
+      'fotos' => ['F07'],
       'videos' => ['V01'],
       'pares' => [],
     ],
@@ -561,7 +561,6 @@ return [
           ['pergunta' => 'How old and how fragile is it?', 'texto' => 'Antique, heirloom and very fragile rugs are assessed first. If one needs a rug specialist, Leo tells you instead of risking it.'],
         ],
         'nota' => 'Persian-style and oriental rugs go through the same four questions. A photo of the back helps Leo answer them before the visit.',
-        'midia' => ['F20'],
       ],
       [
         'id' => 'rug-types',
@@ -656,11 +655,11 @@ return [
     'card' => [
       'titulo' => 'Mattress Cleaning',
       'frase' => 'Low-moisture cleaning for sweat stains, spills and odor, at your home.',
-      'midia' => 'F18',
+      'midia' => 'F23',
     ],
     'midia' => [
-      'hero' => 'F18',
-      'fotos' => ['F18', 'F13'],
+      'hero' => 'F23',
+      'fotos' => ['F23'],
       'videos' => [],
       'pares' => [],
     ],
@@ -685,7 +684,7 @@ return [
           'texto' => 'Text a photo of my mattress',
           'mensagem' => 'Hi Leo! I need a mattress cleaned. I’ll send a photo of the stains and the size.',
         ],
-        'midia' => ['F13'],
+        'midia' => ['F23'],
       ],
       [
         'id' => 'layers',
@@ -800,7 +799,7 @@ return [
     ],
     'midia' => [
       'hero' => 'V11',
-      'fotos' => ['F08'],
+      'fotos' => [],
       'videos' => ['V11', 'V12'],
       'pares' => [],
     ],
@@ -852,7 +851,6 @@ return [
           'texto' => 'Ask what my stain needs',
           'mensagem' => 'Hi Leo! I have an old pet stain. Can you tell me from a photo what to expect?',
         ],
-        'midia' => ['F08'],
       ],
       [
         'id' => 'how-it-works',

@@ -6,7 +6,7 @@ $itens = $b['itens'] ?? [];
 $bid = $b['id'] ?? 'familias';
 $m = !empty($b['midia'][0]) ? midia((string) $b['midia'][0]) : null;
 $arq = $m && !empty($m['src']) ? ltrim(preg_replace('/\.webp$/', '', $m['src']), '/') : null;
-$rotulos = ['exemplos' => 'Exemplos', 'acumula' => 'O que acumula', 'limpeza' => 'Como se limpa'];
+$rotulos = ['exemplos' => 'Examples', 'acumula' => 'What builds up', 'limpeza' => 'How it is cleaned'];
 // glifo de cada família (por posição): lâminas, tela, tecido
 $glifos = [
     '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8 12h32M8 20h32M8 28h32M8 36h32"/></svg>',

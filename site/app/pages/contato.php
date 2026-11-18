@@ -26,7 +26,7 @@ $page = 'contato';
 $headerTema = 'escuro';
 $meta = $t['meta'];
 $semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
-$f1 = midia('F11');
+$f1 = midia('F12');
 $campo = static function (string $nome) use ($erros): string {
     return isset($erros[$nome]) ? ' aria-invalid="true" aria-describedby="erro-' . $nome . '"' : '';
 };

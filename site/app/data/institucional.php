@@ -115,8 +115,8 @@ return [
             [
                 'titulo' => 'Controlled moisture on upholstery',
                 'texto' => 'Couches, sectionals, chairs and mattresses are cleaned with controlled moisture. The fabric gets rinsed while the foam underneath is not soaked, which helps the piece dry and keeps you from losing your living room for long.',
-                'midia' => 'V08',
-                'legenda' => 'Extraction on a sofa cushion',
+                'midia' => 'F15',
+                'legenda' => 'Extraction on a sectional cushion',
             ],
             [
                 'titulo' => 'Final check and drying tips',
