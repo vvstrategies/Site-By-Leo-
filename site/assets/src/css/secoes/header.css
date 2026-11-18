@@ -3,61 +3,57 @@
    Arquivo: app/partials/header.php. Variante de texto escuro: [data-header-tema="escuro"].
    Prefixo de classes sugerido: .header__* (evita colisão entre agentes). */
 
-/* ---------- Logo (D3): mobile sem slogan ~40px; desktop com slogan ~56px ---------- */
-.site-header__logo { display: flex; align-items: center; height: 40px; }
+/* ---------- Pílula escura de vidro (referência qoves.com), sempre visível, em todas as páginas ----------
+   O fundo da página pode ser branco; só o menu é escuro: tinta carvão translúcida + blur/saturação fortes,
+   aro claro interno, brilho no topo, sombra larga. Texto claro, logo dourada (contraste AA sobre a pílula). */
+html .site-header { inset: 12px 0 auto 0; }
+html .site-header__bar {
+  max-width: 1360px;
+  height: 64px;
+  padding: 8px 10px 8px 32px;
+  border-radius: 9999px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), 0 18px 50px rgba(0, 0, 0, 0.26);
+}
+html .site-header__glass { opacity: 1; }
+html.menu-open .site-header__glass { opacity: 0; }
+html .site-header__glass-efeito {
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+}
+html .site-header .site-header__glass-tinta,
+html.is-scrolled.header-on-light .site-header .site-header__glass-tinta {
+  background: linear-gradient(180deg, rgba(30, 30, 34, 0.72) 0%, rgba(8, 8, 10, 0.78) 100%);
+}
+html .site-header__glass-brilho {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 12px 18px -12px rgba(255, 255, 255, 0.18);
+}
+html .site-nav a,
+html .site-nav a.sobre-claro { color: rgba(255, 255, 255, 0.88); text-shadow: none; }
+html .site-nav a:hover,
+html .site-nav a[aria-current="page"] { color: #fff; }
+html .nav-cta,
+html.is-scrolled .nav-cta { background: #C9AA5C; color: #111; font-weight: 600; }
+html .menu-toggle { color: #fff; background: rgba(255, 255, 255, 0.16); }
+html.menu-open .nav-cta { background: #fff; color: #111; }
+
+/* ---------- Logo: menor, com respiro ao redor ---------- */
+.site-header__logo { display: flex; align-items: center; height: 28px; }
 .site-header__logo picture, .site-header__logo > span { display: contents; }
-.site-header__logo img { display: block; height: 40px; width: auto; max-width: none; }
-@media (width >= 64rem) {
-  .site-header__logo { height: 56px; }
-  .site-header__logo img { height: 56px; }
-}
-/* tema claro (padrão, hero escura): logo dourada; tema escuro: logo preta */
+.site-header__logo img { display: block; height: 28px; width: auto; max-width: none; }
 .site-header__logo-cor img { display: none; }
-[data-header-tema="escuro"] .site-header__logo-branca img { display: none; }
-[data-header-tema="escuro"] .site-header__logo-cor img { display: block; }
-
-/* ---------- Variante de texto escuro (fundo branco): data-header-tema="escuro" ---------- */
-[data-header-tema="escuro"] .site-nav a { color: color-mix(in srgb, var(--color-navy) 72%, transparent); }
-[data-header-tema="escuro"] .site-nav a:hover,
-[data-header-tema="escuro"] .site-nav a[aria-current="page"] { color: var(--color-navy); }
-[data-header-tema="escuro"] .site-nav a.sobre-claro { color: var(--color-navy); text-shadow: none; }
-[data-header-tema="escuro"] .a11y-btn,
-[data-header-tema="escuro"] .a11y-btn.sobre-claro:not([aria-pressed="true"]) {
-  color: var(--color-navy);
-  background: color-mix(in srgb, var(--color-navy) 6%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-navy) 22%, transparent);
+@media (width >= 64rem) {
+  html .site-header__logo, html .site-header__logo img { height: 38px; }
 }
-[data-header-tema="escuro"] .a11y-btn[aria-pressed="true"] { background: var(--color-navy); color: #fff; }
-[data-header-tema="escuro"] .menu-toggle { color: var(--color-navy); background: color-mix(in srgb, var(--color-navy) 8%, transparent); }
-[data-header-tema="escuro"] .nav-cta { background: var(--color-navy); color: #fff; }
-.is-scrolled [data-header-tema="escuro"] .nav-cta { background: var(--color-brand); }
-/* vidro claro: o texto escuro fica legível sobre qualquer fundo (não escurece sobre áreas claras) */
-[data-header-tema="escuro"] .site-header__glass-tinta,
-.lg-ativo [data-header-tema="escuro"] .site-header__glass-tinta,
-.is-scrolled.header-on-light [data-header-tema="escuro"] .site-header__glass-tinta { background: rgba(255, 255, 255, 0.78); }
-
-/* menu mobile aberto (fundo azul-marinho): volta para texto branco e logo dourada */
-.menu-open [data-header-tema="escuro"] .site-header__logo-branca img { display: block; }
-.menu-open [data-header-tema="escuro"] .site-header__logo-cor img { display: none; }
-.menu-open [data-header-tema="escuro"] .menu-toggle,
-.menu-open [data-header-tema="escuro"] .a11y-btn,
-.menu-open [data-header-tema="escuro"] .a11y-btn.sobre-claro:not([aria-pressed="true"]) { color: #fff; background: rgba(255, 255, 255, 0.16); box-shadow: none; }
-.menu-open [data-header-tema="escuro"] .nav-cta { background: #fff; color: var(--color-navy); }
-
-/* tema claro (texto branco) rolando sobre fundo branco: vidro azul-marinho mais denso, contraste AA */
-.is-scrolled.header-on-light [data-header-tema="claro"] .site-header__glass-tinta { background: color-mix(in srgb, var(--color-navy) 82%, transparent); }
 
 /* ---------- Responsivo (H, revisão R1) ---------- */
 html .site-nav a { white-space: nowrap; }
 /* área de toque de 44px nos botões redondos (sem mudar o desenho) */
-html .a11y-btn, html .menu-toggle, html .nav-cta { position: relative; }
-html .a11y-btn::before, html .menu-toggle::before, html .nav-cta::before { content: ""; position: absolute; inset: -2px; }
-/* a hierarquia: abaixo de 400px a leitura ampliada vai para o menu (a logo mantém 40px, D3) */
-.menu-a11y { display: none; }
-@media (width < 25rem) {
-  html .site-header__bar .a11y-btn { display: none; }
-  html .menu-a11y { display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; border-radius: 9999px; color: #fff; background: rgb(255 255 255 / .16); font-size: 15px; }
-}
+html .menu-toggle, html .nav-cta { position: relative; }
+html .menu-toggle::before, html .nav-cta::before { content: ""; position: absolute; inset: -2px; }
 /* 1024–1279: nav completa não cabe; mantém o menu de tela cheia (hambúrguer) e a logo sem slogan */
 @media (width >= 64rem) and (width < 80rem) {
   html .site-nav { display: none; }
@@ -66,9 +62,9 @@ html .a11y-btn::before, html .menu-toggle::before, html .nav-cta::before { conte
   html .nav-cta { width: 40px; padding: 0; justify-content: center; }
   html .nav-cta__label-long { display: none; }
   html .site-header__side { width: auto; }
-  html .site-header__logo, html .site-header__logo img { height: 40px; }
+  html .site-header__logo, html .site-header__logo img { height: 34px; }
   html .site-header { padding-inline: 16px; }
-  html .site-header__bar { padding: 12px 8px 12px 12px; }
+  html .site-header__bar { padding: 8px 10px 8px 24px; }
 }
 
 /* menu aberto: o aviso de cookies não cobre o menu (volta ao fechar, se ainda não aceito) */
@@ -78,7 +74,7 @@ html.menu-open .cookie { display: none !important; }
 
 /* Botões redondos do header (WhatsApp, menu, leitura ampliada) com 44x44 reais em celular/tablet */
 @media (width < 80rem) {
-  html .a11y-btn, html .menu-toggle, html .nav-cta { width: 44px; height: 44px; }
+  html .menu-toggle, html .nav-cta { width: 44px; height: 44px; }
   html .nav-cta { padding: 0; }
   html .site-header__side { height: 44px; }
 }

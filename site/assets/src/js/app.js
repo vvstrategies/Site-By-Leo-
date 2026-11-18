@@ -18,7 +18,7 @@
  *   data-liquid                    superfície de liquid glass (refração só no Chromium)
  *   data-light                     área clara: o vidro do header escurece sobre ela
  *   data-video / data-copy-link    vídeo carregado só no play; botão de copiar link
- *   data-a11y / data-menu-toggle   botão de leitura ampliada; menu mobile
+ *   data-menu-toggle   menu mobile
  *   data-cookie / data-cookie-config  aviso de cookies (LGPD) e botões que reabrem as configurações
  */
 import { gsap } from 'gsap';
@@ -105,7 +105,7 @@ function initHeader() {
     return a.px[i + 3] < 40 ? null : [a.px[i], a.px[i + 1], a.px[i + 2]];
   };
   // pontos medidos: atrás da logo, de cada link e do botão de menu (os elementos brancos)
-  const alvos = [document.querySelector('.site-header__logo'), ...$$('.site-nav a'), document.querySelector('.a11y-btn'), document.querySelector('.menu-toggle')].filter(Boolean);
+  const alvos = [document.querySelector('.site-header__logo'), ...$$('.site-nav a'), document.querySelector('.menu-toggle')].filter(Boolean);
   // devolve a cor atrás do ponto e se ela veio de uma foto ou do fundo da seção
   const corEm = (x, y) => {
     const pilha = document.elementsFromPoint(x, y).filter((e) => !header.contains(e) && !e.closest('[data-menu]'));
@@ -131,7 +131,7 @@ function initHeader() {
       if (el === alvos[0]) atrasDaLogo = centro;
       const sobreClaro = lum(...centro) > 0.6 || [r.left + 2, r.right - 2].some((x) => lum(...corEm(x, y)) > 0.6);
       // sombra localizada nos links do menu e no botão de acessibilidade (não na logo)
-      if (el.matches('.site-nav a, .a11y-btn')) el.classList.toggle('sobre-claro', sobreClaro);
+      if (el.matches('.site-nav a')) el.classList.toggle('sobre-claro', sobreClaro);
       if (sobreClaro) claro = true;
     }
     // regra: com a logo sobre o fundo azul-marinho/azul de uma seção (não sobre foto), o vidro não escurece
@@ -576,7 +576,7 @@ function initLiquidGlass() {
   if (html.dataset.vidro === 'fosco') return;
   const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
   if (!isChrome) return;
-  const alvos = [document.querySelector('.site-header__glass-efeito'), ...$$('[data-liquid]')].filter(Boolean);
+  const alvos = [...$$('[data-liquid]')].filter(Boolean);
   if (!alvos.length) return;
 
   const NS = 'http://www.w3.org/2000/svg';
@@ -678,39 +678,6 @@ function initLiquidGlass() {
     new ResizeObserver(rebuild).observe(el);
   });
   html.classList.add('lg-ativo');
-}
-
-/* ------------------------------------------------------------------ Leitura ampliada (acessibilidade)
-   Botão no header: texto maior e mais contraste (azuis levemente mais escuros).
-   A escolha fica salva no navegador; a troca anima tamanhos e cores. */
-function initA11y() {
-  const btn = document.querySelector('[data-a11y]');
-  if (!btn) return;
-  const sync = () => {
-    const on = html.classList.contains('a11y-ampliado');
-    btn.setAttribute('aria-pressed', String(on));
-    btn.setAttribute('aria-label', on ? 'Turn off large text' : 'Turn on large text and high contrast');
-  };
-  sync();
-  // troca com desfoque: a página desfoca levemente, os tamanhos mudam por baixo
-  // do véu e ela volta a ficar nítida — sem as letras "pularem"
-  const alvo = () => [document.querySelector('main'), document.querySelector('.site-footer')].filter(Boolean);
-  let tl;
-  btn.addEventListener('click', () => {
-    const ligar = !html.classList.contains('a11y-ampliado');
-    try { localStorage.setItem('bl-a11y', ligar ? '1' : '0'); } catch (e) { /* sem storage */ }
-    if (reduced) { html.classList.toggle('a11y-ampliado', ligar); sync(); ScrollTrigger.refresh(); return; }
-    tl?.kill();
-    tl = gsap.timeline()
-      .to(alvo(), { filter: 'blur(10px)', opacity: 0.55, scale: 0.992, duration: 0.28, ease: 'power2.in' })
-      .add(() => {
-        html.classList.add('a11y-transicao');
-        html.classList.toggle('a11y-ampliado', ligar);
-        sync();
-      })
-      .to(alvo(), { filter: 'blur(0px)', opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out', delay: 0.12, clearProps: 'filter,opacity,scale' })
-      .add(() => { html.classList.remove('a11y-transicao'); ScrollTrigger.refresh(); });
-  });
 }
 
 /* ------------------------------------------------------------------ Destaque dos cards no toque
@@ -842,7 +809,6 @@ function initCookies() {
 /* ------------------------------------------------------------------ Boot */
 function boot() {
   initHeader();
-  initA11y();
   initLiquidGlass();
   initAnchors();
   initAccordions();

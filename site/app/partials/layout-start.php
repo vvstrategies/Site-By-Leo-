@@ -44,7 +44,6 @@ $noindex = !empty($meta['noindex']) || APP_NOINDEX;
 <script>
 (function (d) {
   var h = d.documentElement; h.classList.add('js');
-  try { if (localStorage.getItem('bl-a11y') === '1') h.classList.add('a11y-ampliado'); } catch (e) {}
   /* veio de um clique no site: a página já abre coberta pela cortina preta */
   try { if (sessionStorage.getItem('bl-tr')) { h.classList.add('tr-entrada'); sessionStorage.removeItem('bl-tr'); } } catch (e) {}
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

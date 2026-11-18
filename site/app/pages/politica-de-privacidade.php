@@ -75,7 +75,7 @@ require APP . '/partials/layout-start.php';
       <p>Cookies are small files stored in your browser. We use:</p>
       <ul>
         <li><strong>Necessary (always on):</strong> a session cookie (<code>bl_sess</code>) that protects the contact form from forged submissions, and <code>bl_consent</code>, which remembers your choice in the cookie notice.</li>
-        <li><strong>Preferences:</strong> the large-text display option and the page transition setting are saved in your browser's local storage and never leave your device.</li>
+        <li><strong>Preferences:</strong> the page transition setting is saved in your browser's local storage and never leave your device.</li>
         <li><strong>Analytics:</strong> when analytics is configured for the site, we use Google Analytics and Google Tag Manager to count visits, pages viewed and traffic sources in aggregate. Google sets its own cookies for this.</li>
       </ul>
       <p>You can turn analytics off under <strong>Settings</strong> in the cookie notice that appears on your first visit, or later under <strong>Cookie preferences</strong> in the footer.</p>
