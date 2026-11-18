@@ -1,20 +1,20 @@
 # HANDOFF — leia isto primeiro
 
-**Estado (18/11/2026):** Fase 0 e **B0 concluídos** (coleta de avaliações GBP, folhas de contato e inventário de mídia em `_handoff/`; FICHA fechada). Nada do site BY LEO foi construído ainda.
+**Estado (18/11/2026):** Fase 0, B0 e **B1 concluídos e commitados** (git em `E:\Apps\Site by Leo`). Checkpoint do B1 aprovado pelo usuário. **Próximo: B2 (copy, Opus, 2 em paralelo; `docs/blocos/B2.md`).** Só o hero foi construído: a home hoje é header + hero + footer; as demais seções estão comentadas em `site/app/pages/home.php` até o B3.
 
-**Respostas do usuário à pergunta única do B0 (definitivas):**
-1. **Coleta Mint concluída** (18/11/2026): fatos em `_handoff/dados/mint.md`; foto do Leo em `_handoff/dados/leo-about-mint.jpg`.
-2. **Logo Mint:** imagens geradas só via **Codex CLI** (CLAUDE.md §5; ex.: retrato do Leo/logo na polo gerado/retocado por Codex, salvando em `./public/images/`, confirmar que o PNG existe). **Vídeos: tentar recortar a logo do enquadramento** (ffmpeg crop; F809D006 tem selo recortável, IMG_4993 é o mesmo clipe sem marca; polo do Leo em IMG_5014/5015/5019 → reenquadrar em rosto/ombros ou crop).
-3. **Serviços (6) e regiões (6) confirmados** como em `cliente/FICHA.md`.
-- O GBP "Temporarily closed" é porque o negócio está em retrabalho/rebranding (o site legado também); **não é problema**.
+**Decisões do usuário (definitivas; detalhe em `docs/preferencias.md` §Decisões do checkpoint B1):**
+- Hero **branca** aprovada, fundo off-white `#FAF9F6`. Variante escura removida da home, mas o CSS (`.home-hero--escuro` em `site/assets/src/css/secoes/hero.css`: preto → marrom quase preto, brilho dourado muito leve, grão anti-banding) é o **padrão para seções/páginas alternadas em fundo PRETO**.
+- Header **quadrado** (raio 12 barra / 6 CTAs), 2 estados: solto/transparente no topo → recolhe numa barra de vidro escuro no 1º scroll (estilo qoves.com). Sem botão de "leitura ampliada". Sem sobras Riveliny: `public/assets/img/deco/` ainda tem SVGs Riveliny não usados no hero; `curvas.svg` ainda é usado em `chamada-final.php` (tratar no B3).
+- Hero: H1 "Carpet & Upholstery Cleaning in Orlando, Florida" (3 linhas), descrição curta, kicker com região, sem linha "Serving…". Fotos em loop (~25% mais lentas).
+- Fotos aprovadas: F02, F03, F04, F06, F07, F09, F10, F12, F14, F15, F16, F17, F21 + **F22 = retrato do Leo** (foto real, logo Mint trocada pela logo BY LEO por composição; `site/public/assets/img/home/leo-retrato*.webp`). **Não usar:** F01, F05, F08, F11, F13, F18, F19, F20. Vídeos V03 e V18 ok.
+- Imagens geradas só via **Codex CLI** (nesta versão: `codex exec --sandbox workspace-write --enable image_generation "..."`; `--full-auto` não existe).
 
-**Próximo passo (`/model sonnet`):** "Leia CLAUDE.md e HANDOFF.md e siga" → (opcional, antes do B1) coletar o site Mint com a senha acima (fatos, textos, foto do Leo → `_handoff/dados/mint.md`; completar FICHA) → **B1** (`docs/blocos/B1.md`; B1-mídia Haiku, B1a fundação EN, B1b header+hero) → checkpoint com o usuário. Orquestrador em Sonnet; Opus só B2 e B6.
+**Decisões fixas:** cliente nos EUA → site em **inglês americano**; **canais só SMS e ligação, nunca WhatsApp**; preto `#000` + dourado `#C9AA5C` (gold-700 `#7D6119` para texto sobre claro), branco/off-white predominante; Playfair Display + Montserrat; rotas EN (`/services/<slug>`, `/carpet-cleaning-orlando`, `/service-areas`, `/about`, `/how-we-work`, `/contact`, `/privacy-policy`) + 301 dos slugs Mint; só fatos confirmados (`cliente/FICHA.md`). Serviços (6) e regiões (6) confirmados.
 
-**Decisões fixas:** cliente nos EUA → site em **inglês americano**; **canais só SMS e ligação, nunca WhatsApp**; preto `#000` + dourado `#C9AA5C`, branco predominante; fontes Playfair Display + Montserrat; rotas EN (`/services/<slug>`, `/carpet-cleaning-orlando`, `/service-areas`, `/about`, `/how-we-work`, `/contact`, `/privacy-policy`) + 301 dos slugs Mint; só fatos confirmados (`cliente/FICHA.md`); imagens geradas só via Codex CLI (CLAUDE.md §5), Magnific ignorado.
+**Pendências / a confirmar com o Leo:** "family-owned" e Leo como owner; garantia 48 h / "100% satisfaction" (NÃO publicar); eco-friendly; comercial; horário, anos de experiência, IICRC/seguro/licença, e-mail BY LEO; nota Google 5.0/29 (só após confirmar); reconferir privacidade em resolução cheia de F09/F10/F16 (aprovadas); política de privacidade é rascunho. Coleta do site Mint feita (`_handoff/dados/mint.md`; sem senha).
 
-**Estrutura:** `CLAUDE.md HANDOFF.md PROGRESSO.md` · `docs/` (preferencias, referencia, revisao, copy, ambiente, plano, skill-copywriting, blocos/B0–B7) · `cliente/` (FICHA.md enxuta, MARCA.md, logos/ 2 SVG, midia/ intacta: 80 HEIC + 70 MOV) · `referencia/` (riveliny: prints 390+1440 por seção + riveliny-codigo.md; herbo: seções.md, referencias/*.png, 02-avaliacoes/ coleta) · `site/` (ex-base-site; `app/data/*` = esqueleto de 1 exemplo da PJ para regioes/servicos/avaliacoes/midia; textos-home/institucional/areas-atendidas ainda com texto PJ completo, a reescrever no B2; `public/assets/img/home/` vazio).
-Arquivo morto (nada apagado): `E:\Apps\_arquivo\site-by-leo-kit\` (código Riveliny/Herbo, prints grandes, fotos Riveliny, dados PJ completos, manual PDF, logos PNG, FICHA original, HANDOFF original).
+**Ambiente (religar se caiu; `docs/ambiente.md`):** em `site/`: `npm run serve` (localhost:8080), tailwind e esbuild em `--watch`. Disco E: ~11 GB. Subagentes não sobem servidor nem build.
 
-**Bloqueios reais conhecidos:** Magnific não conectado (aceitar recorte do logo Mint na polo); `git` não inicializado (B1a faz `git init`); disco E: ~12 GB livres (converter mídia direto para `site/public`).
+**Sobras PT/PJ ainda no `site/`** (a reescrever no B2–B5): `app/data/{textos-home,servicos,regioes,areas-atendidas}` e `institucional` (exceto 404/contato) ainda em PT/PJ com slugs PJ; partials das seções da home; rodapé e `/services` mostram PT até o B2.
 
-**Sobras PT/PJ no `site/`:** textos fixos em ~25 arquivos (partials, JS, cookies, 404, formulário), `wa()`/`btn_wa()` em `app/helpers.php`, Manrope, cores azul/branco, favicons/logo PJ → tratados no B1a.
+**Estrutura:** `CLAUDE.md HANDOFF.md PROGRESSO.md` · `docs/` · `cliente/` (FICHA, MARCA, logos, midia bruta) · `referencia/` · `site/` · `_handoff/` (dados, entregas, shots). Arquivo morto: `E:\Apps\_arquivo\site-by-leo-kit\`.
