@@ -16,9 +16,9 @@
   display: flex;
   gap: 18px;
   height: calc(100% + 406px);
-  max-height: 1300px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), transparent calc(100% + 20px));
-  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), transparent calc(100% + 20px));
+  max-height: 2000px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 210px), transparent calc(100% - 6px));
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 210px), transparent calc(100% - 6px));
 }
 .home-hero__col { width: var(--col); flex: none; overflow: visible; }
 .home-hero__track { --g: 14px; display: flex; flex-direction: column; gap: var(--g); will-change: transform; animation: hero-sobe 48s linear infinite; }
@@ -103,7 +103,7 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
 
 /* variante escura: preto com brilho dourado discreto, texto branco */
 .home-hero--escuro { --hero-bg: #000; --hero-fg: #fff; --hero-fg-soft: rgba(255,255,255,.82); }
-.home-hero--escuro .home-hero__fundo { background: radial-gradient(60% 70% at 78% 40%, rgba(201,170,92,.16), transparent 70%), linear-gradient(-24deg, #000 0%, #171717 120%); }
+.home-hero--escuro .home-hero__fundo { background: radial-gradient(60% 70% at 78% 40%, rgba(201,170,92,.2), transparent 70%), linear-gradient(135deg, #000 0%, #0b0a07 40%, #2b2312 100%); }
 .home-hero--escuro .home-hero__veu { background: linear-gradient(to top, transparent 0%, #000 60%, transparent 100%); }
 .home-hero--escuro .home-hero__topo { background: linear-gradient(to bottom, #000, transparent); }
 .home-hero--escuro .home-hero__curves { opacity: .16; filter: brightness(1.4); }
@@ -121,3 +121,5 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
     mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 80%, transparent 100%);
   }
 }
+
+.home-hero__h1 { text-wrap: balance; }

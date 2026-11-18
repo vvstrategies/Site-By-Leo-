@@ -29,12 +29,11 @@ return [
     // 1. Hero (dono: H). H1 com benefício + palavra-chave; local no kicker e no subtítulo.
     'hero' => [
         'kicker' => 'Orlando, Kissimmee and Greater Orlando, FL',
-        'titulo' => 'Carpet and upholstery cleaning that comes to your home',
-        'destaque' => 'comes to your home',
-        'subtitulo' => 'Carpet, sofas, sectionals, area rugs and mattresses cleaned at your place, with the method matched to each fiber. Free quote by text or call.',
+        'titulo' => 'Carpet & Upholstery Cleaning in Orlando, Florida',
+        'destaque' => 'Orlando, Florida',
+        'subtitulo' => 'BY LEO is a trusted, family-owned carpet and upholstery cleaning business serving homes throughout Orlando and Greater Orlando. Free estimates by text or call.',
         'botao' => ['texto' => 'Text Leo for a Quote', 'sms' => true, 'mensagem' => "Hi Leo! I found you on your website and I'd like a free quote."],
         'apoio' => 'Send a photo of the piece and we confirm your price before we start.',
-        'selo' => 'Serving Orlando, Kissimmee and Greater Orlando',
     ],
 
     // 2. Faixa rolante. Itens curtos, sem ponto final: serviço (palavra-chave) alternado com prova/garantia.

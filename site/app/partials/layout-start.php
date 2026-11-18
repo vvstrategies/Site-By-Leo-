@@ -15,7 +15,7 @@ $fullTitle = $meta['title'] === SITE['name'] ? SITE['nome_completo'] . ' in Orla
 $canonical = SITE['url'] . $meta['canonical'];
 $noindex = !empty($meta['noindex']) || APP_NOINDEX;
 ?><!doctype html>
-<html lang="en-US"<?= getenv('APP_FORMA') === 'quadrada' ? ' data-forma="quadrada"' : '' ?><?= getenv('APP_VIDRO') === 'fosco' ? ' data-vidro="fosco"' : '' ?><?= ANALYTICS['gtm'] ? ' data-gtm="' . e(ANALYTICS['gtm']) . '"' : '' ?><?= ANALYTICS['ga4'] ? ' data-ga4="' . e(ANALYTICS['ga4']) . '"' : '' ?>>
+<html lang="en-US"<?= getenv('APP_VIDRO') === 'fosco' ? ' data-vidro="fosco"' : '' ?><?= ANALYTICS['gtm'] ? ' data-gtm="' . e(ANALYTICS['gtm']) . '"' : '' ?><?= ANALYTICS['ga4'] ? ' data-ga4="' . e(ANALYTICS['ga4']) . '"' : '' ?>>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
