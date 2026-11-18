@@ -6,7 +6,7 @@
  * Logo: SVG horizontal tight (146x40); "-branca" = dourada sobre fundo escuro; "-cor" = preta sobre fundo claro.
  */
 // o menu é sempre uma pílula escura de vidro (texto claro, logo dourada), mesmo sobre fundo branco
-$headerTema = 'claro';
+$headerTema = $headerTema ?? 'claro';
 // logo dourado sobre fundo escuro ("branca" = variante de fundo escuro) e preto sobre fundo claro ("cor"), conforme o manual
 $logo = static function (string $variante): string {
     $arq = $variante === 'branca' ? 'by-leo-horizontal' : 'by-leo-horizontal-preto';

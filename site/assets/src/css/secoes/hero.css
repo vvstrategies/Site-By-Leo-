@@ -17,8 +17,8 @@
   gap: 18px;
   height: calc(100% + 406px);
   max-height: 1300px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent calc(100% - 40px));
-  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 260px), transparent calc(100% - 40px));
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), transparent calc(100% + 20px));
+  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 130px), transparent calc(100% + 20px));
 }
 .home-hero__col { width: var(--col); flex: none; overflow: visible; }
 .home-hero__track { --g: 14px; display: flex; flex-direction: column; gap: var(--g); will-change: transform; animation: hero-sobe 48s linear infinite; }
@@ -117,7 +117,7 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
 /* mobile: fotos nascem abaixo da logo/botões do header (contraste), esmaecendo como na Riveliny */
 @media (width < 64rem) {
   .home-hero__grid {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 62%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 62%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 80%, transparent 100%);
   }
 }
