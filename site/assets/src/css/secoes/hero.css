@@ -98,7 +98,10 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
 /* variante branca: botão de ligar em contorno escuro (o .btn--secundario é pensado para fundo escuro) */
 .home-hero--branco .btn--secundario { --btn-bg: transparent; --btn-fg: #000; box-shadow: inset 0 0 0 1.5px rgba(0,0,0,.85); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .home-hero--branco .btn--secundario::before { background: rgba(0,0,0,.07); }
-.home-hero--branco .home-hero__fundo { background: linear-gradient(-24deg, #fff 0%, #f6f0e8 120%); }
+.home-hero--branco { --hero-bg: #FAF9F6; }
+.home-hero--branco .home-hero__fundo { background: #FAF9F6; }
+.home-hero--branco .home-hero__veu { background: linear-gradient(to top, transparent 0%, #FAF9F6 60%, transparent 100%); }
+.home-hero--branco .home-hero__topo { background: linear-gradient(to bottom, #FAF9F6, transparent); }
 .home-hero--branco .home-hero__kicker { color: var(--color-gold-700, #7d6119); }
 
 /* variante escura: preto com brilho dourado discreto, texto branco */
@@ -127,8 +130,8 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
 /* mobile: fotos nascem abaixo da logo/botões do header (contraste), esmaecendo como na Riveliny */
 @media (width < 64rem) {
   .home-hero__grid {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 80%, transparent 100%);
-    mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 80%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 66%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 30%, #000 66%, transparent 100%);
   }
 }
 

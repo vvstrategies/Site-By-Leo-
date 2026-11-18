@@ -5,7 +5,7 @@ Cliente: **BY LEO** (ex-Mint Carpet & Upholstery Cleaning, Greater Orlando/FL) �
 ## Blocos (marque `[x]` ao passar no `checar.mjs` e commitar)
 - [x] **Fase 0** Reorganizar/condensar pasta (18/11/2026): `base-site`→`site`, MARCA.md, FICHA enxuta, docs p/ EN+SMS, arquivo em `E:\Apps\_arquivo\site-by-leo-kit\`, `docs/plano.md`
 - [x] **B0** (coleta e FICHA fechadas 18/11/2026; falta só resposta do usuário à pergunta única) Ficha do cliente e plano — `docs/blocos/B0.md`
-- [ ] **B1** Fundação + hero → *checkpoint com o usuário* — `B1.md`
+- [x] **B1** Fundação + hero (checkpoint aprovado 18/11: hero branca off-white, header quadrado; ver `docs/preferencias.md`) — `B1.md`
 - [ ] **B2** Copy (2 Opus em paralelo) — `B2.md`
 - [ ] **B3** Seções da home (B3a, B3b) — `B3.md`
 - [ ] **B4** Serviços, hub e institucionais — `B4.md`
@@ -22,6 +22,8 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 **18/11 — Coleta Mint concluída** (`_handoff/dados/mint.md`, foto do Leo em `_handoff/dados/leo-about-mint.jpg`; FICHA atualizada; sem tela de senha). B1-mídia (Haiku) em andamento; depois B1a/B1b.
 
 **18/11 — B1a concluído** (fundação EN, tokens, logos, rotas, SMS/ligação; relatório `_handoff/entregas/B1a.md`). Próximo: B1b (header + hero, 2 variantes) com servidor e watchers.
+
+**18/11 — B1 fechado.** Próximo: **B2** (copy, 2 Opus em paralelo). Seções/páginas alternadas em fundo preto (estilo hero escuro). Pendências: reconferir privacidade em resolução cheia de F09/F10/F16 (aprovadas pelo usuário), "family-owned"/"Leo" como owner a confirmar com o cliente.
 
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -

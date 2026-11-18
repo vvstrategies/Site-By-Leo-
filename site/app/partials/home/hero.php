@@ -10,8 +10,8 @@ $titulo = e($t['titulo'] ?? 'Carpet and upholstery cleaning at your home');
 $dest = e($t['destaque'] ?? '');
 $h1 = ($dest !== '' && str_contains($titulo, $dest)) ? str_replace($dest, '<strong class="font-bold">' . $dest . '</strong>', $titulo) : $titulo;
 $colunas = [
-    ['col' => '', 'itens' => [['F02', 'tall'], ['V03', 'tall'], ['F15', 'tall'], ['F19', 'tall']]],
-    ['col' => 'home-hero__col--b', 'itens' => [['F21', 'tall'], ['V18', 'tall'], ['F01', 'tall'], ['F17', 'tall']]],
+    ['col' => '', 'itens' => [['F02', 'tall'], ['V03', 'tall'], ['F15', 'tall'], ['F04', 'tall'], ['F10', 'tall'], ['F12', 'tall'], ['F14', 'tall']]],
+    ['col' => 'home-hero__col--b', 'itens' => [['F21', 'tall'], ['F22', 'tall'], ['V18', 'tall'], ['F03', 'tall'], ['F17', 'tall'], ['F06', 'tall'], ['F16', 'tall'], ['F09', 'tall'], ['F07', 'tall']]],
 ];
 $semExt = static fn (string $p): string => preg_replace('/\.webp$/', '', ltrim($p, '/'));
 ?>

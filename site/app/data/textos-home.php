@@ -31,7 +31,7 @@ return [
         'kicker' => 'Orlando, Kissimmee and Greater Orlando, FL',
         'titulo' => 'Carpet & Upholstery Cleaning in Orlando, Florida',
         'destaque' => 'Orlando, Florida',
-        'subtitulo' => 'BY LEO is a trusted, family-owned carpet and upholstery cleaning business serving homes throughout Orlando and Greater Orlando. Free estimates by text or call.',
+        'subtitulo' => 'Professional carpet and upholstery cleaning with personal attention from Leo. Serving Orlando, Kissimmee, and surrounding areas. Send us a photo for a free, upfront quote before we get started.',
         'botao' => ['texto' => 'Text Leo for a Quote', 'sms' => true, 'mensagem' => "Hi Leo! I found you on your website and I'd like a free quote."],
         'apoio' => 'Send a photo of the piece and we confirm your price before we start.',
     ],

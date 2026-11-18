@@ -28,3 +28,11 @@ Estas são as preferências já descobertas à custa de muito retrabalho. Trate 
 
 ## Como ele critica (para antecipar)
 Olha o print final e reage ao que "está jogado", "tem buraco", "ficou azul demais", "não seguiu a referência". Critica **layout e persuasão**, raramente código. Se três seções repetem o mesmo problema, é sinal de que faltou olhar a referência ou rodar `checar.mjs --layout`.
+
+## Decisões do checkpoint B1 (18/11/2026)
+- **Hero branca aprovada**, fundo off-white `#FAF9F6`. Cabeçalho **quadrado** (raio 12 barra / 6 CTAs), 2 estados: solto no topo → recolhe em barra de vidro escuro no 1º scroll (estilo qoves.com), logo à esquerda com o mesmo respiro (8px) do CTA à direita.
+- **Seções/páginas alternadas usam fundo PRETO** como a variante escura do hero (gradiente suave preto→marrom quase preto + realce dourado muito leve, grão anti-banding; CSS em `hero.css` `.home-hero--escuro`, reaproveitar).
+- Hero: H1 em 3 linhas, parágrafo ≤ 4 linhas, sem repetir a região (já está no kicker). Fade branco das fotos termina rente à base da tela, sem borda dura.
+- Remover do site sobras Riveliny (ícone de olho/curvas/lentes). Sem botão de "leitura ampliada".
+- Fotos aprovadas pelo usuário: F02, F03, F04, F06, F07, F09, F10, F12, F14, F15, F16, F17, F21 + retrato do Leo (F22). **Não aprovadas** (não usar): F01, F05, F08, F11, F13, F18, F19, F20.
+- Retrato do Leo: foto real com a logo Mint trocada pela logo BY LEO (composição, não gerada).

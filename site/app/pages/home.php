@@ -11,9 +11,9 @@ $meta = [
     'title' => isset($tMeta['title']) ? preg_replace('/\s*\|\s*BY LEO\s*$/u', '', $tMeta['title']) : SITE['name'],
     'description' => $tMeta['description'] ?? 'Carpet, upholstery, sectional, area rug and mattress cleaning at your home in Orlando, Kissimmee and Greater Orlando, FL. Text Leo for a free quote.',
 ];
-// B1b: duas variantes do hero (?hero=branco | ?hero=escuro); a escolha do checkpoint remove a outra.
-$heroVariante = (($_GET['hero'] ?? 'branco') === 'escuro') ? 'escuro' : 'branco';
-$headerTema = $heroVariante === 'branco' ? 'escuro' : 'claro'; // 'escuro' = texto preto e logo preta (fundo claro)
+// Hero branco aprovado no checkpoint do B1 (a variante escura virou padrão para seções/páginas pretas alternadas).
+$heroVariante = 'branco';
+$headerTema = 'escuro'; // 'escuro' = texto preto e logo preta (fundo claro)
 require APP . '/partials/layout-start.php';
 
 secao('hero', ['heroVariante' => $heroVariante]);                 // Hero (H)

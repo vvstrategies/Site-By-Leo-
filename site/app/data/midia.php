@@ -4,6 +4,17 @@
 // 'ordem_a_confirmar' = par antes/depois inferido pelo visual; confirmar com o Leo antes de publicar.
 return [
   'fotos' => [
+    'F22' => [
+      'src' => '/assets/img/home/leo-retrato.webp',
+      'sm' => '/assets/img/home/leo-retrato-sm.webp',
+      'w' => 768,
+      'h' => 1024,
+      'alt' => 'Leo, the owner of BY LEO, smiling with his carpet extraction wand.',
+      'origem' => 'cliente-editada',
+      'orig' => 'mint about (retocada: logo BY LEO)',
+      'papel' => 'retrato',
+      'servico' => 'sobre',
+    ],
     'F01' => [
       'src' => '/assets/img/home/f01-carpete-processo.webp',
       'sm' => '/assets/img/home/f01-carpete-processo-sm.webp',
