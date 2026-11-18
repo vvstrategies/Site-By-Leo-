@@ -103,10 +103,19 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
 
 /* variante escura: preto com brilho dourado discreto, texto branco */
 .home-hero--escuro { --hero-bg: #000; --hero-fg: #fff; --hero-fg-soft: rgba(255,255,255,.82); }
-.home-hero--escuro .home-hero__fundo { background: radial-gradient(60% 70% at 78% 40%, rgba(201,170,92,.2), transparent 70%), linear-gradient(135deg, #000 0%, #0b0a07 40%, #2b2312 100%); }
+.home-hero--escuro .home-hero__fundo {
+  /* gradiente suave de várias paradas (sem faixas): preto → grafite quente → toque dourado discreto, + grão fino contra banding */
+  background:
+    radial-gradient(90% 80% at 88% 8%, rgba(201,170,92,.10) 0%, rgba(201,170,92,.07) 18%, rgba(201,170,92,.04) 36%, rgba(201,170,92,.015) 56%, rgba(201,170,92,0) 75%),
+    linear-gradient(165deg, #000 0%, #030302 22%, #070604 42%, #0b0906 62%, #100d08 82%, #14100a 100%);
+}
+.home-hero--escuro .home-hero__fundo::after {
+  content: ""; position: absolute; inset: 0; opacity: .07; mix-blend-mode: soft-light; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
 .home-hero--escuro .home-hero__veu { background: linear-gradient(to top, transparent 0%, #000 60%, transparent 100%); }
 .home-hero--escuro .home-hero__topo { background: linear-gradient(to bottom, #000, transparent); }
-.home-hero--escuro .home-hero__curves { opacity: .16; filter: brightness(1.4); }
+.home-hero--escuro .home-hero__curves { opacity: .08; filter: brightness(1.4); }
 .home-hero--escuro .home-hero__kicker { color: var(--color-gold, #c9aa5c); }
 .home-hero--escuro .home-hero__h1 strong { color: var(--color-gold, #c9aa5c); }
 .home-hero--escuro .home-hero__apoio { color: rgba(255,255,255,.68); }
