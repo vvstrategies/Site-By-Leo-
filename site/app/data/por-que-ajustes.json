@@ -1,0 +1,48 @@
+[
+    {
+        "img-l": 47,
+        "img-w": 54,
+        "img-x": 33,
+        "img-y": 39,
+        "img-f": 30,
+        "veu-a": 50,
+        "veu-b": 72,
+        "veu-o": 1,
+        "blur": 14,
+        "blur-a": 50,
+        "blur-b": 62,
+        "txt-w": 59,
+        "sms-x": -96,
+        "sms-y": -22,
+        "sms-w": 167,
+        "sms-fs": 12.5
+    },
+    {
+        "img-l": 38,
+        "img-w": 82,
+        "img-x": 50,
+        "img-y": 50,
+        "img-f": 22,
+        "veu-a": 44,
+        "veu-b": 100,
+        "veu-o": 1,
+        "blur": 14,
+        "blur-a": 46,
+        "blur-b": 68,
+        "txt-w": 64
+    },
+    {
+        "img-l": 38,
+        "img-w": 82,
+        "img-x": 50,
+        "img-y": 50,
+        "img-f": 22,
+        "veu-a": 44,
+        "veu-b": 100,
+        "veu-o": 1,
+        "blur": 14,
+        "blur-a": 46,
+        "blur-b": 68,
+        "txt-w": 64
+    }
+]

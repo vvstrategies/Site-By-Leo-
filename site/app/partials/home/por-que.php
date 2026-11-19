@@ -6,6 +6,7 @@
  * Cartões com imagem que se funde num degradê escuro com título, texto e 2 tags. Cartão 1 = retrato real do Leo (F22)
  * com balão de SMS animado (estilo do balão da página de contato da Riveliny); 2 e 3 = imagens geradas (F25, F26), alt neutro.
  * Versão escolhida (19/11): cartões horizontais empilhados à direita. Posição/foco da foto, esmaecimento, largura do texto
+ * Lados alternados (19/11): cartões 1 e 3 com a foto à ESQUERDA e o texto à direita (.por-que__cartao--inv); o 2 ao contrário.
  * e balão de cada cartão vêm de por_que_estilo() (app/data/por-que-ajustes.php + .json salvo em /ajustes/cards, só local).
  */
 $t = data('textos-home')['por-que'];
@@ -39,9 +40,11 @@ $intro = static function () use ($t, $titulo): void { ?>
     </div>
     <ul class="por-que__cartoes" data-stagger="0.12">
       <?php foreach ($t['cartoes'] as $i => $c): $m = !empty($c['midia']) ? midia($c['midia']) : null; ?>
-        <li class="por-que__cartao<?= !empty($c['sms']) ? ' por-que__cartao--leo' : '' ?>" style="<?= e(por_que_estilo($i)) ?>" data-pq-cartao="<?= $i ?>">
-          <?php if ($m): ?><?= img($semExt($m), $m['alt'], 'por-que__img', ['sizes' => $sizes, 'attrs' => ['style' => !empty($m['pos']) ? 'object-position:' . $m['pos'] : null]]) ?><?php endif; ?>
-          <span class="por-que__veu" aria-hidden="true"></span>
+        <li class="por-que__cartao<?= !empty($c['sms']) ? ' por-que__cartao--leo' : '' ?><?= $i % 2 === 0 ? ' por-que__cartao--inv' : '' ?>" style="<?= e(por_que_estilo($i)) ?>" data-pq-cartao="<?= $i ?>">
+          <div class="por-que__midia"><?php /* foto + véu recortados aqui: o cartão fica com overflow visível para o balão sair dele */ ?>
+            <?php if ($m): ?><?= img($semExt($m), $m['alt'], 'por-que__img', ['sizes' => $sizes, 'attrs' => ['style' => !empty($m['pos']) ? 'object-position:' . $m['pos'] : null]]) ?><?php endif; ?>
+            <span class="por-que__veu" aria-hidden="true"></span>
+          </div>
           <?php if (!empty($c['sms'])): ?>
             <div class="pq-sms" data-pq-sms aria-hidden="true">
               <span class="pq-sms__bolha pq-sms__digitando"><i></i><i></i><i></i></span>

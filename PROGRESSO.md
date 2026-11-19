@@ -62,6 +62,7 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 ## Ajustes pós-entrega (uma linha por ajuste: data, o quê, commit)
 - 19/11/2026 · Lote 1 (17 itens + varredura): faixa/antes-depois/favicon/cards em PROTÓTIPO (?faixa=a|b, ?ad=1|2, ?cards=quadrado, favicon-opcoes/) aguardando escolha; cuidado-tecnico preto com orbe + pilares meia-tela Riveliny; por-que com copy do João + selfie F27 (logo Mint→BY LEO) + balão SMS; flex cards na extração; Meet Leo line art limpa + selo quadrado; balão flutuante Text Leo; galeria 8 pares (3 gerados, nota *); FAQ estilo Herbo com abas (componente global); avaliações/mural enxutos; sem 'real jobs' e sem nota do colchão; varredura em serviços/regiões/about/how-we-work. checar 80/80.
 - 19/11/2026 · Escolhas do João: favicon opção 1, faixa B, antes/depois protótipo 1, cards horizontais (variáveis CSS + ferramenta local /ajustes/cards que salva app/data/por-que-ajustes.json); About com as fitas de avaliações da home (componente partials/avaliacoes-fitas.php).
+- 19/11/2026 · Why BY LEO: lados alternados (foto à esquerda nos cartões 1 e 3), borda da foto suavizada, balão de SMS em vidro líquido saindo parcialmente do cartão com ponta à direita; valores finais salvos pelo João em site/app/data/por-que-ajustes.json.
 -
 
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
