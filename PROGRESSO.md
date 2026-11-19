@@ -59,6 +59,9 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 
 **18/11 — B7 iniciado:** 1 Sonnet (auditoria seo + correções + build + README + remover órfão `bloco-comparador.php`). Repo sem remote → só commit, sem push. Relatório em `_handoff/entregas/B7.md`.
 
+## Ajustes pós-entrega (uma linha por ajuste: data, o quê, commit)
+-
+
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -
 

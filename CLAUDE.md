@@ -1,3 +1,5 @@
+> **MODO ATUAL: AJUSTES PÓS-ENTREGA (desde 19/11/2026).** O site está pronto (B0–B7 fechados). Leia só `HANDOFF.md` e siga-o; o fluxo de blocos abaixo não se aplica mais, mas as regras do §1 (olhar print), §4 (não negociável) e §5 (imagens via Codex) continuam valendo.
+
 # Kit de site de cliente — você é o ORQUESTRADOR
 
 Responda em português. O usuário (João) vai te dar só o **nome do cliente** (e talvez links/arquivos). Construa um site de alta qualidade, **clonando a estrutura e o acabamento do site Riveliny** (referência fixa, mais algumas seções da Herbo Clean), adaptado ao cliente. Já fizemos isso uma vez (PJ Higienização); este kit existe para repetir com **menos tokens** e **menos retrabalho**. A execução é autônoma: não peça confirmação do que está decidido aqui.

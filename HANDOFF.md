@@ -1,20 +1,38 @@
-# HANDOFF — leia isto primeiro
+# HANDOFF: modo AJUSTES (19/11/2026)
 
-**ATUALIZAÇÃO: B7 concluído; todos os blocos fechados.** **Estado (18/11/2026):** Fase 0, B0, B1, B2 (copy EN), B3 (home), B4 (serviços, institucionais) B5 (6 regiões + hub `/service-areas`) e **B6 (revisão final, correções e teste de interação) concluídos e commitados**. **Próximo: B7 (SEO e entrega; `docs/blocos/B7.md`; ver notas do B6 em `PROGRESSO.md` e `_handoff/entregas/B6*.md`).** Mattress usa imagem gerada (F23) até o Leo mandar foto real. Seções pretas usam a classe `.secao-preta` (`components.css`). Pares antes/depois reais em `midia.php['pares']`.
+**Sua primeira resposta ao João deve ser exatamente: "estou pronto para os ajustes".** Depois disso, espere os pedidos dele. Não leia mais nada antes e não rode nada por conta própria.
 
-**Decisões do usuário (definitivas; detalhe em `docs/preferencias.md` §Decisões do checkpoint B1):**
-- Hero **branca** aprovada, fundo off-white `#FAF9F6`. Variante escura removida da home, mas o CSS (`.home-hero--escuro` em `site/assets/src/css/secoes/hero.css`: preto → marrom quase preto, brilho dourado muito leve, grão anti-banding) é o **padrão para seções/páginas alternadas em fundo PRETO**.
-- Header **quadrado** (raio 12 barra / 6 CTAs), 2 estados: solto/transparente no topo → recolhe numa barra de vidro escuro no 1º scroll (estilo qoves.com). Sem botão de "leitura ampliada". Sem sobras Riveliny: `public/assets/img/deco/` ainda tem SVGs Riveliny não usados no hero; `curvas.svg` ainda é usado em `chamada-final.php` (tratar no B3).
-- Hero: H1 "Carpet & Upholstery Cleaning in Orlando, Florida" (3 linhas), descrição curta, kicker com região, sem linha "Serving…". Fotos em loop (~25% mais lentas).
-- Fotos aprovadas: F02, F03, F04, F06, F07, F09, F10, F12, F14, F15, F16, F17, F21 + **F22 = retrato do Leo** (foto real, logo Mint trocada pela logo BY LEO por composição; `site/public/assets/img/home/leo-retrato*.webp`). **Não usar:** F01, F05, F08, F11, F13, F18, F19, F20. Vídeos V03 e V18 ok.
-- Imagens geradas só via **Codex CLI** (nesta versão: `codex exec --sandbox workspace-write --enable image_generation "..."`; `--full-auto` não existe).
+## Estado
+O site da **BY LEO** (limpeza de carpete e estofado, Greater Orlando/FL, EUA; antiga "Mint Carpet & Upholstery Cleaning") está **pronto**. Os blocos B0 a B7 foram concluídos e commitados (branch `master`, sem remote, então não há push). Agora o João vai pedir **ajustes pontuais**. O fluxo de blocos do `CLAUDE.md` (subagente por bloco, checkpoint etc.) **não se aplica mais**. Faça os ajustes direto. Use subagente só se o pedido for grande e com vários arquivos.
 
-**Decisões fixas:** cliente nos EUA → site em **inglês americano**; **canais só SMS e ligação, nunca WhatsApp**; preto `#000` + dourado `#C9AA5C` (gold-700 `#7D6119` para texto sobre claro), branco/off-white predominante; Playfair Display + Montserrat; rotas EN (`/services/<slug>`, `/carpet-cleaning-orlando`, `/service-areas`, `/about`, `/how-we-work`, `/contact`, `/privacy-policy`) + 301 dos slugs Mint; só fatos confirmados (`cliente/FICHA.md`). Serviços (6) e regiões (6) confirmados.
+## Regras que continuam valendo (não negociáveis)
+- Site em **inglês americano**. Contato **só por SMS e ligação** (+1 407 473 8876), **nunca WhatsApp**.
+- Cores: preto `#000` + dourado `#C9AA5C` (texto dourado sobre fundo claro: `#7D6119`), branco/off-white `#FAF9F6` predominante. Fontes: Playfair Display + Montserrat. Seções escuras usam `.secao-preta` (`components.css`).
+- **Só fatos confirmados** em `cliente/FICHA.md`. Não publicar sem fonte: preço, garantia, seguro/licença/IICRC, anos de experiência, nota do Google, "family-owned".
+- Fotos **proibidas**: F01, F05, F08, F11, F13, F18, F19, F20. Imagem gerada nunca aparece como trabalho do cliente (vai só uma nota discreta). Imagens novas só via Codex: `codex exec --sandbox workspace-write --enable image_generation "..."`.
+- Mobile primeiro (360/390/430), sem rolagem lateral, toque ≥ 44px, sem vazios nem mídia vertical cortada.
+- Nada da Riveliny nem do cliente anterior (PJ Higienização) no site.
+- Gostos do João: `docs/preferencias.md` (leia se o ajuste for visual).
 
-**Pendências / a confirmar com o Leo:** "family-owned" e Leo como owner; garantia 48 h / "100% satisfaction" (NÃO publicar); eco-friendly; comercial; horário, anos de experiência, IICRC/seguro/licença, e-mail BY LEO; nota Google 5.0/29 (só após confirmar); reconferir privacidade em resolução cheia de F09/F10/F16 (aprovadas); política de privacidade é rascunho. Coleta do site Mint feita (`_handoff/dados/mint.md`; sem senha).
+## Como trabalhar num ajuste
+1. Ache o arquivo (mapa abaixo), edite e **olhe o print** antes de dizer que está pronto (`site/tools/shot.mjs`, ver `site/tools/LEIA-ME.md`; saída em `_handoff/shots/<tarefa>/`).
+2. Dentro de `site/`, rode `node tools/checar.mjs --layout --paralelo=1`. Tem que ficar verde.
+3. Commit por ajuste (ou por lote de ajustes relacionados). Anote numa linha em `PROGRESSO.md` (seção "Ajustes pós-entrega").
 
-**Ambiente (religar se caiu; `docs/ambiente.md`):** em `site/`: `npm run serve` (localhost:8080), tailwind e esbuild em `--watch`. Disco E: ~11 GB. Subagentes não sobem servidor nem build.
+## Ambiente (Windows; detalhe em `docs/ambiente.md`)
+Dentro de `site/`: `npm run serve` (http://localhost:8080; o PHP 8.3 do winget precisa estar no PATH). Para CSS/JS, use os watchers com `npx` descritos em `docs/ambiente.md` (não use `npm run watch:*`), ou rode `npm run build` depois de editar. Confira se o servidor já está de pé antes de subir outro. Pouca RAM e disco: no máximo um Chromium por vez.
 
-**Sobras PT/PJ ainda no `site/`** (a reescrever no B2–B5): `app/data/{textos-home,servicos,regioes,areas-atendidas}` e `institucional` (exceto 404/contato) ainda em PT/PJ com slugs PJ; partials das seções da home; rodapé e `/services` mostram PT até o B2.
+## Mapa do código (`site/`)
+- Dados da empresa e menu: `app/bootstrap.php` (`SITE`, `NAV`). Rotas e sitemap: `app/rotas.php`. Roteador, 301 da Mint e robots: `public/index.php`.
+- **Textos (copy):** `app/data/textos-home.php`, `servicos.php` (6 serviços), `regioes.php` (6 cidades), `areas-atendidas.php` (hub), `institucional.php` (about, how-we-work, contact, privacy), `avaliacoes.php` (20 avaliações reais).
+- Mídia: `app/data/midia.php` (fotos F01–F23, vídeos V01–V22, `pares` antes/depois); arquivos em `public/assets/img/`.
+- Páginas: `app/pages/` (`servico.php` e `regiao.php` são dinâmicas). Seções da home: `app/partials/home/<secao>.php`. Header/rodapé/layout/SEO: `app/partials/` (`layout-start.php` monta title, og e schema).
+- CSS: `assets/src/css/app.css` (tokens), `components.css`, `secoes/*.css`, `pages/*.css`. JS: `assets/src/js/app.js` + `modulos/`.
+- Rotas: `/`, `/services`, `/services/<slug>`, `/service-areas`, `/carpet-cleaning-<cidade>` (orlando, kissimmee, winter-park, windermere, winter-garden, lake-nona), `/about`, `/how-we-work`, `/contact`, `/privacy-policy`.
+- SEO: titles ≤ 60 caracteres (o layout já acrescenta a marca, não repita), descriptions entre 140 e 160, uma palavra-chave por página (serviço ≠ região). `APP_NOINDEX=1` até o cliente aprovar. Publicação: `site/README.md`.
 
-**Estrutura:** `CLAUDE.md HANDOFF.md PROGRESSO.md` · `docs/` · `cliente/` (FICHA, MARCA, logos, midia bruta) · `referencia/` · `site/` · `_handoff/` (dados, entregas, shots). Arquivo morto: `E:\Apps\_arquivo\site-by-leo-kit\`.
+## Pendências do cliente (não invente; se um ajuste depender disso, pergunte ao João)
+Domínio e e-mail BY LEO (o e-mail atual é o legado da Mint) · aprovação para tirar o noindex · horário e endereço (Google mostra "Temporarily closed" e 2 endereços) · nota Google 5.0/29 · preços/garantia/seguro/anos de experiência · "family-owned" e Leo como dono · foto real de colchão (mattress usa F23 gerada) · ordem do par03 antes/depois (V13→V14) · autorização das mídias · política de privacidade é rascunho.
+
+## Só se precisar
+Histórico completo: `PROGRESSO.md` e `_handoff/entregas/B*.md`. Referência visual (Riveliny/Herbo): `docs/referencia.md`, `referencia/`. Copy: `docs/copy.md`. Revisão: `docs/revisao.md`. Arquivo morto: `E:\Apps\_arquivo\site-by-leo-kit\`.
