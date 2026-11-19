@@ -5,26 +5,26 @@
  * Textos: textos-home.php['por-que'] (chave mantida). CSS: assets/src/css/secoes/por-que.css.
  * Cartões com imagem que se funde num degradê escuro com título, texto e 2 tags. Cartão 1 = retrato real do Leo (F22)
  * com balão de SMS animado (estilo do balão da página de contato da Riveliny); 2 e 3 = imagens geradas (F25, F26), alt neutro.
- * Duas versões (teste com o João): /?cards=retangular (padrão: empilhados à direita) e /?cards=quadrado (3 em linha).
+ * Versão escolhida (19/11): cartões horizontais empilhados à direita. Posição/foco da foto, esmaecimento, largura do texto
+ * e balão de cada cartão vêm de por_que_estilo() (app/data/por-que-ajustes.php + .json salvo em /ajustes/cards, só local).
  */
 $t = data('textos-home')['por-que'];
-$modo = (($_GET['cards'] ?? '') === 'quadrado') ? 'quadrado' : 'retangular';
 $destaque = $t['destaque'] ?? '';
 $titulo = e($t['titulo']);
 if ($destaque !== '' && str_contains($t['titulo'], $destaque)) {
     $titulo = str_replace(e($destaque), '<strong class="font-bold">' . e($destaque) . '</strong><br>', $titulo);
 }
 $semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
-$sizes = $modo === 'quadrado' ? '(min-width: 1024px) 400px, (min-width: 640px) 520px, 92vw' : '(min-width: 1024px) 580px, 92vw';
-// Bloco de abertura (filete, kicker, título, texto, botões). No modo quadrado vira cabeçalho em 2 colunas.
-$intro = static function () use ($t, $titulo, $modo): void { ?>
-      <div class="por-que__titulo m-centro <?= $modo === 'quadrado' ? 'max-w-[620px] lg:max-w-none' : 'max-w-[620px]' ?>">
+$sizes = '(min-width: 1024px) 580px, 92vw';
+// Bloco de abertura (filete, kicker, título, texto, botões).
+$intro = static function () use ($t, $titulo): void { ?>
+      <div class="por-que__titulo m-centro max-w-[620px]">
         <img src="<?= asset('assets/img/icons/line-red.svg') ?>" alt="" aria-hidden="true" width="169" height="5" class="mb-6 h-[5px] w-[169px] max-lg:mx-auto">
         <?php if (!empty($t['kicker'])): ?><p class="t-eyebrow kicker"><?= e($t['kicker']) ?></p><?php endif; ?>
         <h2 id="por-que-titulo" class="t-h2 <?= !empty($t['kicker']) ? 'mt-3' : '' ?>" data-reveal="lines"><?= $titulo ?></h2>
       </div>
       <div class="por-que__texto m-centro max-w-[620px]">
-        <p class="<?= $modo === 'quadrado' ? 'mt-6 lg:mt-0' : 'mt-6' ?> max-w-[580px] max-lg:mx-auto" data-reveal><?= e($t['texto']) ?></p>
+        <p class="mt-6 max-w-[580px] max-lg:mx-auto" data-reveal><?= e($t['texto']) ?></p>
         <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start" data-reveal>
           <?php $cta = $t['cta'] ?? null; if ($cta): ?><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?><?php endif; ?>
           <?= btn($t['botao']['texto'], $t['botao']['href'], ['tipo' => 'secundario']) ?>
@@ -32,14 +32,14 @@ $intro = static function () use ($t, $titulo, $modo): void { ?>
       </div>
 <?php };
 ?>
-<section class="por-que por-que--<?= $modo ?> secao-preta" aria-labelledby="por-que-titulo">
+<section class="por-que por-que--retangular secao-preta" aria-labelledby="por-que-titulo">
   <div class="wrap por-que__grade py-[72px] lg:py-[110px]">
     <div class="por-que__intro">
       <?php $intro(); ?>
     </div>
     <ul class="por-que__cartoes" data-stagger="0.12">
-      <?php foreach ($t['cartoes'] as $c): $m = !empty($c['midia']) ? midia($c['midia']) : null; ?>
-        <li class="por-que__cartao<?= !empty($c['sms']) ? ' por-que__cartao--leo' : '' ?>">
+      <?php foreach ($t['cartoes'] as $i => $c): $m = !empty($c['midia']) ? midia($c['midia']) : null; ?>
+        <li class="por-que__cartao<?= !empty($c['sms']) ? ' por-que__cartao--leo' : '' ?>" style="<?= e(por_que_estilo($i)) ?>" data-pq-cartao="<?= $i ?>">
           <?php if ($m): ?><?= img($semExt($m), $m['alt'], 'por-que__img', ['sizes' => $sizes, 'attrs' => ['style' => !empty($m['pos']) ? 'object-position:' . $m['pos'] : null]]) ?><?php endif; ?>
           <span class="por-que__veu" aria-hidden="true"></span>
           <?php if (!empty($c['sms'])): ?>

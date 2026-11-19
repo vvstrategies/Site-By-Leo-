@@ -87,7 +87,7 @@ require APP . '/partials/layout-start.php';
 
 <!-- ============================================================ EQUIPE -->
 <?php // Linha de largura total estilo Riveliny (mesmas classes dos pilares da home, cuidado-tecnico.css): foto F6 sangrando
-      // na metade esquerda, sem raio/sombra, parallax; texto na metade branca. Citações logo abaixo, no mesmo fundo branco. ?>
+      // na metade esquerda, sem raio/sombra, parallax; texto na metade branca. Abaixo, as fitas de avaliações do Google (como na home). ?>
 <section class="bg-white" data-light aria-labelledby="sobre-equipe">
   <article class="cuidado-tecnico__pilar cuidado-tecnico__pilar--claro sobre-meia">
     <?php if ($f6): ?>
@@ -110,18 +110,13 @@ require APP . '/partials/layout-start.php';
       </div></div>
     </div>
   </article>
-  <?php if (!empty($t['equipe']['citacoes'])): ?>
-    <div class="wrap sobre-citacoes-wrap">
-      <div class="sobre-citacoes" data-reveal>
-        <?php foreach ($t['equipe']['citacoes'] as $c): ?>
-          <figure class="sobre-citacao">
-            <blockquote>“<?= e($c['texto']) ?>”</blockquote>
-            <figcaption class="t-small">— Google review</figcaption>
-          </figure>
-        <?php endforeach; ?>
-      </div>
+  <?php // Avaliações reais do Google nas mesmas fitas da home (avatar, nome, estrelas, data, texto). Pedido do João 19/11. ?>
+  <div class="sobre-avaliacoes bg-azul-50">
+    <?php partial('avaliacoes-fitas'); ?>
+    <div class="wrap pb-14 pt-8 text-center md:pb-20" data-reveal>
+      <?= btn('Read the Reviews on Google', data('textos-home')['avaliacoes']['botao']['href'], ['external' => true, 'tipo' => 'primario', 'class' => '!bg-transparent !text-azul border border-azul hover:!bg-azul-50']) ?>
     </div>
-  <?php endif; ?>
+  </div>
 </section>
 
 <!-- ============================================================ CHAMADA FINAL -->

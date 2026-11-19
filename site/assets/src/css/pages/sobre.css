@@ -95,9 +95,6 @@
 /* ---------- /sobre: equipe (linha meia-tela: classes .cuidado-tecnico__pilar da home) ---------- */
 /* foto 3:4 sem recorte forte no mobile/tablet (a home usa 4:3; aqui a foto é vertical) */
 @media (width < 64rem) { .sobre-meia .cuidado-tecnico__foto { aspect-ratio: 4 / 5; } }
-.sobre-citacoes-wrap { padding-block: 0 clamp(72px, 4rem + 3vw, 112px); }
-.sobre-citacoes-wrap .sobre-citacoes { margin-top: 0; }
-@media (width >= 64rem) { .sobre-citacoes-wrap .sobre-citacoes { padding-top: 64px; } } /* no mobile o respiro de 64px do texto já separa */
 .sobre-pontos { margin: 28px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .sobre-pontos li { display: flex; align-items: center; gap: 12px; color: var(--color-navy); font-weight: 600; }
 .sobre-pontos li::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--color-azul); }
@@ -105,15 +102,10 @@
 
 /* Botão claro com contorno azul (para fundo branco) */
 
-/* Citações de avaliações (equipe) */
-.sobre-citacoes { display: grid; gap: 12px; margin-top: 48px; }
-@media (width >= 48rem) { .sobre-citacoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
-.sobre-citacao { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+/* Fitas de avaliações abaixo da linha meia-tela (componente partials/avaliacoes-fitas.php) */
+.sobre-avaliacoes { padding-top: clamp(24px, 1rem + 2vw, 48px); }
 .pg-card--cta { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--color-navy); border-color: var(--color-navy); }
 .pg-secao--tom .pg-card--cta { border-color: var(--color-navy); }
 .pg-card--cta h3, .pg-card--cta p { color: #fff; }
 .pg-card--cta h3 { margin-top: 0; }
 .pg-card--cta p { color: rgb(255 255 255 / 0.88); }
-.sobre-citacao { margin: 0; padding: 16px 20px; border-left: 3px solid var(--color-azul); border-radius: 0 var(--radius-card) var(--radius-card) 0; background: var(--color-azul-50); text-align: left; }
-.sobre-citacao blockquote { margin: 0; color: var(--color-navy); font-weight: 500; }
-.sobre-citacao figcaption { margin-top: 6px; color: color-mix(in srgb, var(--color-ink) 60%, transparent); }

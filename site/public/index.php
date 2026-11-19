@@ -59,6 +59,13 @@ if (APP_NOINDEX) {
     header('X-Robots-Tag: noindex, nofollow');
 }
 
+/* Ferramenta LOCAL de ajuste dos cartões do "Why BY LEO": só responde para quem acessa da própria máquina. */
+if ($path === '/ajustes/cards' && in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) {
+    header('X-Robots-Tag: noindex, nofollow');
+    require APP . '/pages/ajuste-cards.php';
+    exit;
+}
+
 $params = [];
 if (isset($routes[$path])) {
     $view = $routes[$path];

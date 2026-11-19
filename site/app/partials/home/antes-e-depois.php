@@ -4,11 +4,8 @@
  * Textos: textos-home.php['antes-e-depois'] (beneficios, objecao e cta opcionais); par: midia.php['pares'].
  * JS: modulos/comparador.js (genérico, [data-comparador]). CSS: secoes/antes-e-depois.css.
  * Kicker no padrão do site (filete dourado + t-eyebrow dourado escuro, sem pílula) desde 19/11.
- * PROTÓTIPOS (ajustes 19/11), alternáveis por query string; sem parâmetro = layout atual:
- *   /?ad=1  duas colunas de topo e base alinhados; objeção vira nota com filete dourado; o comparador cresce
- *           até a altura da coluna de texto (legenda sobreposta na base da foto).
- *   /?ad=2  título + texto em largura total em cima; embaixo comparador + coluna (benefícios, objeção, CTA)
- *           com a mesma altura.
+ * Layout escolhido pelo João em 19/11 (protótipo 1): duas colunas com topo e base alinhados; a objeção vira nota com
+ * filete dourado; o comparador cresce até a altura da coluna de texto (legenda sobreposta na base da foto).
  */
 $t = data('textos-home')['antes-e-depois'];
 $par = null;
@@ -24,7 +21,6 @@ $cta = $t['cta'] ?? null;
 $pos = ['antes' => '50%', 'depois' => '50%'];
 $legenda = $real ? $t['legenda'] : $t['legenda_banco'];
 $partes = $t['destaque'] !== '' && str_contains($t['titulo'], $t['destaque']) ? explode($t['destaque'], $t['titulo'], 2) : null;
-$ad = in_array($_GET['ad'] ?? '', ['1', '2'], true) ? (int) $_GET['ad'] : 0;
 
 $cabeca = function () use ($t, $partes) { ?>
       <img src="<?= asset('assets/img/icons/line-red.svg') ?>" alt="" aria-hidden="true" width="169" height="5" class="h-[5px] w-[169px]">
@@ -75,7 +71,6 @@ $figura = function (bool $legenda_dentro = false) use ($t, $par, $pos, $legenda)
     </figure>
 <?php };
 ?>
-<?php if ($ad === 1): ?>
 <section class="antes-e-depois antes-e-depois--p1 bg-white">
   <div class="wrap section-y antes-e-depois__grade">
     <div class="antes-e-depois__intro m-centro">
@@ -88,43 +83,3 @@ $figura = function (bool $legenda_dentro = false) use ($t, $par, $pos, $legenda)
     </div>
   </div>
 </section>
-<?php elseif ($ad === 2): ?>
-<section class="antes-e-depois antes-e-depois--p2 bg-white">
-  <div class="wrap section-y">
-    <div class="antes-e-depois__topo">
-      <div class="antes-e-depois__intro m-centro"><?php $cabeca(); ?></div>
-      <p class="antes-e-depois__p"><?= e($t['texto']) ?></p>
-    </div>
-    <div class="antes-e-depois__corpo">
-      <?php $figura(true); ?>
-      <div class="antes-e-depois__lado">
-        <?php $lista(); $nota(); $botao(); ?>
-      </div>
-    </div>
-  </div>
-</section>
-<?php else: ?>
-<section class="antes-e-depois bg-white">
-  <div class="wrap section-y antes-e-depois__grade">
-    <div class="antes-e-depois__intro m-centro">
-      <?php $cabeca(); ?>
-      <p class="antes-e-depois__p"><?= e($t['texto']) ?></p>
-      <?php $lista(); ?>
-    </div>
-
-    <?php $figura(); ?>
-
-    <?php if ($objecao || $cta): ?>
-      <div class="antes-e-depois__fecho m-centro">
-        <?php if ($objecao): ?>
-          <div class="antes-e-depois__objecao">
-            <p class="antes-e-depois__pergunta"><?= e($objecao['pergunta']) ?></p>
-            <p><?= e($objecao['resposta']) ?></p>
-          </div>
-        <?php endif; ?>
-        <?php $botao(); ?>
-      </div>
-    <?php endif; ?>
-  </div>
-</section>
-<?php endif; ?>

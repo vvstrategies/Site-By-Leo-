@@ -215,3 +215,41 @@ function schema_negocio(): array
         'sameAs' => array_values(array_filter([SITE['instagram'], SITE['facebook']])) ?: null,
     ], static fn ($v) => $v !== null);
 }
+
+/** Arquivo onde a página /ajustes/cards salva os ajustes dos cartões do "Why BY LEO". */
+const POR_QUE_AJUSTES_JSON = APP . '/data/por-que-ajustes.json';
+
+/**
+ * Valores finais dos cartões do "Why BY LEO": padrão de app/data/por-que-ajustes.php + o que estiver salvo no .json,
+ * só com chaves conhecidas e dentro dos limites. Retorna [índice do cartão => [chave => número]].
+ */
+function por_que_ajustes(?array $salvos = null): array
+{
+    $cfg = data('por-que-ajustes');
+    if ($salvos === null) {
+        $json = is_file(POR_QUE_AJUSTES_JSON) ? json_decode((string) file_get_contents(POR_QUE_AJUSTES_JSON), true) : null;
+        $salvos = is_array($json) ? $json : [];
+    }
+    $out = [];
+    foreach ($cfg['padrao'] as $i => $padrao) {
+        $vals = $padrao;
+        foreach (($salvos[$i] ?? []) as $k => $v) {
+            if (!isset($padrao[$k], $cfg['campos'][$k]) || !is_numeric($v)) { continue; }
+            [, , $min, $max] = $cfg['campos'][$k];
+            $vals[$k] = max($min, min($max, (float) $v));
+        }
+        $out[$i] = $vals;
+    }
+    return $out;
+}
+
+/** Variáveis CSS inline de um cartão do "Why BY LEO" (ex.: "--img-l:54%;--img-w:46%;..."). */
+function por_que_estilo(int $i): string
+{
+    $campos = data('por-que-ajustes')['campos'];
+    $css = '';
+    foreach (por_que_ajustes()[$i] ?? [] as $k => $v) {
+        $css .= '--' . $k . ':' . rtrim(rtrim(number_format((float) $v, 2, '.', ''), '0'), '.') . $campos[$k][5] . ';';
+    }
+    return $css;
+}
