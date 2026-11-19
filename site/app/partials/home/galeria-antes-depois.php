@@ -70,7 +70,7 @@ $legenda = function (array $p): string {
                     <span class="par-card__rotulo par-card__rotulo--depois"><?= e($rot['depois']) ?></span>
                   </div>
                 </div>
-                <figcaption class="par-card__legenda"><span class="par-card__num"><?= str_pad((string) $num, 2, '0', STR_PAD_LEFT) ?></span><span><?= e($legenda($p)) ?><?= $gerado($p) ? '<sup class="par-card__ast" aria-hidden="true">*</sup>' : '' ?></span></figcaption>
+                <figcaption class="par-card__legenda"><span class="par-card__num"><?= str_pad((string) $num, 2, '0', STR_PAD_LEFT) ?></span><span><?= e($legenda($p)) ?></span></figcaption>
               </figure>
             <?php endforeach; ?>
           </div>
@@ -80,7 +80,7 @@ $legenda = function (array $p): string {
   </div>
 
   <?php if (!empty($t['cta'])): ?>
-    <div class="wrap pt-10 text-center md:pt-12" data-reveal><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?></div>
+    <div class="wrap pb-[72px] pt-10 text-center md:pb-[100px] md:pt-12" data-reveal><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?></div>
   <?php endif; ?>
   <?php if ($nota !== ''): ?>
     <p class="wrap pt-6 text-center text-[13px] leading-5 text-ink/65 pb-8 md:pb-12"><?= e($nota) ?></p>

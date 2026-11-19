@@ -350,8 +350,8 @@ return [
         'texto' => 'Traffic lanes, a spotted recliner, a microfiber sofa, an area rug and a mattress, before and after. Text Leo a photo of yours and he will tell you honestly what to expect before you book.',
         'rotulos' => ['antes' => 'Before', 'depois' => 'After'],
         'cta' => ['texto' => 'Send Leo a Photo of Yours', 'sms' => true, 'mensagem' => "Hi Leo! I saw the gallery on your website. Here's a photo of mine, can you tell me what to expect?"],
-        // 'nota': só com mídia real (vazio). 'nota_banco': aparece sozinha quando a galeria tem par gerado (origem gerada-ia; legenda com *).
+        // Sem nota de imagem gerada (pedido do João 19/11/2026): 'nota' e 'nota_banco' vazios.
         'nota' => '',
-        'nota_banco' => '* Illustrative examples created for this website, not photos from BY LEO jobs.',
+        'nota_banco' => '',
     ],
 ];

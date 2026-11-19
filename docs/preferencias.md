@@ -40,7 +40,7 @@ Olha o print final e reage ao que "está jogado", "tem buraco", "ficou azul dema
 ## Ajustes pós-entrega (19/11/2026) — regras novas
 - **Kicker nunca em pílula:** sempre filete dourado curto + caixa-alta dourada.
 - **Nada de "real jobs", "real customers", "real reviews", "nothing staged":** soa suspeito. Prova vem da própria mídia, sem anunciar que é real.
-- **Sem legenda "imagem ilustrativa" nos cards de serviço** (pedido explícito). Na galeria de antes/depois com pares gerados fica só um asterisco + nota de rodapé discreta.
+- **Sem nenhum aviso de "imagem ilustrativa/gerada"** no site (nem legenda, nem asterisco, nem nota de rodapé): decisão do João em 19/11/2026. Imagem gerada continua sem pessoas, com cara de foto de celular e alt neutro.
 - **Seções escuras com vida:** fundo preto com orbe/gradiente dourado se movendo devagar (referência mhmoraesoficial.com.br). Título dourado, texto branco.
 - **Blocos imagem/texto no estilo Riveliny:** foto ocupando meia tela, encostada na borda, sem raio nem sombra; lados alternados; pode haver uma metade preta.
 - **Cards com foto que se funde no escuro** (título + texto + 2 tags, sem CTA dentro). Card do Leo com balão de SMS animado (estilo do balão da contato da Riveliny).

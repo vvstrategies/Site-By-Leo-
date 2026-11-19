@@ -9,7 +9,7 @@ O site da **BY LEO** (limpeza de carpete e estofado, Greater Orlando/FL, EUA; an
 - Site em **inglês americano**. Contato **só por SMS e ligação** (+1 407 473 8876), **nunca WhatsApp**.
 - Cores: preto `#000` + dourado `#C9AA5C` (texto dourado sobre fundo claro: `#7D6119`), branco/off-white `#FAF9F6` predominante. Fontes: Playfair Display + Montserrat. Seções escuras usam `.secao-preta` (`components.css`).
 - **Só fatos confirmados** em `cliente/FICHA.md`. Não publicar sem fonte: preço, garantia, seguro/licença/IICRC, anos de experiência, nota do Google, "family-owned".
-- Fotos **proibidas**: F01, F05, F08, F11, F13, F18, F19, F20. Imagem gerada nunca aparece como trabalho do cliente (vai só uma nota discreta). Imagens novas só via Codex: `codex exec --sandbox workspace-write --enable image_generation "..."`.
+- Fotos **proibidas**: F01, F05, F08, F11, F13, F18, F19, F20. Imagem gerada: alt neutro e SEM aviso/nota no site (decisão do João, 19/11/2026). Imagens novas só via Codex: `codex exec --sandbox workspace-write --enable image_generation "..."`.
 - Mobile primeiro (360/390/430), sem rolagem lateral, toque ≥ 44px, sem vazios nem mídia vertical cortada.
 - Nada da Riveliny nem do cliente anterior (PJ Higienização) no site.
 - Gostos do João: `docs/preferencias.md` (leia se o ajuste for visual).
