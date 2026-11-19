@@ -8,9 +8,13 @@
 // o menu é sempre uma pílula escura de vidro (texto claro, logo dourada), mesmo sobre fundo branco
 $headerTema = $headerTema ?? 'claro';
 // logo dourado sobre fundo escuro ("branca" = variante de fundo escuro) e preto sobre fundo claro ("cor"), conforme o manual
+// desktop (≥ 1024px): logo QUADRADA (pedido do João 19/11); celular/tablet: horizontal
 $logo = static function (string $variante): string {
-    $arq = $variante === 'branca' ? 'by-leo-horizontal' : 'by-leo-horizontal-preto';
-    return '<span class="site-header__logo-' . $variante . '"><img src="' . e(asset("assets/img/marca/$arq.svg")) . '" alt="BY LEO, Carpet &amp; Upholstery Care" width="146" height="40"></span>';
+    $suf = $variante === 'branca' ? '' : '-preto';
+    return '<span class="site-header__logo-' . $variante . '"><picture>'
+        . '<source media="(min-width: 64rem)" srcset="' . e(asset("assets/img/marca/by-leo-quadrada$suf.svg")) . '" width="996" height="742">'
+        . '<img src="' . e(asset("assets/img/marca/by-leo-horizontal$suf.svg")) . '" alt="BY LEO, Carpet &amp; Upholstery Care" width="146" height="40">'
+        . '</picture></span>';
 };
 ?>
 <header class="site-header" data-header data-header-tema="<?= $headerTema ?>">
@@ -30,6 +34,7 @@ $logo = static function (string $variante): string {
     <div class="site-header__side justify-end">
       <a class="nav-cta" aria-label="<?= e(SITE['cta_sms']) ?>" href="<?= e(sms(SITE['mensagem_sms'])) ?>">
         <span class="nav-cta__label-long"><?= e(SITE['cta_sms']) ?></span>
+        <span class="nav-cta__label-curto" aria-hidden="true">Text Leo</span>
         <?= icon('sms') ?>
       </a>
       <button class="menu-toggle" type="button" aria-controls="menu-mobile" aria-expanded="false" aria-label="Open menu" data-menu-toggle>

@@ -147,3 +147,18 @@ html.a11y-ampliado .home-hero__texto { max-width: 660px; }
     mask-image: linear-gradient(to bottom, transparent 0, transparent 64px, #000 26%, #000 48%, transparent 84%);
   }
 }
+
+/* Celular/tablet (pedido do João 19/11): o hero ocupa SEMPRE a tela toda (lvh = tela com a barra do navegador recolhida),
+   então a faixa rolante logo abaixo só aparece depois do 1º scroll, em qualquer altura de aparelho. A sobra de altura vai
+   para o carrossel de fotos (flex: 1), que cresce e empurra o texto para baixo. */
+@media (width < 64rem) {
+  .home-hero { min-height: 100vh; min-height: 100lvh; }
+  .home-hero > .wrap { min-height: 0; flex: none; }
+  .home-hero__grid { flex: 1 1 0; height: auto; min-height: min(44svh, 400px); }
+}
+@media (width >= 40rem) and (width < 64rem) { .home-hero__grid { min-height: min(50svh, 520px); } }
+/* celular: os 2 botões na mesma linha, com rótulos curtos (Text Leo / Call Leo) */
+@media (width < 40rem) {
+  .home-hero__botoes { flex-wrap: nowrap; gap: 10px; }
+  .home-hero__botoes .btn { flex: 1 1 0; min-width: 0; padding-inline: 12px; }
+}

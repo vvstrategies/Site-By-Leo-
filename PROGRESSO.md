@@ -64,6 +64,7 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 - 19/11/2026 · Escolhas do João: favicon opção 1, faixa B, antes/depois protótipo 1, cards horizontais (variáveis CSS + ferramenta local /ajustes/cards que salva app/data/por-que-ajustes.json); About com as fitas de avaliações da home (componente partials/avaliacoes-fitas.php).
 - 19/11/2026 · Why BY LEO: lados alternados (foto à esquerda nos cartões 1 e 3), borda da foto suavizada, balão de SMS em vidro líquido saindo parcialmente do cartão com ponta à direita; valores finais salvos pelo João em site/app/data/por-que-ajustes.json.
 -
+- 19/11/2026 lote 2: serviços 2×2 no celular com seta de clique; Why BY LEO com CTA no fim (botões na mesma linha), cartões horizontais e de mesma altura no celular, balão menor; logo quadrada no header desktop; hero mobile ocupa a tela toda (faixa só depois do scroll), carrossel maior e botões Text Leo/Call Leo numa linha; header mobile estilo qoves (barra cheia → pílula no 1º scroll, CTA "Text Leo" em pílula).
 
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)
 -

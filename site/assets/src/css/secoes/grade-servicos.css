@@ -4,8 +4,8 @@
 
 .grade-servicos__grade {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   padding: 0;
   list-style: none;
 }
@@ -27,7 +27,7 @@
   text-decoration: none;
   transition: transform 0.5s var(--ease-out-expo), box-shadow 0.5s var(--ease-out-expo);
 }
-@media (max-width: 639px) { .grade-servicos__card { aspect-ratio: 4 / 5; } }
+
 @media (min-width: 640px) { .grade-servicos__card { aspect-ratio: 1 / 1; } }
 .grade-servicos__grade > li { min-width: 0; }
 
@@ -86,4 +86,27 @@
 @media (prefers-reduced-motion: reduce) {
   .grade-servicos__card, .grade-servicos__midia, .grade-servicos__seta { transition: none; }
   .grade-servicos__card:hover, .grade-servicos__card:hover .grade-servicos__midia { transform: none; }
+}
+
+/* celular: 2 por linha (estilo Herbo), cartão quase quadrado com título + frase curta; o link "See how" some (o cartão inteiro é o link) */
+@media (max-width: 639px) {
+  .grade-servicos__card { aspect-ratio: auto; min-height: 0; height: clamp(200px, 58vw, 250px); border-radius: 18px; }
+  .grade-servicos__corpo { gap: 4px; padding: 14px 12px 14px; }
+  .grade-servicos__titulo { font-size: 16px; line-height: 1.2; }
+  .grade-servicos__frase { font-size: 12.5px; line-height: 1.38; }
+  .grade-servicos__link { display: none; }
+  .grade-servicos__card::before { background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 0.88) 70%, var(--color-navy) 100%); }
+}
+
+/* celular: bolinha de vidro com seta no canto, para mostrar que o cartão abre a página do serviço (pedido do João 19/11) */
+.grade-servicos__abrir { display: none; }
+@media (max-width: 639px) {
+  .grade-servicos__abrir {
+    position: absolute; top: 10px; right: 10px; z-index: 1;
+    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+    color: #111; background: rgb(201 170 92 / 0.92);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.35);
+  }
+  .grade-servicos__abrir svg { width: 16px; height: 16px; }
+  .grade-servicos__card:active .grade-servicos__abrir { transform: scale(0.92); }
 }

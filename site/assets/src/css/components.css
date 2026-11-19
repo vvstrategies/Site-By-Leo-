@@ -610,3 +610,10 @@ label.cookie__opcao { cursor: pointer; }
 .secao-preta :where(h2 strong, h2 em, h3 strong) { color: var(--color-gold); }
 
 /* Nota discreta de rodapé de seção quando há imagem gerada (nunca selo sobre a foto) */
+
+/* Botão com rótulo curto no celular (btn(..., ['curto' => '...'])): < 640px mostra o curto */
+.btn__label--curto { display: none; }
+@media (width < 40rem) {
+  .btn__label--longo { display: none; }
+  .btn__label--curto { display: inline; }
+}

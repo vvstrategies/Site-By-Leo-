@@ -97,7 +97,7 @@ html .menu-toggle::before, html .nav-cta::before { content: ""; position: absolu
   html .nav-cta { width: 40px; padding: 0; justify-content: center; }
   html .nav-cta__label-long { display: none; }
   html .site-header__side { width: auto; }
-  html .site-header__logo, html .site-header__logo img { height: 34px; }
+  html .site-header__logo, html .site-header__logo img { height: 44px; } /* logo quadrada: 34px ficava ilegível */
   html .site-header { padding-inline: 16px; }
   html .site-header__bar { padding: 8px; }
 }
@@ -120,3 +120,33 @@ html .site-header__glass,
 html .site-header__glass > span { border-radius: 12px; }
 html .nav-cta, html .menu-toggle { border-radius: 6px; }
 .btn, .btn::before { border-radius: 6px; }
+
+/* ---------- Celular/tablet (< 1024px), como a qoves.com no celular (pedido do João 19/11) ----------
+   TOPO: barra de largura total, sem vidro, colada no topo; logo alinhada à margem do conteúdo (20px); CTA em pílula com
+   texto ("Text Leo") e hambúrguer só com os traços, sem fundo.
+   1º scroll: a barra se RETRAI das bordas para dentro (sobe 10px de margem nos lados e no topo, cantos arredondam,
+   altura e respiro diminuem) e o vidro escuro aparece, tudo na mesma transição fluida. */
+@media (width < 64rem) {
+  html .site-header {
+    inset: 0 0 auto 0; padding-inline: 0;
+    transition: top var(--hdr-dur) var(--hdr-ease), padding var(--hdr-dur) var(--hdr-ease);
+  }
+  html .site-header__bar {
+    height: 68px; padding: 12px 14px 12px 20px; border-radius: 0;
+    transition: height var(--hdr-dur) var(--hdr-ease), padding var(--hdr-dur) var(--hdr-ease),
+      border-radius var(--hdr-dur) var(--hdr-ease), box-shadow var(--hdr-dur) var(--hdr-ease);
+  }
+  html .site-header__glass, html .site-header__glass > span { border-radius: inherit; }
+  html.is-scrolled .site-header, html.menu-open .site-header { inset: 10px 0 auto 0; padding-inline: 10px; }
+  html.is-scrolled .site-header__bar, html.menu-open .site-header__bar { height: 60px; padding: 8px 6px 8px 14px; border-radius: 12px; }
+
+  /* CTA em pílula com texto curto */
+  html .nav-cta { width: auto; height: 44px; padding: 0 16px; gap: 8px; font-size: 14px; }
+  html .nav-cta svg { width: 16px; height: 16px; }
+  .nav-cta__label-curto { display: inline; }
+  /* hambúrguer só com os traços */
+  html .menu-toggle,
+  html:not(.is-scrolled):not(.menu-open) .site-header[data-header-tema="escuro"] .menu-toggle { background: transparent; margin-left: 2px; }
+  html .menu-toggle span { width: 20px; }
+}
+@media (width >= 64rem) { .nav-cta__label-curto { display: none; } }

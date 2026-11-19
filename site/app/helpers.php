@@ -103,6 +103,10 @@ function btn(string $texto, string $href, array $o = []): string
         $attrs .= ' ' . $k . '="' . e((string) $v) . '"';
     }
     $ico = !empty($o['icone']) ? icon((string) $o['icone'], 'btn__icon') : '';
+    // $o['curto']: rótulo alternativo para celular (< 640px); o longo some lá (CSS .btn__label--longo/--curto)
+    if (!empty($o['curto'])) {
+        return '<a' . $attrs . '><span class="btn__label btn__label--longo">' . e($texto) . '</span><span class="btn__label btn__label--curto">' . e((string) $o['curto']) . '</span>' . $ico . '</a>';
+    }
     return '<a' . $attrs . '><span class="btn__label">' . e($texto) . '</span>' . $ico . '</a>';
 }
 

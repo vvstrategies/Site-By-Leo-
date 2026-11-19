@@ -25,7 +25,7 @@ $semExt = static fn (string $p): string => preg_replace('/\.webp$/', '', ltrim($
       <h1 class="t-h1 home-hero__h1" data-hero-item data-split="lines"><?= $h1 ?></h1>
       <p class="home-hero__sub mt-6 max-w-[460px] max-lg:mx-auto" data-hero-item><?= e($t['subtitulo'] ?? '') ?></p>
       <?php $bt = $t['botao'] ?? []; ?>
-      <div class="mt-8 flex flex-wrap items-center gap-3 max-lg:justify-center" data-hero-item><?= btn_sms($bt['texto'] ?? SITE['cta_sms'], ['msg' => $bt['mensagem'] ?? SITE['mensagem_sms']]) ?><?= btn_tel('', ['tipo' => 'secundario']) ?></div>
+      <div class="home-hero__botoes mt-8 flex flex-wrap items-center gap-3 max-lg:justify-center" data-hero-item><?= btn_sms($bt['texto'] ?? SITE['cta_sms'], ['msg' => $bt['mensagem'] ?? SITE['mensagem_sms'], 'curto' => $bt['curto'] ?? 'Text Leo']) ?><?= btn_tel('', ['tipo' => 'secundario', 'curto' => 'Call Leo']) ?></div>
       <?php if (!empty($t['apoio'])): ?><p class="home-hero__apoio mt-4 max-w-[420px] max-lg:mx-auto" data-hero-item><?= e($t['apoio']) ?></p><?php endif; ?>
       <?php if (!empty($t['selo'])): ?><p class="home-hero__selo mt-6 max-lg:justify-center" data-hero-item><?= e($t['selo']) ?></p><?php endif; ?>
     </div>
