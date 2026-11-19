@@ -70,13 +70,13 @@
 /* legendas com a mesma altura (1 ou 2 linhas) para as fileiras ficarem alinhadas no celular */
 @media (max-width: 767px) { .par-card__legenda { min-height: 40px; } }
 
-/* B6: com só 4 pares, a fita repetia o mesmo par lado a lado no desktop. De 1024 em diante: grade estática
-   (2 fileiras de 2 pares, sem animação nem cópias); a fita continua só no mobile/tablet. */
+/* asterisco dos pares gerados (explicado na nota de rodapé da seção; nunca selo sobre a foto) */
+.par-card__ast { margin-left: 1px; color: var(--color-ink); opacity: 0.6; font-size: 12px; font-weight: 600; top: -0.35em; }
+
+/* Ajuste 19/11: com 8 pares (4 por fita) a fita volta a rodar também no desktop (a volta passa de 1.800px,
+   então nenhum par aparece repetido na tela de 1440). Antes, com 4 pares, era grade estática. */
 @media (min-width: 1024px) {
-  .galeria-antes-depois__fitas .fita { overflow: visible; }
-  .galeria-antes-depois__fitas .fita__pista { width: 100%; justify-content: center; animation: none !important; transform: none !important; }
-  .galeria-antes-depois__fitas .fita__trilho { padding-right: 0; gap: 28px; }
-  .galeria-antes-depois__fitas .fita__trilho[aria-hidden="true"] { display: none; }
+  .galeria-antes-depois__fitas { --fita-gap: 28px; }
   .galeria-antes-depois__fitas .par-card { flex-basis: 440px; }
   .galeria-antes-depois__fitas .par-card__diptico { height: 280px; }
 }

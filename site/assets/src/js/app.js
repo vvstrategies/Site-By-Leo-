@@ -32,6 +32,9 @@ import { init as initComparador } from './modulos/comparador.js';
 import { init as initFitas } from './modulos/fitas.js';
 import { init as initVideoPreguicoso } from './modulos/video-preguicoso.js';
 import { init as initFaq } from './modulos/faq.js';
+import { init as initFlexCards } from './modulos/flex-cards.js';
+import { init as initBalaoSms } from './modulos/balao-sms.js';
+import { init as initOrbe } from './modulos/orbe.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -834,7 +837,10 @@ function boot() {
   initComparador({ reduced });
   initFitas({ reduced });
   initFaq();
+  initFlexCards();
   initVideoPreguicoso({ reduced });
+  initBalaoSms({ reduced });
+  initOrbe({ reduced });
   if (reduced) {
     html.classList.remove('anim');
     window.__blReady = true;

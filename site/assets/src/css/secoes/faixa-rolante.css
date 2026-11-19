@@ -31,3 +31,26 @@
   .faixa-rolante .marquee__group { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: 8px; }
   .faixa-rolante__item::after { margin-inline: 16px; }
 }
+
+/* PROTÓTIPO (ajustes 19/11): versões escuras alternáveis por ?faixa=a|b (mesma família da .secao-preta / hero escuro).
+   a = preto com brilho BRANCO levíssimo, letras douradas · b = preto com brilho DOURADO levíssimo, letras brancas.
+   Pontos separadores dourados nas duas. */
+.faixa-rolante--escura { position: relative; isolation: isolate; background-color: #000; }
+.faixa-rolante--escura::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: .06; mix-blend-mode: soft-light; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+.faixa-rolante--escura .marquee { border-color: rgba(201, 170, 92, .22); }
+.faixa-rolante--escura .faixa-rolante__item::after { background: var(--color-gold); }
+.faixa-rolante--a {
+  background-image:
+    radial-gradient(42% 160% at 50% 0%, rgba(255,255,255,.085) 0%, rgba(255,255,255,.05) 30%, rgba(255,255,255,.02) 58%, rgba(255,255,255,0) 82%),
+    linear-gradient(180deg, #0a0a0a 0%, #000 100%);
+}
+.faixa-rolante--a .faixa-rolante__item { color: var(--color-gold); }
+.faixa-rolante--b {
+  background-image:
+    radial-gradient(42% 160% at 50% 0%, rgba(201,170,92,.16) 0%, rgba(201,170,92,.10) 30%, rgba(201,170,92,.04) 58%, rgba(201,170,92,0) 82%),
+    linear-gradient(180deg, #0b0906 0%, #000 100%);
+}
+.faixa-rolante--b .faixa-rolante__item { color: #fff; }

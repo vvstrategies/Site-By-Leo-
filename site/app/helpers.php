@@ -164,12 +164,6 @@ function midia_gerada(array $ids): bool
     return false;
 }
 
-/** Nota discreta de rodapé de seção quando ela usa imagem gerada (nunca selo sobre a foto). */
-function nota_gerada(array $ids): string
-{
-    return midia_gerada($ids) ? '<p class="nota-gerada">Mattress image is an illustration, not a BY LEO job.</p>' : '';
-}
-
 /** Inclui um partial de seção da home: app/partials/home/<nome>.php */
 function secao(string $nome, array $vars = []): void
 {

@@ -71,7 +71,6 @@ require APP . '/partials/layout-start.php';
         </li>
         <?php endforeach; ?>
       </ul>
-      <?= nota_gerada(array_map(fn ($sv) => ($sv['card']['midia'] ?? ''), $servicos)) ?>
     </div>
   </section>
 

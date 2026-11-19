@@ -20,7 +20,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
     <header class="rg-cabeca rg-cabeca--centro" data-reveal>
       <span class="rg-filete" aria-hidden="true"></span>
       <h2 id="rg-avaliacoes" class="t-h2 text-navy">What <strong class="font-bold text-azul">neighbors</strong> say</h2>
-      <p><?= e($r['avaliacoes_intro'] ?? ('Real Google reviews from BY LEO customers. Here are three:')) ?></p>
+      <p><?= e($r['avaliacoes_intro'] ?? ('Google reviews from BY LEO customers. Here are three:')) ?></p>
     </header>
     <div class="rg-avaliacoes" data-stagger="0.08">
       <?php foreach ($escolhidas as $n => $a): $longo = mb_strlen($a['texto']) > 230; ?>

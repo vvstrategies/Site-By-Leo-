@@ -3,40 +3,74 @@
  * Seção: Por que o BY LEO.
  * Fundo: .secao-preta (components.css; gradiente preto nítido, sem imagem). É a ÚNICA faixa preta do grupo de seções.
  * Textos: textos-home.php['por-que'] (chave mantida). CSS: assets/src/css/secoes/por-que.css.
+ * Cartões com imagem que se funde num degradê escuro com título, texto e 2 tags. Cartão 1 = retrato real do Leo (F22)
+ * com balão de SMS animado (estilo do balão da página de contato da Riveliny); 2 e 3 = imagens geradas (F25, F26), alt neutro.
+ * Duas versões (teste com o João): /?cards=retangular (padrão: empilhados à direita) e /?cards=quadrado (3 em linha).
  */
 $t = data('textos-home')['por-que'];
+$modo = (($_GET['cards'] ?? '') === 'quadrado') ? 'quadrado' : 'retangular';
 $destaque = $t['destaque'] ?? '';
 $titulo = e($t['titulo']);
 if ($destaque !== '' && str_contains($t['titulo'], $destaque)) {
-    $titulo = str_replace(e($destaque), '<strong class="font-bold">' . e($destaque) . '</strong><br class="max-lg:hidden">', $titulo);
+    $titulo = str_replace(e($destaque), '<strong class="font-bold">' . e($destaque) . '</strong><br>', $titulo);
 }
-$svg = static fn (string $d): string => '<svg class="por-que__ico size-[48px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $d . '</svg>';
-$icones = [
-    $svg('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.6-3.8 3.6-6 7.5-6s6.9 2.2 7.5 6"/>'), // dono / pessoa
-    $svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),                                                                              // pontual
-    $svg('<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7a1 1 0 0 1 .7.3l7.6 7.6a1 1 0 0 1 0 1.4l-7.4 7.4a1 1 0 0 1-1.4 0l-7.6-7.6a1 1 0 0 1-.3-.7z"/><circle cx="8.2" cy="8.2" r="1.2"/>'),                  // preço claro
-];
-?>
-<section class="por-que secao-preta" aria-labelledby="por-que-titulo">
-  <div class="wrap grid items-center gap-12 py-[72px] lg:grid-cols-[1fr_620px] lg:gap-16 lg:py-[110px]">
-    <div class="m-centro max-w-[620px]">
-      <img src="<?= asset('assets/img/icons/line-red.svg') ?>" alt="" aria-hidden="true" width="169" height="5" class="mb-6 h-[5px] w-[169px] max-lg:mx-auto">
-      <?php if (!empty($t['kicker'])): ?><p class="t-eyebrow kicker"><?= e($t['kicker']) ?></p><?php endif; ?>
-      <h2 id="por-que-titulo" class="t-h2 <?= !empty($t['kicker']) ? 'mt-3' : '' ?>" data-reveal="lines"><?= $titulo ?></h2>
-      <p class="mt-6 max-w-[580px]" data-reveal><?= e($t['texto']) ?></p>
-      <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap lg:items-start" data-reveal>
-        <?php $cta = $t['cta'] ?? null; if ($cta): ?><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?><?php endif; ?>
-        <?= btn($t['botao']['texto'], $t['botao']['href'], ['tipo' => 'secundario']) ?>
+$semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
+$sizes = $modo === 'quadrado' ? '(min-width: 1024px) 400px, (min-width: 640px) 520px, 92vw' : '(min-width: 1024px) 580px, 92vw';
+// Bloco de abertura (filete, kicker, título, texto, botões). No modo quadrado vira cabeçalho em 2 colunas.
+$intro = static function () use ($t, $titulo, $modo): void { ?>
+      <div class="por-que__titulo m-centro <?= $modo === 'quadrado' ? 'max-w-[620px] lg:max-w-none' : 'max-w-[620px]' ?>">
+        <img src="<?= asset('assets/img/icons/line-red.svg') ?>" alt="" aria-hidden="true" width="169" height="5" class="mb-6 h-[5px] w-[169px] max-lg:mx-auto">
+        <?php if (!empty($t['kicker'])): ?><p class="t-eyebrow kicker"><?= e($t['kicker']) ?></p><?php endif; ?>
+        <h2 id="por-que-titulo" class="t-h2 <?= !empty($t['kicker']) ? 'mt-3' : '' ?>" data-reveal="lines"><?= $titulo ?></h2>
       </div>
+      <div class="por-que__texto m-centro max-w-[620px]">
+        <p class="<?= $modo === 'quadrado' ? 'mt-6 lg:mt-0' : 'mt-6' ?> max-w-[580px] max-lg:mx-auto" data-reveal><?= e($t['texto']) ?></p>
+        <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start" data-reveal>
+          <?php $cta = $t['cta'] ?? null; if ($cta): ?><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?><?php endif; ?>
+          <?= btn($t['botao']['texto'], $t['botao']['href'], ['tipo' => 'secundario']) ?>
+        </div>
+      </div>
+<?php };
+?>
+<section class="por-que por-que--<?= $modo ?> secao-preta" aria-labelledby="por-que-titulo">
+  <div class="wrap por-que__grade py-[72px] lg:py-[110px]">
+    <div class="por-que__intro">
+      <?php $intro(); ?>
     </div>
-    <ul class="flex flex-col gap-4" data-stagger="0.12">
-      <?php foreach ($t['cartoes'] as $i => $c): ?>
-        <li class="por-que__cartao rounded-card px-6 py-7 md:px-10">
-          <?= $icones[$i] ?? '' ?>
-          <h3 class="t-h3 mt-4"><?= e($c['titulo']) ?></h3>
-          <p class="mt-2 max-w-[520px]"><?= e($c['texto']) ?></p>
+    <ul class="por-que__cartoes" data-stagger="0.12">
+      <?php foreach ($t['cartoes'] as $c): $m = !empty($c['midia']) ? midia($c['midia']) : null; ?>
+        <li class="por-que__cartao<?= !empty($c['sms']) ? ' por-que__cartao--leo' : '' ?>">
+          <?php if ($m): ?><?= img($semExt($m), $m['alt'], 'por-que__img', ['sizes' => $sizes, 'attrs' => ['style' => !empty($m['pos']) ? 'object-position:' . $m['pos'] : null]]) ?><?php endif; ?>
+          <span class="por-que__veu" aria-hidden="true"></span>
+          <?php if (!empty($c['sms'])): ?>
+            <div class="pq-sms" data-pq-sms aria-hidden="true">
+              <span class="pq-sms__bolha pq-sms__digitando"><i></i><i></i><i></i></span>
+              <span class="pq-sms__bolha pq-sms__msg"><b><?= e($c['sms']['de']) ?></b><?= e($c['sms']['msg']) ?></span>
+            </div>
+          <?php endif; ?>
+          <div class="por-que__corpo">
+            <h3 class="por-que__h3"><?= e($c['titulo']) ?></h3>
+            <p class="por-que__p"><?= e($c['texto']) ?></p>
+            <?php if (!empty($c['tags'])): ?>
+              <ul class="por-que__tags" aria-label="Highlights">
+                <?php foreach ($c['tags'] as $tag): ?><li><?= e($tag) ?></li><?php endforeach; ?>
+              </ul>
+            <?php endif; ?>
+          </div>
         </li>
       <?php endforeach; ?>
     </ul>
   </div>
 </section>
+<script>
+/* Balão de SMS do cartão do Leo: anima (digitando… → mensagem) ao entrar na tela. Sem JS ou com movimento reduzido: mensagem já visível. */
+(() => {
+  const el = document.querySelector('[data-pq-sms]');
+  if (!el || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  el.classList.add('pq-sms--anim');
+  const io = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); setTimeout(() => el.classList.add('is-on'), 350); }
+  }, { threshold: 0.9, rootMargin: '0px 0px -12% 0px' });
+  io.observe(el);
+})();
+</script>

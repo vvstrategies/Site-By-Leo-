@@ -190,6 +190,7 @@
 @import "./secoes/chamada-final.css";
 @import "./secoes/galeria-antes-depois.css";
 @import "./secoes/rodape.css";
+@import "./secoes/balao-sms.css";
 
 /* Páginas */
 @import "./pages/paginas.css";

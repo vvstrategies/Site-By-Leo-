@@ -28,16 +28,15 @@ $cores = array_map('avaliacao_cores', $fitas);
 $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
 ?>
 <section class="avaliacoes relative overflow-hidden bg-azul-50" id="reviews" aria-labelledby="avaliacoes-titulo" data-light>
-  <div class="wrap section-y !pb-0 text-center">
+  <div class="wrap pt-14 text-center md:pt-20">
     <div class="mx-auto flex max-w-[640px] flex-col items-center">
       <span class="mb-4 block h-[3px] w-10 rounded-full bg-vermelho" aria-hidden="true"></span>
       <p class="t-eyebrow text-azul" data-reveal><?= e($t['kicker']) ?></p>
       <h2 id="avaliacoes-titulo" class="t-h2 mt-4 text-ink" data-reveal="lines"><?= $titulo ?></h2>
-      <p class="mt-5 max-w-[520px] text-ink/72" data-reveal><?= e($t['texto']) ?></p>
     </div>
   </div>
 
-  <div class="avaliacoes__fitas mt-10 flex flex-col gap-3 md:mt-14 md:gap-4" data-reveal="fade">
+  <div class="avaliacoes__fitas mt-8 flex flex-col gap-3 md:mt-10 md:gap-4" data-reveal="fade">
     <?php foreach ($fitas as $n => $itens): ?>
       <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 32 : 36 ?>" tabindex="0" role="group" aria-label="Customer reviews on Google, row <?= $n + 1 ?>">
         <div class="fita__pista">
@@ -61,7 +60,7 @@ $estrela = '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" 
     <?php endforeach; ?>
   </div>
 
-  <div class="wrap pb-[72px] pt-10 text-center md:pb-[100px]" data-reveal>
+  <div class="wrap pb-14 pt-8 text-center md:pb-20" data-reveal>
     <div class="flex flex-col items-center justify-center gap-3 sm:flex-row">
       <?php if (!empty($t['cta'])): ?><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? SITE['mensagem_sms']]) ?><?php endif; ?>
       <?= btn($t['botao']['texto'], $t['botao']['href'], ['external' => true, 'tipo' => 'primario', 'class' => '!bg-transparent !text-azul border border-azul hover:!bg-azul-50']) ?>

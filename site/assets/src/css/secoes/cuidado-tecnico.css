@@ -1,24 +1,65 @@
-/* Seção: Cuidado técnico em cada etapa (dono: B1). 3 pilares: branco, off-white e dourado claro (sem faixa escura: a preta do grupo é a por-que). */
-.cuidado-tecnico__grade { display: grid; gap: 32px; padding-block: 56px; align-items: center; justify-items: center; }
-.cuidado-tecnico__foto { aspect-ratio: 4 / 5; width: 100%; max-width: 400px; border-radius: var(--radius-card, 24px); }
-.cuidado-tecnico__texto { display: flex; align-items: center; width: 100%; justify-content: center; }
-.cuidado-tecnico__pilar--claro { background: #fff; }
-.cuidado-tecnico__pilar--suave { background: var(--color-azul-50); }
-.cuidado-tecnico__pilar--azul { background: var(--color-gold-100); }
-.cuidado-tecnico__pilar--claro .cuidado-tecnico__p,
-.cuidado-tecnico__pilar--suave .cuidado-tecnico__p { color: rgb(42 38 36 / 0.78); }
+/* Seção: Cuidado técnico em cada etapa (dono: B1). Abertura preta com orbe dourada; 3 pilares Riveliny: branco, preto e dourado claro. */
+/* Pilares como a Riveliny (home.php:83-100): linha de largura total, foto sangrando na metade
+   (sem raio/margem/sombra, parallax 0.12 com folga de 8% em cima e embaixo) + metade de texto centrada. */
+.cuidado-tecnico__pilar { display: grid; }
+.cuidado-tecnico__foto { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: #e9e4da; }
+.cuidado-tecnico__foto img { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; max-width: none; object-fit: cover; }
+.cuidado-tecnico__texto { display: flex; align-items: center; justify-content: center; padding: 64px 20px; }
+@media (width >= 48rem) { .cuidado-tecnico__texto { padding-inline: 40px; } }
+.cuidado-tecnico__pilar--claro .cuidado-tecnico__texto { background: #fff; }
+.cuidado-tecnico__pilar--azul .cuidado-tecnico__texto { background: var(--color-gold-100); }
+.cuidado-tecnico__pilar--claro .cuidado-tecnico__p { color: rgb(42 38 36 / 0.78); }
 .cuidado-tecnico__pilar--azul .cuidado-tecnico__p { color: rgb(42 38 36 / 0.82); }
 .cuidado-tecnico__pilar--claro h3,
-.cuidado-tecnico__pilar--suave h3,
 .cuidado-tecnico__pilar--azul h3 { color: var(--color-navy); }
 .cuidado-tecnico__eyebrow { color: var(--color-azul); }
-.cuidado-tecnico__cta { padding-block: 56px; }
+/* 2º pilar: metade de texto preta (mesmo preto da abertura) */
+.cuidado-tecnico__pilar--preto h3 { color: #fff; }
+.cuidado-tecnico__pilar--preto .cuidado-tecnico__p { color: rgb(255 255 255 / .8); }
+.cuidado-tecnico__pilar--preto .cuidado-tecnico__eyebrow { color: var(--color-gold, #c9aa5c); }
 @media (width >= 64rem) {
-  .cuidado-tecnico__grade { grid-template-columns: 440px minmax(0, 560px); justify-content: center; gap: 104px; padding-block: 88px; justify-items: stretch; }
-  .cuidado-tecnico__grade--inversa { grid-template-columns: minmax(0, 560px) 440px; }
-  .cuidado-tecnico__grade--inversa .cuidado-tecnico__foto { order: 2; }
-  .cuidado-tecnico__foto { max-width: none; }
-  .cuidado-tecnico__texto { justify-content: flex-start; }
+  .cuidado-tecnico__pilar { grid-template-columns: 972fr 948fr; min-height: 620px; }
+  .cuidado-tecnico__foto { aspect-ratio: auto; }
+  .cuidado-tecnico__texto { justify-content: flex-start; padding: 96px 48px 96px clamp(64px, 7.9vw, 151px); }
+  .cuidado-tecnico__pilar--inversa .cuidado-tecnico__foto { order: 2; }
+  .cuidado-tecnico__pilar--inversa .cuidado-tecnico__texto { padding-left: max(28px, calc(50vw - 652px)); }
 }
-.cuidado-tecnico__topo { background: var(--color-azul-50); }
+
+/* CTA dentro do texto do último pilar (entra por último: data-reveal + data-delay) */
+.cuidado-tecnico__cta { display: flex; justify-content: center; margin-top: 32px; }
+@media (width < 64rem) { .cuidado-tecnico__texto [data-stagger] > img { margin-inline: auto; } }
+@media (width >= 64rem) { .cuidado-tecnico__cta { justify-content: flex-start; margin-top: 36px; } }
+
+/* Abertura: faixa preta (.secao-preta) com orbe dourada desfocada em deriva lenta
+   (ref.: mhmoraesoficial.com.br). Só transform anima; a orbe fica abaixo do grão (::before z -1)
+   para não haver banding. Pausa fora da tela: modulos/orbe.js (.is-pausada). */
+.cuidado-tecnico__topo { overflow: hidden; }
+.cuidado-tecnico__topo.secao-preta {
+  background-image: linear-gradient(165deg, #000 0%, #030302 22%, #070604 42%, #0b0906 62%, #100d08 82%, #14100a 100%);
+}
+.cuidado-tecnico__titulo, .cuidado-tecnico__titulo strong { color: var(--color-gold, #c9aa5c); }
+.secao-preta p.cuidado-tecnico__sub { color: rgb(255 255 255 / .86); }
+.cuidado-tecnico__orbe { position: absolute; inset: 0; z-index: -2; pointer-events: none; }
+.cuidado-tecnico__orbe span {
+  --orbe: clamp(360px, 54vw, 780px);
+  position: absolute; left: 50%; top: 50%; width: var(--orbe); height: var(--orbe);
+  margin: calc(var(--orbe) / -2) 0 0 calc(var(--orbe) / -2); border-radius: 50%;
+  /* queda suave em muitas paradas (quase gaussiana): borda sem linha dura */
+  background: radial-gradient(circle closest-side,
+    rgb(201 170 92 / .36) 0%, rgb(201 170 92 / .33) 12%, rgb(201 170 92 / .27) 26%, rgb(201 170 92 / .19) 40%,
+    rgb(201 170 92 / .115) 54%, rgb(201 170 92 / .06) 68%, rgb(201 170 92 / .024) 82%, rgb(201 170 92 / .006) 93%, rgb(201 170 92 / 0) 100%);
+  will-change: transform;
+  animation: ct-orbe 18s ease-in-out infinite;
+}
+.cuidado-tecnico__topo.is-pausada .cuidado-tecnico__orbe span { animation-play-state: paused; }
+@keyframes ct-orbe {
+  0%, 100% { transform: translate3d(-26vw, -14%, 0) scale(1); }
+  22% { transform: translate3d(-4vw, 20%, 0) scale(1.1); }
+  46% { transform: translate3d(24vw, -6%, 0) scale(.92); }
+  70% { transform: translate3d(10vw, 24%, 0) scale(1.06); }
+  86% { transform: translate3d(-14vw, 8%, 0) scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuidado-tecnico__orbe span { animation: none; transform: translate3d(-12vw, -4%, 0); }
+}
 

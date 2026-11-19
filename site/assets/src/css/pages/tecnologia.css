@@ -45,18 +45,3 @@
   .como-cmp__lado { padding: 18px; }
   .como-cmp__rot { display: none; }
 }
-
-/* Dúvidas (acordeão nativo) */
-.como-duvidas { display: grid; gap: 10px; max-width: 760px; margin-inline: auto; }
-.como-duvida { border-radius: var(--radius-card); background: #fff; border: 1px solid var(--color-azul-100); }
-.como-duvida h3 { margin: 0; font: inherit; }
-.como-duvida button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; padding: 14px 22px; color: var(--color-navy); font-weight: 700; text-align: left; cursor: pointer; }
-.como-duvida button svg { color: var(--color-azul); transform: rotate(180deg); transition: transform 0.3s var(--ease-out-expo); }
-.como-duvida.is-open button svg { transform: rotate(0deg); }
-.como-duvida__corpo > div { overflow: hidden; min-height: 0; }
-.como-duvida p { margin: 0; padding: 0 22px 20px; color: color-mix(in srgb, var(--color-ink) 74%, transparent); }
-/* acordeão suave: com JS (.is-pronto) o corpo fecha em 0fr e abre em 1fr */
-.como-duvida__corpo { display: grid; grid-template-rows: 1fr; }
-.is-pronto .como-duvida__corpo { grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .4s var(--ease-out-expo), visibility 0s .4s; }
-.is-pronto .como-duvida.is-open .como-duvida__corpo { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .4s var(--ease-out-expo), visibility 0s; }
-@media (prefers-reduced-motion: reduce) { .is-pronto .como-duvida__corpo, .como-duvida button svg { transition: none; } }

@@ -25,10 +25,11 @@ $foto = midia('F06'); // foto real aprovada (quarto, extração); F08 não é ap
       <div class="mt-6 flex max-w-[600px] flex-col gap-4 text-ink/72 max-lg:mx-auto max-lg:text-center" data-reveal>
         <?php foreach ($paragrafos as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
       </div>
-      <?php if ($regioes): ?>
+      <?php if ($regioes): $iReg = 0; ?>
         <ul class="mt-8 flex flex-wrap gap-2 max-lg:justify-center" data-stagger="0.04" aria-label="Areas with their own page">
           <?php foreach ($regioes as $slug => $r): $nome = (string) ($r['nome'] ?? ucwords(str_replace('-', ' ', (string) $slug))); ?>
             <li><a href="<?= e(url_regiao((string) $slug)) ?>" class="regioes__pilula" title="Carpet cleaning <?= e(($r['prep'] ?? 'in') . ' ' . $nome) ?>"><?= e($nome) ?></a></li>
+            <?php if (++$iReg === 4 && count($regioes) > 4): ?><li class="hidden basis-full sm:-mb-2 sm:block" role="presentation" aria-hidden="true"></li><?php endif; ?>
           <?php endforeach; ?>
         </ul>
       <?php endif; ?>

@@ -48,7 +48,6 @@ $trocas = [];
         </li>
       <?php endforeach; ?>
     </ul>
-    <?= nota_gerada(array_map(fn ($s) => $s['card']['midia'] ?? '', data('servicos'))) ?>
 
     <div class="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
       <?php if (!empty($t['cta'])): ?><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? '']) ?><?php endif; ?>

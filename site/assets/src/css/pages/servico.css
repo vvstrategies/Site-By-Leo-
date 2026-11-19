@@ -123,7 +123,7 @@
 .sv-etapa__n { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; background: var(--color-azul); color: #fff; font-weight: 700; font-size: 17px; }
 .sv-etapa__corpo { padding-top: 6px; }
 .sv-etapa__corpo p { margin-top: 8px; color: color-mix(in srgb, var(--color-ink) 80%, white); }
-.sv-etapa__quando { display: inline-block; margin-bottom: 8px; padding: 4px 12px; border-radius: 999px; background: var(--color-azul-100); color: var(--color-azul-700); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sv-etapa__quando { display: block; margin-bottom: 6px; color: var(--color-azul); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; } /* kicker: caixa-alta dourada, nunca pílula */
 
 /* ---------- tabela (assinatura: sofá) ---------- */
 .sv-tabela-wrap { overflow: hidden; border: 1px solid var(--color-azul-100); border-radius: 28px; background: #fff; box-shadow: 0 24px 60px -40px rgb(7 27 72 / .35); text-align: left; }
@@ -217,11 +217,10 @@ th.sv-com { color: var(--color-azul-700); }
 .sv-comparador__leg { margin-top: 14px; text-align: center; font-size: 14px; color: color-mix(in srgb, var(--color-ink) 70%, white); }
 
 /* ---------- avaliações ---------- */
-.sv-aval { padding-block: clamp(64px, 3.5rem + 2.5vw, 100px); --fita-gap: 12px; }
-.sv-aval__sub { margin-top: 14px; color: color-mix(in srgb, var(--color-ink) 75%, white); }
-.sv-aval__fitas { display: flex; flex-direction: column; gap: 12px; margin-top: 36px; }
-@media (width >= 48rem) { .sv-aval { --fita-gap: 16px; } .sv-aval__fitas { gap: 16px; margin-top: 48px; } }
-.sv-aval__fim { margin-top: 36px; text-align: center; }
+.sv-aval { padding-block: 56px; --fita-gap: 12px; } /* seção baixa, sem parágrafo de introdução (como a home) */
+.sv-aval__fitas { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+@media (width >= 48rem) { .sv-aval { padding-block: 80px; --fita-gap: 16px; } .sv-aval__fitas { gap: 16px; margin-top: 40px; } }
+.sv-aval__fim { margin-top: 32px; text-align: center; }
 .sv-aval .sv-cabeca { max-width: 640px; }
 
 /* ---------- FAQ ---------- */
@@ -340,9 +339,6 @@ th.sv-com { color: var(--color-azul-700); }
 /* texto com foto vertical: foto mais estreita para a altura bater com a do texto */
 @media (width >= 64rem) { .sv-topo--texto .sv-fig--topo.sv-fig--vert { width: 220px; } }
 @media (width >= 64rem) { .sv-topo { grid-template-columns: minmax(0, 640px) auto; justify-content: center; gap: 96px; } }
-
-/* Nota discreta de imagem gerada (rodapé da página, nunca sobre a foto) */
-.sv-nota-img { margin: 0 auto; padding: 8px 20px 24px; max-width: 720px; text-align: center; font-size: 13px; line-height: 1.5; color: rgb(0 0 0 / .5); }
 
 /* Sem buraco na última linha: 5 cartões = 3 + 2 largos; 4 = 2x2; 2 colunas com ímpar = último inteiro */
 @media (width >= 40rem) { .sv-cards--n3:last-child, .sv-cards--n5 > li:last-child, .sv-cards--n7 > li:last-child { grid-column: 1 / -1; } }

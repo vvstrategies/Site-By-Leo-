@@ -36,3 +36,17 @@ Olha o print final e reage ao que "está jogado", "tem buraco", "ficou azul dema
 - Remover do site sobras Riveliny (ícone de olho/curvas/lentes). Sem botão de "leitura ampliada".
 - Fotos aprovadas pelo usuário: F02, F03, F04, F06, F07, F09, F10, F12, F14, F15, F16, F17, F21 + retrato do Leo (F22). **Não aprovadas** (não usar): F01, F05, F08, F11, F13, F18, F19, F20.
 - Retrato do Leo: foto real com a logo Mint trocada pela logo BY LEO (composição, não gerada).
+
+## Ajustes pós-entrega (19/11/2026) — regras novas
+- **Kicker nunca em pílula:** sempre filete dourado curto + caixa-alta dourada.
+- **Nada de "real jobs", "real customers", "real reviews", "nothing staged":** soa suspeito. Prova vem da própria mídia, sem anunciar que é real.
+- **Sem legenda "imagem ilustrativa" nos cards de serviço** (pedido explícito). Na galeria de antes/depois com pares gerados fica só um asterisco + nota de rodapé discreta.
+- **Seções escuras com vida:** fundo preto com orbe/gradiente dourado se movendo devagar (referência mhmoraesoficial.com.br). Título dourado, texto branco.
+- **Blocos imagem/texto no estilo Riveliny:** foto ocupando meia tela, encostada na borda, sem raio nem sombra; lados alternados; pode haver uma metade preta.
+- **Cards com foto que se funde no escuro** (título + texto + 2 tags, sem CTA dentro). Card do Leo com balão de SMS animado (estilo do balão da contato da Riveliny).
+- **Copy da seção Why BY LEO escrita pelo João em 1ª pessoa do Leo** — não reescrever.
+- **Antes/depois tem de estar na mesma perspectiva** (girar/recortar o "antes" se preciso).
+- **Seções de prova (mural) podem ser só título em 2 linhas** (2ª mais clara), sem texto nem CTA, mais baixas.
+- **Nada de CTA solto com vazio grande embaixo de seção:** o botão entra na seção e aparece por último.
+- **FAQ no estilo Herbo:** abas por assunto, hairlines, +/−.
+- **Balão flutuante "Text Leo"** no canto inferior direito a partir de Meet Leo.

@@ -28,15 +28,6 @@ $resumo = avaliacoes_resumo();
 $faq = array_values((array) ($sv['faq'] ?? []));
 
 // avaliações do serviço: só cartões curtos (cabem sem corte); se faltar, completa com os destaques
-// Linha persuasiva por serviço, só com trechos literais das avaliações do Google (avaliacoes.php).
-$avalSub = [
-    'carpet-cleaning' => 'Customers write that Leo was "informative throughout the entire process" and that the carpet "was done thoroughly, efficiently, and in a timely manner."',
-    'upholstery-cleaning' => 'Customers write that Leo "took the time to explain the process and was careful with the fabric."',
-    'couch-sectional-cleaning' => 'Customers book Leo for their sectional twice and say "the sofa looks and feels like new again."',
-    'area-rug-cleaning' => 'One customer says Leo "fully restored" an 8x10 carpet in bad shape: "the areas that were most walked on look new!"',
-    'mattress-cleaning' => 'Customers add mattresses to the visit and say "it was very worth it."',
-    'pet-stain-odor-treatment' => 'Customers write about pet hair they "thought would never come out", and about carpets Leo treated for it.',
-];
 $cartoes = array_values(array_filter(avaliacoes_por_servico($slug), fn ($a) => mb_strlen($a['texto']) <= 260));
 $avalPropria = count($cartoes) >= 4;
 if (!$avalPropria) {
@@ -115,7 +106,6 @@ require APP . '/partials/layout-start.php';
           <?php if ($irComo): ?><?= btn('See how it works', $irComo, ['tipo' => 'claro', 'class' => 'btn--contorno']) ?><?php endif; ?>
         </div>
         <?php if (!empty($sv['apoio'])): ?><p class="sv-hero__apoio" data-hero-item><?= e($sv['apoio']) ?></p><?php endif; ?>
-        <?= nota_gerada([$heroId]) ?>
         <?php if (!empty($resumo['nota']) && !empty($resumo['total'])): ?>
         <p class="sv-hero__selo" data-hero-item>
           <span class="sv-hero__estrelas" aria-hidden="true"><?= str_repeat($estrela, 5) ?></span>
@@ -149,7 +139,6 @@ require APP . '/partials/layout-start.php';
           <span class="sv-filete" aria-hidden="true"></span>
           <p class="t-eyebrow sv-kicker">Google reviews</p>
           <h2 id="sv-aval-t" class="t-h2 text-navy">What customers say <strong class="font-bold text-azul">about our work</strong></h2>
-          <p class="sv-aval__sub"><?= e($avalSub[$slug] ?? 'Customers write that Leo explains the process, arrives when scheduled and pays attention to detail.') ?></p>
         </div>
       </div>
       <div class="sv-aval__fitas" data-reveal="fade">
@@ -239,16 +228,9 @@ require APP . '/partials/layout-start.php';
           </li>
         <?php endforeach; ?>
       </ul>
-      <?= nota_gerada(array_map(fn ($rs) => $todos[$rs]['card']['midia'] ?? '', $rel)) ?>
     </section>
   </div>
   <?php $alt = !$alt; endif; ?>
-
-  <?php
-  $ids = array_merge([$sv['card']['midia'] ?? ''], (array) ($sv['midia']['fotos'] ?? []), [$heroId]);
-  foreach (array_unique(array_filter($ids)) as $idm) { if ((midia($idm)['origem'] ?? '') === 'gerada-ia') { $notaGerada = true; } }
-  ?>
-  <?php if (!empty($notaGerada)): ?><p class="wrap sv-nota-img">Note: the mattress photos on this page are illustrations, not a BY LEO job.</p><?php endif; ?>
 
   <!-- ============================================================ CTA -->
   <section class="sv-cta wrap<?= $alt ? '' : ' sv-cta--pad' ?>" aria-labelledby="sv-cta-t">

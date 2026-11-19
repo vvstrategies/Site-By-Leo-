@@ -60,6 +60,7 @@ B0 em andamento (18/11/2026): **A1 feito** (`_handoff/dados/avaliacoes.json` 29�
 **18/11 — B7 iniciado:** 1 Sonnet (auditoria seo + correções + build + README + remover órfão `bloco-comparador.php`). Repo sem remote → só commit, sem push. Relatório em `_handoff/entregas/B7.md`.
 
 ## Ajustes pós-entrega (uma linha por ajuste: data, o quê, commit)
+- 19/11/2026 · Lote 1 (17 itens + varredura): faixa/antes-depois/favicon/cards em PROTÓTIPO (?faixa=a|b, ?ad=1|2, ?cards=quadrado, favicon-opcoes/) aguardando escolha; cuidado-tecnico preto com orbe + pilares meia-tela Riveliny; por-que com copy do João + selfie F27 (logo Mint→BY LEO) + balão SMS; flex cards na extração; Meet Leo line art limpa + selo quadrado; balão flutuante Text Leo; galeria 8 pares (3 gerados, nota *); FAQ estilo Herbo com abas (componente global); avaliações/mural enxutos; sem 'real jobs' e sem nota do colchão; varredura em serviços/regiões/about/how-we-work. checar 80/80.
 -
 
 ## Regras novas do usuário (também copiadas para `docs/preferencias.md`)

@@ -26,7 +26,7 @@ $partes = preg_split('/\s+/', trim($vazado)) ?: [$vazado];
   <div class="wrap relative py-[72px] xl:grid xl:min-h-[820px] xl:grid-cols-[1fr_620px] xl:items-center xl:gap-10 xl:py-[100px]">
     <div class="quem-somos__palco relative mx-auto w-full max-w-[560px] xl:mx-0 xl:max-w-none">
       <p class="quem-somos__vazado" aria-hidden="true">
-        <?php foreach ($partes as $p): ?><span><?= e($p) ?></span><?php endforeach; ?>
+        <?php foreach ($partes as $p): ?><span data-t="<?= e($p) ?>"><?= e($p) ?></span><?php endforeach; ?>
       </p>
       <?php if ($f6): ?>
         <div class="quem-somos__foto quem-somos__foto--f6" data-reveal="scale">

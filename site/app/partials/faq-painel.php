@@ -1,35 +1,46 @@
 <?php
 /**
- * Componente FAQ com painel (D6) — dono: B3. CSS: secoes/faq.css (escopo .faq-painel). JS: modulos/faq.js.
- * Desktop (>=1024): lista de perguntas + painel de resposta de altura fixa (sem salto). Mobile: acordeão suave.
- * Várias instâncias por página são suportadas (ids e estado por $faq_id).
+ * Componente FAQ (estilo Herbo Clean): bloco único em coluna larga, abas por assunto e acordeão com hairlines.
+ * CSS: secoes/faq.css (escopo .faq-painel). JS: modulos/faq.js. Várias instâncias por página (ids por $faq_id).
+ * Sem JS: abas escondidas, cada grupo ganha um subtítulo e todas as respostas ficam visíveis.
  *
  * Uso:  partial('faq-painel', ['faq_id' => 'duvidas', 'faq_itens' => [...], ...]);
  * Variáveis:
- *   $faq_itens  (obrigatória)  lista de ['pergunta' => string, 'resposta' => string] (texto puro; escapado aqui)
+ *   $faq_itens  (obrigatória)  lista de ['pergunta' => string, 'resposta' => string, 'grupo' => string opcional] (texto puro)
+ *              Abas aparecem só com 2+ grupos distintos (ordem = primeira aparição; item sem grupo vai para "More questions").
  *   $faq_id     (padrão 'faq') id da <section> e prefixo dos ids internos; único por instância na página
- *   $faq_kicker (padrão '')    sobretítulo (eyebrow)
+ *   $faq_kicker (padrão 'Common questions') sobretítulo (filete dourado + caixa-alta)
  *   $faq_h2     (padrão 'Frequently asked questions') HTML do título JÁ escapado (aceita <strong class="font-bold text-azul">)
- *   $faq_texto  (padrão '')    parágrafo sob o título (só mobile; no desktop o texto do rodapé do painel o substitui)
+ *   $faq_texto  (padrão '')    linha de apoio sob o título
  *   $faq_sms_msg (padrão mensagem padrão do site) mensagem do SMS; $faq_sms_texto (padrão SITE['cta_sms'])
- *   $faq_rodape_titulo (padrão 'Still have a question?'), $faq_rodape_texto (padrão '') frase sob o título do rodapé do painel
- *   $faq_selo   (padrão false) selo "5.0 on Google · N reviews" (só liga depois que o Leo confirmar a nota)
+ *   $faq_rodape_texto (padrão frase "Did not find yours? ...") frase do rodapé, ao lado do botão de SMS
  *   $faq_schema (padrão false) emite JSON-LD FAQPage destas perguntas (use em UMA só instância por página)
  */
-$faq_itens = $faq_itens ?? [];
+$faq_itens = array_values($faq_itens ?? []);
 if (!$faq_itens) {
     return;
 }
 $faq_id = $faq_id ?? 'faq';
-$faq_kicker = $faq_kicker ?? '';
+$faq_kicker = ($faq_kicker ?? '') !== '' ? $faq_kicker : 'Common questions';
 $faq_h2 = $faq_h2 ?? 'Frequently asked questions';
 $faq_texto = $faq_texto ?? '';
 $faq_sms_msg = $faq_sms_msg ?? SITE['mensagem_sms'];
 $faq_sms_texto = $faq_sms_texto ?? SITE['cta_sms'];
-$faq_rodape_titulo = $faq_rodape_titulo ?? 'Still have a question?';
-$faq_rodape_texto = $faq_rodape_texto ?? '';
-$faq_selo = $faq_selo ?? false;
+$faq_rodape_texto = ($faq_rodape_texto ?? '') !== '' ? $faq_rodape_texto : 'Did not find yours? Text Leo your question, with a photo if it helps, and he will answer you directly.';
 $faq_schema = $faq_schema ?? false;
+
+// Grupos (abas): ordem de primeira aparição
+$grupos = [];
+foreach ($faq_itens as $i => $q) {
+    $g = trim((string) ($q['grupo'] ?? ''));
+    $grupos[$g !== '' ? $g : 'More questions'][] = $i;
+}
+$comAbas = count($grupos) >= 2;
+if (!$comAbas) {
+    $grupos = ['' => array_keys($faq_itens)];
+}
+$slug = static fn (string $s, int $n): string => trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($s)), '-') ?: "g$n";
+
 $ld = [
     '@context' => 'https://schema.org',
     '@type' => 'FAQPage',
@@ -40,48 +51,53 @@ $ld = [
     ], $faq_itens),
 ];
 ?>
-<section class="faq-painel relative isolate bg-white" id="<?= e($faq_id) ?>" data-light>
+<section class="faq-painel relative isolate bg-white" id="<?= e($faq_id) ?>" aria-labelledby="<?= e($faq_id) ?>-titulo" data-light>
   <div class="wrap py-[72px] lg:py-[110px]">
-    <div class="mx-auto max-w-[760px] text-center lg:mx-0 lg:max-w-[720px] lg:text-left">
-      <?php if ($faq_kicker !== ''): ?><p class="t-eyebrow text-azul"><?= e($faq_kicker) ?></p><?php endif; ?>
-      <span class="my-5 block h-[3px] w-10 bg-vermelho max-lg:mx-auto" aria-hidden="true"></span>
-      <h2 class="t-h2 text-ink" data-reveal="lines"><?= $faq_h2 ?></h2>
-      <?php if ($faq_texto !== ''): ?><p class="mt-5 max-w-[560px] text-ink/72 max-lg:mx-auto lg:hidden" data-reveal><?= e($faq_texto) ?></p><?php endif; ?>
-    </div>
-    <div class="mt-10 lg:mt-14 lg:grid lg:grid-cols-[1.25fr_1fr] lg:items-stretch lg:gap-10 xl:grid-cols-[6fr_5fr] xl:gap-12" data-faq="<?= e($faq_id) ?>">
-      <div class="faq__lista flex flex-col gap-3" data-stagger>
-        <?php foreach ($faq_itens as $i => $q): ?>
-          <div class="faq__item rounded-card border border-azul/25 bg-white transition-colors duration-300" data-faq-item>
-            <h3>
-              <button type="button" class="faq__btn flex w-full items-center justify-between gap-5 px-5 py-5 text-left md:px-8 md:py-6 lg:px-6 lg:py-4" aria-expanded="false" aria-controls="<?= e($faq_id) ?>-p-<?= $i ?>" id="<?= e($faq_id) ?>-b-<?= $i ?>">
-                <span class="t-h3 text-navy"><?= e($q['pergunta']) ?></span>
-                <?= icon('chevron', 'accordion__chevron h-[10px] w-[17px] flex-none text-azul') ?>
-              </button>
-            </h3>
-            <div class="faq__m lg:hidden" id="<?= e($faq_id) ?>-p-<?= $i ?>" role="region" aria-labelledby="<?= e($faq_id) ?>-b-<?= $i ?>">
-              <div class="faq__m-in"><p class="px-5 pb-6 text-ink/72 md:px-8 md:pb-8"><?= e($q['resposta']) ?></p></div>
+    <div class="faq__bloco" data-faq="<?= e($faq_id) ?>">
+      <header class="faq__cab">
+        <span class="faq__filete" aria-hidden="true"></span>
+        <p class="t-eyebrow text-azul"><?= e($faq_kicker) ?></p>
+        <h2 id="<?= e($faq_id) ?>-titulo" class="t-h2 mt-3 text-ink" data-reveal="lines"><?= $faq_h2 ?></h2>
+        <?php if ($faq_texto !== ''): ?><p class="faq__apoio"><?= e($faq_texto) ?></p><?php endif; ?>
+      </header>
+
+      <div class="faq__corpo" data-reveal>
+        <?php if ($comAbas): ?>
+          <div class="faq__abas-trilho">
+            <div class="faq__abas" role="tablist" aria-label="Question topics" hidden data-faq-abas>
+              <?php $n = 0; foreach ($grupos as $g => $_): $gs = $slug($g, $n); ?>
+                <button type="button" class="faq__aba" role="tab" id="<?= e("$faq_id-aba-$gs") ?>" aria-controls="<?= e("$faq_id-grupo-$gs") ?>" aria-selected="<?= $n === 0 ? 'true' : 'false' ?>" tabindex="<?= $n === 0 ? '0' : '-1' ?>" data-faq-aba><?= e($g) ?></button>
+              <?php $n++; endforeach; ?>
             </div>
           </div>
-        <?php endforeach; ?>
-      </div>
-      <div class="faq__painel hidden lg:flex" data-reveal>
-        <div class="faq__respostas">
-          <?php foreach ($faq_itens as $i => $q): ?>
-            <div class="faq__resposta" id="<?= e($faq_id) ?>-d-<?= $i ?>" role="region" aria-labelledby="<?= e($faq_id) ?>-b-<?= $i ?>" data-faq-resposta>
-              <span class="faq__num" aria-hidden="true"><?= sprintf('%02d', $i + 1) ?></span>
-              <p class="faq__pergunta mt-3 text-navy"><?= e($q['pergunta']) ?></p>
-              <p class="faq__texto mt-4 text-ink/80"><?= e($q['resposta']) ?></p>
+        <?php endif; ?>
+
+        <div class="faq__paineis" data-faq-paineis>
+          <?php $n = 0; foreach ($grupos as $g => $idx): $gs = $slug($g, $n); ?>
+            <div class="faq__grupo" id="<?= e("$faq_id-grupo-$gs") ?>"<?php if ($comAbas): ?> role="tabpanel" aria-labelledby="<?= e("$faq_id-aba-$gs") ?>"<?php endif; ?> data-faq-grupo>
+              <?php if ($comAbas): ?><p class="faq__grupo-titulo"><?= e($g) ?></p><?php endif; ?>
+              <?php foreach ($idx as $i): $q = $faq_itens[$i]; ?>
+                <div class="faq__q" data-faq-item>
+                  <h3 class="faq__q-h">
+                    <button type="button" class="faq__q-btn" aria-expanded="true" aria-controls="<?= e("$faq_id-p-$i") ?>" id="<?= e("$faq_id-b-$i") ?>">
+                      <span class="faq__q-txt"><?= e($q['pergunta']) ?></span>
+                      <span class="faq__mais" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div class="faq__r" id="<?= e("$faq_id-p-$i") ?>" role="region" aria-labelledby="<?= e("$faq_id-b-$i") ?>">
+                    <div class="faq__r-in"><p><?= e($q['resposta']) ?></p></div>
+                  </div>
+                </div>
+              <?php endforeach; ?>
             </div>
-          <?php endforeach; ?>
+          <?php $n++; endforeach; ?>
         </div>
+
         <div class="faq__rodape">
-          <?php if ($faq_selo): ?><p class="faq__prova"><span class="faq__estrelas" aria-hidden="true"><?php for ($k = 0; $k < 5; $k++): ?><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><?php endfor; ?></span><span><strong><?= e(SITE['nota_google']) ?> on Google</strong> · <?= (int) SITE['total_avaliacoes'] ?> reviews</span></p><?php endif; ?>
-          <p class="t-h3 text-navy"><?= e($faq_rodape_titulo) ?></p>
-          <?php if ($faq_rodape_texto !== ''): ?><p class="mt-2 text-ink/72"><?= e($faq_rodape_texto) ?></p><?php endif; ?>
-          <div class="mt-5"><?= btn_sms($faq_sms_texto, ['msg' => $faq_sms_msg]) ?></div>
+          <p><?= e($faq_rodape_texto) ?></p>
+          <?= btn_sms($faq_sms_texto, ['msg' => $faq_sms_msg]) ?>
         </div>
       </div>
-      <div class="mt-8 flex justify-center lg:hidden" data-reveal><?= btn_sms($faq_sms_texto, ['msg' => $faq_sms_msg]) ?></div>
     </div>
   </div>
   <?php if ($faq_schema): ?><script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script><?php endif; ?>

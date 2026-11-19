@@ -129,26 +129,35 @@ return [
     // 6. Por que o BY LEO
     'por-que' => [
         'kicker' => 'Why BY LEO',
-        'titulo' => 'The name on the logo is the name in the reviews.',
-        'destaque' => 'The name on the logo',
-        'texto' => 'Read the Google reviews and one name keeps coming up: Leo. Customers write that he replied fast, arrived on time, explained the process before starting and paid attention to every detail. BY LEO puts that name on the door. You know who you are texting, who is in your home and who answers your questions afterward.',
-        'botao' => ['texto' => 'How We Work', 'href' => '/how-we-work'],
+        // Copy reescrita pelo João (19/11/2026), 1ª pessoa do Leo. Título em 2 linhas: 'destaque' = 1ª linha (dourada).
+        'titulo' => 'When you text me, you’re talking to the person who’ll do the cleaning.',
+        'destaque' => 'When you text me,',
+        'texto' => 'I’m Leo. If there’s a spot on your couch or a stain in the carpet that’s been bothering you, send me a photo. I’ll take a look and let you know what I think. When I come by, we’ll look at it together so you know what to expect before I get started.',
+        'botao' => ['texto' => 'How It Works', 'href' => '/how-we-work'],
         'midia' => 'V22',
+        // Cartões com imagem (por-que.php): texto inteiro + 2 tags. Cartão 1 = selfie real do Leo (F27) com balão de SMS animado.
         'cartoes' => [
             [
-                'titulo' => 'You talk to Leo directly',
-                'texto' => 'Your text goes to Leo. He looks at your photos, answers your questions and gives you the quote himself. Reviews mention a "fast reply" and someone "very communicative" from the first message.',
+                'titulo' => 'Start with a text',
+                'texto' => 'Have a question before you book? Text me. Whether you’re wondering about a stain or trying to find a day that works, I’m happy to help.',
+                'tags' => ['By text', 'Booking questions'],
+                'midia' => 'F27', // selfie do Leo (19/11), logo da polo trocada
+                'sms' => ['de' => 'Leo', 'msg' => 'Hi! Send me a photo of the stain and I’ll take a look.'],
             ],
             [
-                'titulo' => 'On time and thorough',
-                'texto' => '"Responded quickly. Arrived as scheduled. Thoroughly cleaned." That short review sums up what customers repeat most: punctual arrival, real attention to detail and a clean house at the end.',
+                'titulo' => 'A little extra care where it counts',
+                'texto' => 'I’ll be there at the time we agree on. Before I unpack, you can show me what needs extra attention, whether it’s your favorite seat on the couch or the stretch of carpet by the front door.',
+                'tags' => ['On time', 'Attention to detail'],
+                'midia' => 'F25',
             ],
             [
-                'titulo' => 'A clear price before work starts',
-                'texto' => 'Send a photo and the size of the room or piece, and Leo quotes it for free. The final price is confirmed with you before any cleaning begins, so you are never surprised at the end of the visit.',
+                'titulo' => 'Know the price before I start',
+                'texto' => 'For a free estimate, send me a photo and the approximate size of the room, rug, or piece of furniture. Once I’ve seen it in person, I’ll confirm the price with you before I start cleaning.',
+                'tags' => ['Free estimate', 'Price confirmed upfront'],
+                'midia' => 'F26',
             ],
         ],
-        'cta' => ['texto' => 'Text Leo Directly', 'sms' => true, 'mensagem' => "Hi Leo! I read about BY LEO on your website and I'd like to schedule a cleaning."],
+        'cta' => ['texto' => 'Text Leo', 'sms' => true, 'mensagem' => "Hi Leo! I have a question before I book: "],
     ],
 
     // 7. Seção-assinatura (layout da antiga "impermeabilizacao", chave mantida porque o partial a lê).
@@ -157,23 +166,38 @@ return [
         'kicker' => 'Hot water extraction',
         'titulo' => 'Each pass of the wand leaves a clean stripe behind.',
         'destaque' => 'a clean stripe behind.',
-        'texto' => 'Extraction is how Leo cleans carpet and upholstery. The fiber is pre-treated and agitated so the buildup lets go. Then hot water rinses it, and the wand vacuums that water back up with the dirt in it. You can see the result as he works: every pass leaves a lighter, even stripe next to the one that has not been cleaned yet.',
-        // Acordeão: cada item troca o vídeo da moldura (vídeos verticais reais).
-        'itens' => [
+        // Flex cards: 5 painéis lado a lado; o ativo abre com a mídia, ícone, título e texto curto (~3 linhas).
+        // icone: spray | gotas | check | listras | volta (SVGs no partial). Mídias reais aprovadas, sem repetir.
+        'cards' => [
             [
                 'titulo' => 'Pre-treatment loosens what is stuck',
-                'texto' => 'Stains and traffic lanes get a pre-treatment matched to what caused them, then agitation works it into the fiber. That is the step that loosens oils, spills and ground-in dirt, so the rinse can carry them out.',
+                'texto' => 'Stains and traffic lanes get a pre-treatment matched to what caused them, then agitation works it into the fiber. That loosens oils, spills and ground-in dirt, so the rinse can carry them out.',
                 'midia' => 'V11',
+                'icone' => 'spray',
             ],
             [
                 'titulo' => 'The rinse goes in and comes right back out',
-                'texto' => 'Hot water rinses the fiber and the wand pulls it back up in the same pass. The dirt leaves with the water, and the carpet is left damp, not soaked. On couches and mattresses, Leo keeps the moisture controlled so the foam underneath stays dry.',
+                'texto' => 'Hot water rinses the fiber and the wand pulls it back up in the same pass, so the dirt leaves with the water. Carpet is left damp, not soaked, and on couches and mattresses Leo keeps the foam underneath dry.',
                 'midia' => 'V03',
+                'icone' => 'gotas',
             ],
             [
                 'titulo' => 'A final check before Leo packs up',
                 'texto' => 'When the cleaning is done, Leo goes over the piece with you, looks at the stains that were treated and tells you how to help it dry. If something did not come out completely, you hear it from him, with the reason.',
                 'midia' => 'V18',
+                'icone' => 'check',
+            ],
+            [
+                'titulo' => 'You can watch it work, pass by pass',
+                'texto' => 'Extraction is how Leo cleans carpet and upholstery. Every pass of the wand leaves a lighter, even stripe right next to the part that has not been cleaned yet, so you see the difference before he is done.',
+                'midia' => 'F02',
+                'icone' => 'listras',
+            ],
+            [
+                'titulo' => 'Why do some stains come back?',
+                'texto' => 'Deep spills, like pet accidents or a full glass of juice, can wick back up as the carpet dries. Leo tells you when a spot is likely to do this, and if you see one reappear, text him a photo.',
+                'midia' => 'F04',
+                'icone' => 'volta',
             ],
         ],
         'o_que_faz' => [
@@ -191,11 +215,6 @@ return [
                 'Vacuum the busiest paths often. Grit is what wears traffic lanes down between cleanings.',
                 'Before trying a store-bought spot remover, text Leo a photo. Some leave a residue that holds dirt and makes the spot harder to clean later.',
             ],
-        ],
-        // Quebra da objeção "a mancha volta?".
-        'vale_a_pena' => [
-            'pergunta' => 'Why do some stains come back after cleaning?',
-            'resposta' => 'Spills that soaked deep, like pet accidents or a full glass of juice, can wick back up to the surface as the carpet dries. Extraction rinses as deep as the fiber allows, and Leo tells you when a spot is likely to do this. If you see one reappear, text him a photo.',
         ],
         'ressalva' => 'Extraction removes a lot, but not everything. Dye stains, bleach spots and worn or sun-faded fiber can stay. Leo tells you what to expect before he starts.',
         'cta' => ['texto' => 'Get a Carpet Cleaning Quote', 'sms' => true, 'mensagem' => "Hi Leo! I'd like a quote for hot water extraction on my carpet. Here's a photo and the number of rooms:"],
@@ -220,7 +239,6 @@ return [
         'kicker' => 'Google reviews',
         'titulo' => 'What customers write after Leo leaves',
         'destaque' => 'after Leo leaves',
-        'texto' => 'Pet hair they "thought would never come out," old stains gone, a house that "smells amazingly clean and fresh." These are the things customers mention most, in their own words. Some reviews name Mint Carpet & Upholstery Cleaning, the name Leo worked under before BY LEO.',
         'botao' => ['texto' => 'Read the Reviews on Google', 'href' => 'https://share.google/rUZePHsBiaJQlCpaK'],
         'cta' => ['texto' => 'Get the Same Care at Home', 'sms' => true, 'mensagem' => "Hi Leo! I read your reviews and I'd like a quote for my home."],
     ],
@@ -241,16 +259,11 @@ return [
         'cta' => ['texto' => 'Do You Come to My Area?', 'sms' => true, 'mensagem' => 'Hi Leo! Do you come to my area? My ZIP code is '],
     ],
 
-    // 11. Mural de vídeos (Herbo 06). Instagram da BY LEO ainda PENDENTE (SITE['instagram'] vazio):
-    //     o partial deve esconder o botão do Instagram quando 'href' estiver vazio e mostrar o 'cta' de SMS.
+    // 11. Mural de vídeos (Herbo 06). Só título; quando houver Instagram da BY LEO, avaliar um link discreto.
     'mural-videos' => [
-        'kicker' => 'From real jobs',
-        'titulo' => "Watch the cleaning happen, in real customers' homes",
-        'destaque' => 'Watch the cleaning happen',
-        'texto' => 'Stairs, bedrooms, sectionals, dining chairs and area rugs, filmed on the job. You can see the stripe the wand leaves behind and the difference between the cleaned side and the side still waiting. Nothing here is staged.',
-        'botao' => ['texto' => 'Follow on Instagram', 'href' => ''],
-        // NOVO: CTA de SMS (enquanto não houver Instagram da BY LEO).
-        'cta' => ['texto' => 'Text Leo About a Job Like This', 'sms' => true, 'mensagem' => "Hi Leo! I watched the videos on your website. I'd like a quote for something similar:"],
+        'kicker' => 'On the job',
+        // Duas linhas separadas por "|" (1ª em negrito, 2ª mais clara). Sem texto nem CTA (19/11/2026).
+        'titulo' => 'Watch the cleaning happen,|one pass at a time',
         'midia' => ['V03', 'V01', 'V02', 'V18', 'V08', 'V17', 'V05', 'V21', 'V20', 'V06'],
         // NOVO: rótulos dos vídeos (antes fixos no partial).
         'rotulos' => [
@@ -268,42 +281,52 @@ return [
         'kicker' => 'Common questions',
         'titulo' => 'What people ask before booking a carpet or couch cleaning',
         'destaque' => 'before booking',
+        'apoio' => 'Straight answers on price, results and how a visit works. Every quote starts with a photo, and the price is confirmed with you before Leo starts.',
         'texto' => 'Did not find yours? Text Leo your question, with a photo if it helps, and he will answer you directly.',
         'botao' => ['texto' => 'Text Leo Your Question', 'sms' => true, 'mensagem' => 'Hi Leo! I have a question that is not in your FAQ: '],
         'perguntas' => [
             [
+                'grupo' => 'Price & booking',
                 'pergunta' => 'How much does carpet or upholstery cleaning cost?',
                 'resposta' => 'It depends on the size of the room or piece, the fiber and how heavy the soiling is, so every quote is made for your job. Text a photo to (407) 473-8876. Include the number of rooms, the rug size or the number of seats, and what bothers you, like stains, odor or pet hair. The quote is free, and the final price is confirmed with you before any cleaning starts.',
             ],
             [
+                'grupo' => 'Results & fabric care',
                 'pergunta' => 'Could cleaning damage my couch, rug or carpet?',
                 'resposta' => 'Leo inspects the fiber, the stains and the wear before anything touches the piece, and the method comes from that inspection. Area rugs get a colorfastness test first, and upholstery and mattresses are cleaned with controlled moisture. Leather and vinyl are quoted only after he sees them. Antique or delicate rugs are evaluated case by case. If a piece needs special care, you hear it before he starts.',
             ],
             [
+                'grupo' => 'Results & fabric care',
                 'pergunta' => 'How long until I can walk on the carpet or sit on the couch?',
                 'resposta' => 'There is no fixed time. It depends on the fiber, the thickness of the carpet or foam, the airflow in the room and the humidity that day. Extraction pulls most of the water back out, so the piece is left damp, not soaked. Fans, air conditioning and open airflow help. Before he leaves, Leo tells you when it should be ready to use.',
             ],
             [
+                'grupo' => 'Results & fabric care',
                 'pergunta' => 'Will old stains come out?',
                 'resposta' => 'It depends on what caused the stain, how old it is and what was used on it before. Many lighten a lot and some come out completely; customers have written about stains they thought would never come out. Dye, bleach and sun damage usually stay. Text Leo a photo and he will tell you honestly what to expect before you book.',
             ],
             [
+                'grupo' => 'Results & fabric care',
                 'pergunta' => 'Can you get pet urine smell out of carpet or a couch?',
                 'resposta' => 'Pet stain and odor treatment uses an enzyme product when the stain calls for it, followed by extraction to rinse the residue out of the fiber. How well it works depends on how old the accident is and how deep it went. A recent spot usually responds better than one that soaked into the pad or foam for months. Leo looks at it first and tells you what is realistic.',
             ],
             [
+                'grupo' => 'Visits & areas',
                 'pergunta' => 'Do I need to move furniture or prepare anything?',
                 'resposta' => 'Clear small items, toys and anything fragile off the floor and furniture you want cleaned. When you book, Leo tells you what else to move, if anything. Customers have written that he was careful with their furniture and that he "even helped me move a few items out of the way."',
             ],
             [
+                'grupo' => 'Price & booking',
                 'pergunta' => 'Is it worth cleaning my couch, or should I just replace it?',
                 'resposta' => 'If the frame and cushions are still in good shape, a deep cleaning is worth trying before you shop for a new one. It often changes how the couch looks, feels and smells. One customer wrote that the sofa they were about to throw away is staying for several more years. Text Leo a photo and he will tell you if cleaning is worth it.',
             ],
             [
+                'grupo' => 'Price & booking',
                 'pergunta' => 'Do you clean vacation rentals and short-term rental homes?',
                 'resposta' => 'Text Leo the address, the number of rooms or pieces and when your next guests arrive. He will tell you whether the job and your timing fit his schedule. The quote works the same way: by photo, with the price confirmed before he starts.',
             ],
             [
+                'grupo' => 'Visits & areas',
                 'pergunta' => 'Which areas do you serve?',
                 'resposta' => 'Orlando, Kissimmee and Greater Orlando, including Winter Park, Windermere, Winter Garden and Lake Nona. Leo comes to your home with his equipment, so you never have to transport anything. Not sure he covers your street? Text your ZIP code to (407) 473-8876.',
             ],
@@ -322,13 +345,13 @@ return [
     // 14. Galeria de antes e depois (Herbo 05). Com mídia REAL do cliente; se usar par de banco, preencher 'nota'.
     'galeria-antes-depois' => [
         'kicker' => 'Gallery',
-        'titulo' => 'More before and after, straight from real jobs',
+        'titulo' => 'More before and after, piece by piece',
         'destaque' => 'before and after',
-        'texto' => 'Gray traffic lanes in office and bedroom carpet and a stained upholstered recliner, all captured on real jobs, before and after cleaning. If yours looks like one of these, text Leo a photo and he will tell you what cleaning can do for it.',
+        'texto' => 'Traffic lanes, a spotted recliner, a microfiber sofa, an area rug and a mattress, before and after. Text Leo a photo of yours and he will tell you honestly what to expect before you book.',
         'rotulos' => ['antes' => 'Before', 'depois' => 'After'],
         'cta' => ['texto' => 'Send Leo a Photo of Yours', 'sms' => true, 'mensagem' => "Hi Leo! I saw the gallery on your website. Here's a photo of mine, can you tell me what to expect?"],
-        // Só preencher se a galeria usar pares de banco (origem banco-terceiros). Com mídia real do cliente: vazio.
+        // 'nota': só com mídia real (vazio). 'nota_banco': aparece sozinha quando a galeria tem par gerado (origem gerada-ia; legenda com *).
         'nota' => '',
-        'nota_banco' => 'Some images are illustrative and not from BY LEO jobs.',
+        'nota_banco' => '* Illustrative examples created for this website, not photos from BY LEO jobs.',
     ],
 ];

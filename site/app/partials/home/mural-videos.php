@@ -2,19 +2,14 @@
 /**
  * Seção: Mural de vídeos (Herbo 06). B3b. CSS: assets/src/css/secoes/mural-videos.css (fitas: base em avaliacoes.css).
  * JS: fitas.js (loop, carga adiada de imagens/pôsteres; vídeo só toca quando visível; usa data-fita-video). Mídia: app/data/midia.php (V01–V22, F#).
- * Botão do Instagram só aparece com href em textos-home (hoje vazio: perfil BY LEO pendente); o CTA por SMS (`cta`) sempre aparece.
+ * Só título (2 linhas, sem texto nem CTA: pedido do usuário 19/11/2026, referência qoves.com).
  * Duas fitas alternadas misturando vídeos, fotos e cartões de avaliação. Fundo off-white.
  * Contrato: um único elemento raiz <section class="mural-videos ..."> (o orquestrador posiciona pela home.php).
  */
 data('avaliacoes'); // carrega os dados e as funções avaliacoes_*()
 $t = data('textos-home')['mural-videos'];
-$titulo = e($t['titulo']);
-if (!empty($t['destaque'])) {
-    $titulo = str_replace(e($t['destaque']) . ',', '<span class="whitespace-nowrap"><strong class="font-bold text-azul">' . e($t['destaque']) . '</strong>,</span>', $titulo, $n);
-    if (!$n) {
-        $titulo = str_replace(e($t['destaque']), '<strong class="font-bold text-azul">' . e($t['destaque']) . '</strong>', $titulo);
-    }
-}
+// Título em duas linhas (referência qoves.com "Become part of a / growing community"): 1ª linha em destaque, 2ª mais clara.
+[$linha1, $linha2] = array_map('trim', explode('|', $t['titulo'], 2)) + [1 => ''];
 // Rótulos dos vídeos: textos-home['mural-videos']['rotulos'] (V01..V22, EN). Fotos aprovadas com rótulo e object-position.
 // (F01, F05, F08, F11, F13, F18, F19, F20 NÃO são aprovadas: não entram aqui.)
 $rotulos = $t['rotulos'] ?? [];
@@ -22,7 +17,6 @@ $fotos = [
     ['F07', 'Area rug', '50% 60%'], ['F03', 'Staircase', '50% 60%'], ['F16', 'Bedroom', '50% 60%'], ['F14', 'Sectional, halfway', '50% 50%'],
     ['F17', 'Dining chairs', '50% 55%'], ['F10', 'Living room', '50% 55%'], ['F02', 'Carpet, halfway', '50% 60%'],
 ];
-$temInstagram = trim((string) ($t['botao']['href'] ?? '')) !== '';
 // Ordem dos vídeos: primeiro os escolhidos em textos-home, depois os demais (V01–V22, todos entram).
 $ids = $t['midia'] ?? [];
 for ($i = 1; $i <= 22; $i++) {
@@ -55,22 +49,15 @@ foreach ($seq as [$tipo, $item]) {
 $estrela = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
 ?>
 <section class="mural-videos relative overflow-hidden bg-azul-50" aria-labelledby="mural-titulo" data-light>
-  <div class="wrap section-y !pb-0 text-center">
-    <div class="mx-auto flex max-w-[640px] flex-col items-center">
-      <span class="mb-4 block h-[3px] w-10 rounded-full bg-vermelho" aria-hidden="true"></span>
-      <p class="t-eyebrow text-azul" data-reveal><?= e($t['kicker']) ?></p>
-      <h2 id="mural-titulo" class="t-h2 mt-4 text-ink" data-reveal="lines"><?= $titulo ?></h2>
-      <p class="mt-5 max-w-[520px] text-ink/72" data-reveal><?= e($t['texto']) ?></p>
-      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row" data-reveal>
-        <?php if (!empty($t['cta'])): ?><?= btn_sms($t['cta']['texto'], ['msg' => $t['cta']['mensagem'] ?? SITE['mensagem_sms']]) ?><?php endif; ?>
-        <?php if ($temInstagram): ?><?= btn($t['botao']['texto'], $t['botao']['href'], ['external' => true, 'tipo' => !empty($t['cta']) ? 'secundario' : 'primario', 'icone' => 'instagram', 'class' => !empty($t['cta']) ? 'mural-videos__btn-sec' : '']) ?><?php endif; ?>
-      </div>
-    </div>
+  <div class="wrap mural-videos__topo">
+    <span class="mb-4 block h-[3px] w-10 rounded-full bg-vermelho" aria-hidden="true"></span>
+    <p class="t-eyebrow text-azul" data-reveal><?= e($t['kicker']) ?></p>
+    <h2 id="mural-titulo" class="t-h2 mt-4 text-ink" data-reveal="lines"><strong class="font-bold"><?= e($linha1) ?></strong><?php if ($linha2 !== ''): ?><br><span class="mural-videos__titulo-2"><?= e($linha2) ?></span><?php endif; ?></h2>
   </div>
 
-  <div class="mural-videos__fitas mt-10 flex flex-col gap-3 pb-[72px] md:mt-14 md:gap-4 md:pb-[100px]" data-reveal="fade">
+  <div class="mural-videos__fitas mt-8 flex flex-col gap-3 pb-14 md:mt-10 md:gap-4 md:pb-20" data-reveal="fade">
     <?php foreach ($fitas as $n => $pecas): ?>
-      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 34 : 38 ?>" tabindex="0" role="group" aria-label="Videos and photos from real jobs, row <?= $n + 1 ?>">
+      <div class="fita" data-fita="<?= $n === 0 ? 'esquerda' : 'direita' ?>" data-velocidade="<?= $n === 0 ? 34 : 38 ?>" tabindex="0" role="group" aria-label="Videos and photos of Leo at work, row <?= $n + 1 ?>">
         <div class="fita__pista">
           <div class="fita__trilho" data-fita-trilho>
             <?php foreach ($pecas as [$tipo, $item]): ?>

@@ -80,3 +80,7 @@
 
 /* botão secundário (Instagram) sobre fundo claro, quando o perfil BY LEO estiver configurado */
 .mural-videos__btn-sec { --btn-bg: transparent; --btn-fg: var(--color-azul); box-shadow: inset 0 0 0 1.5px var(--color-azul); }
+
+/* Topo só com título em 2 linhas, alinhado à esquerda (referência qoves.com), seção mais baixa (19/11/2026) */
+.mural-videos__topo { padding-top: clamp(56px, 3rem + 2vw, 88px); }
+.mural-videos__titulo-2 { font-weight: 400; color: rgb(0 0 0 / .42); }

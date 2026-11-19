@@ -1,7 +1,7 @@
 <?php
 /**
- * Seção: FAQ da home — dono: B3. Usa o componente partials/faq-painel.php (ver interface no topo dele).
- * Textos: app/data/textos-home.php['faq'].
+ * Seção: FAQ da home. Usa o componente partials/faq-painel.php (ver interface no topo dele).
+ * Textos: app/data/textos-home.php['faq'] (cada pergunta tem 'grupo' = aba).
  */
 $t = data('textos-home')['faq'] ?? [];
 if (empty($t['perguntas'])) {
@@ -17,8 +17,8 @@ partial('faq-painel', [
     'faq_id' => 'duvidas',
     'faq_kicker' => $t['kicker'] ?? '',
     'faq_h2' => $h2,
-    'faq_texto' => $t['texto'] ?? '',
-    'faq_rodape_texto' => trim((string) preg_replace('/^Did not find yours\?\s*/u', '', $t['texto'] ?? '')),
+    'faq_texto' => $t['apoio'] ?? '',
+    'faq_rodape_texto' => $t['texto'] ?? '',
     'faq_itens' => $t['perguntas'],
     'faq_sms_texto' => $t['botao']['texto'] ?? SITE['cta_sms'],
     'faq_sms_msg' => $t['botao']['mensagem'] ?? 'Hi Leo! I have a question about cleaning.',

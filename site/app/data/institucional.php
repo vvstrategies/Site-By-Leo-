@@ -80,7 +80,7 @@ return [
         ],
         'kicker' => 'How we work',
         'titulo' => 'How Leo deep cleans your carpet and couch <strong class="font-bold">without moving them out</strong>',
-        'intro' => 'The fiber is inspected, the buildup is loosened, and hot water extraction rinses it out and pulls the water back up. Then Leo walks you through the result. Here is what happens at each step and why it matters, with photos and videos from real jobs.',
+        'intro' => 'The fiber is inspected, the buildup is loosened, and hot water extraction rinses it out and pulls the water back up. Then Leo walks you through the result. Here is what happens at each step and why it matters, with photos and videos taken on the job.',
         'botao' => ['texto' => 'Text Leo for a Quote', 'mensagem' => "Hi Leo! I read how your cleaning works and I'd like a quote."],
         'video_legenda' => 'Hot water extraction on carpet, filmed on the job.',
         'etapas_intro' => [

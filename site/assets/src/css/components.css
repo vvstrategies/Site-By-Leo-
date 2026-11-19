@@ -610,5 +610,3 @@ label.cookie__opcao { cursor: pointer; }
 .secao-preta :where(h2 strong, h2 em, h3 strong) { color: var(--color-gold); }
 
 /* Nota discreta de rodapé de seção quando há imagem gerada (nunca selo sobre a foto) */
-.nota-gerada { margin: 16px auto 0; max-width: 720px; text-align: center; font-size: 13px; line-height: 1.5; color: rgb(0 0 0 / .55); }
-.sv-hero .nota-gerada { text-align: left; margin: 12px 0 0; }

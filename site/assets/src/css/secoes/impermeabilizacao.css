@@ -1,37 +1,138 @@
-/* Seção da home: Impermeabilização (acordeão que troca o vídeo)
-   Partial: app/partials/home/impermeabilizacao.php · Dono na Fase 2: B2
-   Acordeão com vídeo, fundo claro. */
+/* Seção-assinatura da home: extração com água quente (chave "impermeabilizacao") — flex cards
+   Partial: app/partials/home/impermeabilizacao.php · JS: assets/src/js/modulos/flex-cards.js
+   5 painéis: o ativo cresce (mídia + ícone redondo + título + texto); os inativos viram faixas só com o ícone.
+   Mobile: empilhados (o ativo cresce em altura, os outros são faixas horizontais de 56px).
+   md+: lado a lado (o ativo cresce em largura, os outros são faixas verticais de 64px). */
 
-/* Moldura: estica até a altura da coluna do acordeão (sem vazio ao lado); vídeo 9:16 recortado só de leve */
-.impermeabilizacao__moldura {
-  width: 100%;
-  max-width: 420px;
-  margin-inline: auto;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 28px;
-  background: var(--color-navy);
-  box-shadow: 0 32px 64px -32px color-mix(in srgb, var(--color-navy) 55%, transparent);
+.fc {
+  container-type: inline-size;
+  --fc-ease: cubic-bezier(0.05, 0.61, 0.41, 0.95);
+  --fc-faixa: 56px;      /* espessura da faixa inativa (toque ≥ 44px) */
+  --fc-gap: 10px;
+  --fc-aberto: 480px;    /* altura do painel aberto no mobile */
+  --fc-icone: 40px;
 }
-@media (min-width: 768px) { .impermeabilizacao__moldura { aspect-ratio: auto; max-width: none; min-height: 420px; margin-inline: 0; } }
-@media (min-width: 1024px) { .impermeabilizacao__moldura { border-radius: var(--radius-xl3); min-height: 560px; } }
+.fc__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fc-gap);
+  height: calc(var(--fc-aberto) + 4 * (var(--fc-faixa) + var(--fc-gap)));
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.fc__card {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 0;
+  min-height: var(--fc-faixa);
+  margin: 0 12px;
+  border-radius: 28px;
+  background: #111;
+  isolation: isolate;
+  transition: flex-grow 0.5s var(--fc-ease), margin 0.5s var(--fc-ease), border-radius 0.5s var(--fc-ease);
+}
+.fc__card.is-ativa { flex-grow: 10000; margin: 0; border-radius: 32px; }
 
-/* um vídeo por item do acordeão, troca com fade + leve zoom */
-.impermeabilizacao__slide { opacity: 0; transform: scale(1.04); transition: opacity 0.7s var(--ease-qoves), transform 1.2s var(--ease-out-expo); }
-.impermeabilizacao__slide.is-ativa { opacity: 1; transform: none; }
+/* mídia: leve zoom na faixa, tamanho natural no aberto */
+.fc__midia { position: absolute; inset: 0; }
+.fc__img { width: 100%; height: 100%; max-width: none; object-fit: cover; transform: scale(1.15); transition: transform 0.5s var(--fc-ease); }
+.fc__card.is-ativa .fc__img { transform: none; }
 
-/* Acordeão: item aberto: borda e título azuis; fechado: branco com borda suave */
-.home-acc { color: var(--color-navy); }
-.home-acc:not(.is-open):hover { background: var(--color-azul-50); border-color: var(--color-azul); }
-.home-acc.is-open { background: #fff; border-color: var(--color-azul); box-shadow: 0 16px 32px -20px color-mix(in srgb, var(--color-azul) 55%, transparent); }
-.home-acc.is-open h3 .t-h3 { color: var(--color-azul); }
-.home-acc button:focus-visible { outline: 3px solid var(--color-azul); outline-offset: -3px; border-radius: var(--radius-card); }
+/* sombra embaixo para o texto branco */
+.fc__sombra {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.9) 0%, rgb(0 0 0 / 0.72) 32%, rgb(0 0 0 / 0) 68%);
+  opacity: 0.45;
+  transition: opacity 0.5s var(--fc-ease);
+}
+.fc__card.is-ativa .fc__sombra { opacity: 1; }
+
+/* o botão cobre o painel inteiro (clique em qualquer ponto); o rótulo fica por cima sem capturar o clique */
+.fc__btn {
+  position: absolute; inset: 0; z-index: 2;
+  width: 100%; padding: 0; border: 0; border-radius: inherit;
+  background: transparent; cursor: pointer;
+}
+.fc__card.is-ativa .fc__btn { cursor: default; }
+.fc__btn:focus-visible { outline: 3px solid #c9aa5c; outline-offset: -3px; }
+
+.fc__rotulo {
+  position: absolute; z-index: 3; pointer-events: none;
+  left: 8px; bottom: 8px;
+  width: calc(100cqw - 40px);          /* largura fixa: o texto não reflui durante a transição */
+  display: grid;
+  grid-template-columns: var(--fc-icone) minmax(0, 1fr);
+  grid-template-rows: auto 0fr;
+  column-gap: 12px;
+  align-items: center;
+  transition: left 0.5s var(--fc-ease), bottom 0.5s var(--fc-ease), grid-template-rows 0.5s var(--fc-ease);
+}
+.fc__card.is-ativa .fc__rotulo { left: 20px; bottom: 24px; grid-template-rows: auto 1fr; }
+
+.fc__icone {
+  display: grid; place-items: center;
+  width: var(--fc-icone); height: var(--fc-icone);
+  border-radius: 50%;
+  background: #fff;
+  color: #7d6119;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.45);
+}
+.fc__icone svg { width: 20px; height: 20px; }
+
+.fc__titulo {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #fff;
+  text-wrap: balance;
+}
+.fc__texto-wrap { grid-column: 1 / -1; min-height: 0; overflow: hidden; }
+.fc__texto { margin: 0; padding-top: 10px; font-size: 15px; line-height: 1.55; color: rgb(255 255 255 / 0.88); }
+
+/* inativo: título e texto somem deslocados 20px; o título fica numa linha só para o ícone não subir */
+.fc__titulo, .fc__texto { transition: opacity 0.5s var(--fc-ease), transform 0.5s var(--fc-ease); }
+.fc__card:not(.is-ativa) .fc__titulo { white-space: nowrap; }
+.fc__card:not(.is-ativa) :is(.fc__titulo, .fc__texto) { opacity: 0; transform: translateX(20px); }
+.fc__card.is-ativa .fc__texto { transition-delay: 0.1s; }
+
+@media (hover: hover) {
+  .fc__card:not(.is-ativa):hover .fc__img { transform: scale(1.08); }
+}
+
+/* md+: lado a lado */
+@media (min-width: 768px) {
+  .fc {
+    --fc-faixa: 64px;
+    --fc-gap: 14px;
+    --fc-icone: 44px;
+    /* largura do painel aberto = bloco − 4 faixas − 4 vãos */
+    --fc-ativo: calc(min(100cqw, 1000px) - 4 * (var(--fc-faixa) + var(--fc-gap)));
+  }
+  .fc__lista { flex-direction: row; height: 520px; }
+  .fc__card { min-height: 0; min-width: var(--fc-faixa); margin: 10px 0; border-radius: 32px; }
+  .fc__card.is-ativa { margin: 0; border-radius: 40px; }
+  .fc__rotulo { left: 10px; bottom: 10px; width: calc(var(--fc-ativo) - 48px); column-gap: 14px; }
+  .fc__card.is-ativa .fc__rotulo { left: 24px; bottom: 26px; }
+  .fc__icone svg { width: 22px; height: 22px; }
+  .fc__titulo { font-size: 22px; }
+  .fc__texto-wrap { grid-column: 2; }
+  .fc__texto { padding-top: 6px; font-size: 15.5px; }
+}
+@media (min-width: 1024px) { .fc__lista { height: 600px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .impermeabilizacao__slide { transition: none; transform: none; }
+  .fc__card, .fc__img, .fc__sombra, .fc__rotulo, .fc__titulo, .fc__texto { transition: none !important; }
+  .fc__img, .fc__card.is-ativa .fc__img { transform: none; }
 }
 
-/* Dois cartões (ref. Herbo print 7): "O que ela faz" azul-marinho com check, "Como fazer durar" branco com relógio */
+/* cartões e faixa abaixo dos painéis: mesma largura do bloco (vão central alinhado ao centro dele) */
+.fc-largura { max-width: 1000px; margin-inline: auto; }
+
+/* Dois cartões (ref. Herbo print 7): "What extraction does" preto com check, "How to keep it clean longer" branco com relógio */
 .imp-cartao { border-radius: var(--radius-card); padding: 28px 24px; height: 100%; }
 @media (min-width: 768px) { .imp-cartao { padding: 36px 40px; } }
 .imp-cartao--azul { background: linear-gradient(160deg, var(--color-navy) 20%, var(--color-navy-800) 100%); color: #fff; }
@@ -44,7 +145,7 @@
 .imp-cartao--azul .imp-cartao__ico { color: #c9aa5c; }
 .imp-cartao--branco .imp-cartao__ico { color: var(--color-azul); }
 
-/* botão secundário (vidro branco) some sobre fundo claro: contorno azul */
+/* botão secundário (vidro branco) some sobre fundo claro: contorno dourado escuro (também usado em grade-servicos) */
 .btn--sobre-claro { --btn-bg: transparent; --btn-fg: var(--color-azul); box-shadow: inset 0 0 0 2px var(--color-azul); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .btn--sobre-claro:hover { box-shadow: inset 0 0 0 2px var(--color-azul); }
 
@@ -54,15 +155,14 @@
 .imp-faixa__botoes > * { width: 100%; justify-content: center; }
 @media (min-width: 640px) { .imp-faixa__botoes { flex-direction: row; flex-wrap: wrap; justify-content: center; } .imp-faixa__botoes > * { width: auto; } }
 @media (min-width: 1024px) {
-  .imp-faixa { gap: 20px; padding: 28px 36px; border-radius: var(--radius-card); background: #fff; border: 1px solid var(--color-azul-100); }
+  .imp-faixa { padding: 28px 36px; border-radius: var(--radius-card); background: #fff; border: 1px solid var(--color-azul-100); }
   .imp-faixa__botoes { justify-content: flex-start; }
 }
 @media (min-width: 1200px) {
-  .imp-faixa { flex-direction: row; align-items: center; justify-content: space-between; gap: 48px; }
-  .imp-faixa__texto { flex: 1; max-width: 640px; }
-  .imp-faixa__botoes { flex: none; justify-content: flex-end; }
+  .imp-faixa { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
+  .imp-faixa__texto { flex: 1; }
+  .imp-faixa__botoes { flex: none; flex-wrap: nowrap; justify-content: flex-end; }
 }
-.imp-vale { padding: 24px 28px; border-radius: var(--radius-card); background: #fff; box-shadow: inset 4px 0 0 var(--color-azul); }
 
 /* cartões lado a lado: a lista ocupa a altura toda e distribui os itens (sem sobra no cartão mais curto) */
 .imp-cartao { display: flex; flex-direction: column; }

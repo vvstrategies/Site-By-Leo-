@@ -1,13 +1,194 @@
-/* Seção: Por que o BY LEO. Faixa PRETA do grupo (.secao-preta em components.css). Prefixo: .por-que__* */
-.por-que__cartao {
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid rgb(201 170 92 / 0.28);
-  transition: border-color 0.35s var(--ease-qoves), background-color 0.35s var(--ease-qoves);
-}
-.por-que__ico { color: var(--color-gold); }
-@media (hover: hover) { .por-que__cartao:hover { border-color: rgb(201 170 92 / 0.7); background: rgb(255 255 255 / 0.08); } }
+/* Seção: Por que o BY LEO. Faixa PRETA do grupo (.secao-preta em components.css). Prefixo: .por-que__*
+   Cartões com imagem que se funde num degradê escuro (título + texto + 2 tags, sem botão).
+   Duas versões: .por-que--retangular (padrão; horizontais empilhados à direita) e .por-que--quadrado (?cards=quadrado; 3 em linha). */
 .por-que .t-eyebrow { color: var(--color-gold); }
-@media (max-width: 1023px) { .por-que__cartao { text-align: center; } .por-que__cartao .por-que__ico { margin-inline: auto; } }
 /* botão secundário legível sobre o preto: contorno branco, sem fundo cinza */
 .por-que .btn--secundario { --btn-bg: transparent; --btn-fg: #fff; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55); }
 .por-que .btn--secundario::before { background: rgb(255 255 255 / 0.12); }
+
+/* ---------- grade ---------- */
+.por-que__grade { display: grid; gap: 48px; }
+.por-que__cartoes { display: grid; gap: 16px; }
+/* alturas iguais onde os cartões ficam lado a lado ou na pilha horizontal */
+@media (min-width: 640px) { .por-que--retangular .por-que__cartoes { grid-auto-rows: 1fr; } }
+@media (min-width: 1024px) { .por-que--quadrado .por-que__cartoes { grid-auto-rows: 1fr; } }
+@media (min-width: 1024px) {
+  .por-que--retangular .por-que__grade { grid-template-columns: minmax(0, 1fr) 600px; align-items: center; gap: 64px; }
+  .por-que--quadrado .por-que__grade { gap: 56px; }
+  .por-que--quadrado .por-que__intro { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 64px; align-items: end; }
+  .por-que--quadrado .por-que__cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+}
+@media (max-width: 1023px) {
+  .por-que__cartoes { width: 100%; max-width: 560px; margin-inline: auto; }
+}
+
+/* ---------- cartão (base = vertical: imagem em cima, degradê escuro embaixo) ---------- */
+.por-que__cartao {
+  --pq-fundo: 11 9 7;
+  position: relative; isolation: isolate; overflow: clip; min-width: 0; /* clip (não hidden): o aspect-ratio cresce com o conteúdo; min-width 0 evita estourar a largura */
+  display: flex; flex-direction: column; justify-content: flex-end;
+  border-radius: 28px; background: rgb(var(--pq-fundo));
+  box-shadow: 0 30px 60px -28px rgb(0 0 0 / 0.9);
+}
+/* filete fino por cima da imagem (borda de vidro) */
+.por-que__cartao::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  transition: box-shadow 0.4s var(--ease-qoves);
+}
+.por-que__img {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.2s var(--ease-qoves);
+}
+.por-que__veu {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(var(--pq-fundo) / 0) 0%, rgb(var(--pq-fundo) / 0) 30%,
+    rgb(var(--pq-fundo) / 0.45) 44%, rgb(var(--pq-fundo) / 0.82) 58%,
+    rgb(var(--pq-fundo) / 0.95) 72%, rgb(var(--pq-fundo)) 100%);
+}
+/* desfoque progressivo só na faixa de transição (a foto "derrete" no degradê, como a referência) */
+.por-que__veu::before {
+  content: ""; position: absolute; inset: 0;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 32%, #000 58%);
+  mask-image: linear-gradient(180deg, transparent 32%, #000 58%);
+}
+.por-que__corpo { position: relative; padding: 150px 22px 24px; }
+/* celular/tablet (cartão vertical): a foto ocupa só a parte de cima, para o título não cobrir o objeto */
+@media (max-width: 1023px) {
+  .por-que__img { bottom: auto; height: 70%; }
+}
+.por-que__h3 { font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -0.005em; }
+.por-que .por-que__p { margin-top: 8px; font-size: 14.5px; line-height: 1.55; color: rgb(255 255 255 / 0.74); }
+.por-que__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding: 0; list-style: none; }
+.por-que .por-que__tags li {
+  font-family: var(--font-sans); font-size: 12.5px; line-height: 1; font-weight: 600; letter-spacing: 0.01em;
+  color: #fff; padding: 8px 12px; border-radius: 999px;
+  background: rgb(255 255 255 / 0.12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+.por-que .por-que__tags li:first-child { background: rgb(201 170 92 / 0.2); box-shadow: inset 0 0 0 1px rgb(201 170 92 / 0.45); color: #E9D7A6; }
+@media (hover: hover) {
+  .por-que__cartao:hover .por-que__img { transform: scale(1.04); }
+  .por-que__cartao:hover::after { box-shadow: inset 0 0 0 1px rgb(201 170 92 / 0.5); }
+}
+@media (prefers-reduced-motion: reduce) { .por-que__img { transition: none; } }
+
+/* ---------- versão QUADRADA ---------- */
+.por-que--quadrado .por-que__cartao { aspect-ratio: 1 / 1; }
+.por-que--quadrado .por-que__corpo { padding: 172px 24px 26px; }
+@media (min-width: 1024px) {
+  /* corpos da mesma altura: títulos na mesma linha e tags rentes à base nos 3 cartões */
+  .por-que--quadrado .por-que__corpo { padding: 0 26px 28px; min-height: 214px; display: flex; flex-direction: column; }
+  .por-que--quadrado .por-que__tags { margin-top: auto; padding-top: 16px; }
+  .por-que--quadrado .por-que__intro .por-que__texto { padding-bottom: 6px; }
+}
+
+/* ---------- versão RETANGULAR ---------- */
+/* celular: vertical mais baixo (faixa de foto menor) */
+.por-que--retangular .por-que__corpo { padding-top: 156px; }
+/* ≥ 640px: horizontal — texto à esquerda no escuro, foto à direita se fundindo nele.
+   A foto é mais larga que a área visível (sai pela direita) para o objeto ficar longe do texto. */
+@media (min-width: 640px) {
+  .por-que--retangular .por-que__cartao { min-height: 208px; justify-content: center; }
+  .por-que--retangular .por-que__img { left: 38%; width: 82%; bottom: 0; height: 100%; }
+  .por-que--retangular .por-que__veu {
+    background:
+      linear-gradient(90deg,
+        rgb(var(--pq-fundo)) 0%, rgb(var(--pq-fundo)) 44%,
+        rgb(var(--pq-fundo) / 0.9) 52%, rgb(var(--pq-fundo) / 0.66) 61%,
+        rgb(var(--pq-fundo) / 0.3) 73%, rgb(var(--pq-fundo) / 0.08) 86%, rgb(var(--pq-fundo) / 0) 100%);
+  }
+  .por-que--retangular .por-que__veu::before {
+    -webkit-mask-image: linear-gradient(90deg, #000 46%, transparent 68%);
+    mask-image: linear-gradient(90deg, #000 46%, transparent 68%);
+  }
+  .por-que--retangular .por-que__corpo { width: 64%; padding: 26px 0 26px 30px; }
+  .por-que--retangular .por-que__corpo :is(h3, p) { text-shadow: 0 1px 12px rgb(0 0 0 / 0.6); }
+}
+@media (max-width: 1023px) {
+  .por-que__cartao { text-align: left; }
+}
+
+/* ---------- cartão do Leo (F27, selfie real; logo da polo trocada) ----------
+   A foto é maior que o cartão e deslocada para enquadrar rosto/torso sem cortar a cabeça e abrir espaço para o balão.
+   --leo-l / --leo-w: posição e largura da foto; --leo-y: deslocamento vertical (object-position). */
+.por-que .por-que__cartao--leo .por-que__img { left: var(--leo-l); right: auto; width: var(--leo-w); max-width: none; object-position: var(--leo-x, 28%) var(--leo-y); }
+.por-que__cartao--leo { --leo-l: 0%; --leo-w: 100%; --leo-y: -90px; }
+@media (max-width: 639px) { .por-que .por-que__cartao--leo .por-que__corpo { padding-top: 262px; } }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .por-que--quadrado .por-que__cartao--leo { --leo-y: -100px; }
+  .por-que--quadrado .por-que__cartao--leo .por-que__corpo { padding-top: 262px; }
+}
+@media (min-width: 1024px) {
+  .por-que--quadrado .por-que__cartao--leo { --leo-y: -112px; }
+}
+@media (min-width: 640px) {
+  .por-que--retangular .por-que__cartao--leo { --leo-l: 54%; --leo-w: 46%; --leo-y: -40px; --leo-x: 14%; }
+  .por-que.por-que--retangular .por-que__cartao--leo .por-que__corpo { width: 59%; }
+  .por-que.por-que--retangular .por-que__cartao--leo .por-que__img { bottom: 0; height: 100%; }
+}
+
+/* ---------- balão de SMS (estilo do balão da página de contato da Riveliny, em versão iMessage) ----------
+   Ancorado embaixo à esquerda (rabicho apontando para o Leo). Entra com mola: "digitando…" e depois a mensagem. */
+.pq-sms { position: absolute; z-index: 1; top: 30px; right: 14px; width: min(176px, 50%); }
+.pq-sms__bolha {
+  position: relative; display: block; border-radius: 20px 20px 20px 6px;
+  background: rgb(250 249 246 / 0.95); color: #111;
+  -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.65), 0 2px 6px rgb(0 0 0 / 0.18), inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  transform-origin: 0 100%;
+}
+/* rabicho (canto inferior esquerdo) */
+.pq-sms__bolha::before {
+  content: ""; position: absolute; left: -6px; bottom: 0; width: 16px; height: 14px; background: inherit;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  clip-path: path("M16 0 V14 H0 C6 12 9 7 9 0 Z");
+}
+.pq-sms__msg { padding: 9px 14px 11px; font-family: var(--font-sans); font-size: 13.5px; line-height: 1.38; font-weight: 500; }
+.pq-sms__msg b { display: block; margin-bottom: 2px; font-size: 11px; line-height: 1.3; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #7D6119; }
+.pq-sms__digitando { position: absolute; left: 0; bottom: 0; display: none; gap: 5px; align-items: center; padding: 13px 16px; }
+.pq-sms__digitando i { width: 7px; height: 7px; border-radius: 50%; background: #8a8578; }
+
+/* animação (só com JS e sem movimento reduzido: o script põe .pq-sms--anim e, na tela, .is-on) */
+.pq-sms--anim .pq-sms__digitando { display: flex; opacity: 0; transform: scale(0.3); }
+.pq-sms--anim .pq-sms__msg { opacity: 0; transform: scale(0.3); }
+.pq-sms--anim.is-on .pq-sms__digitando { animation: pq-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, pq-sai 0.22s ease-in 1.75s forwards; }
+.pq-sms--anim.is-on .pq-sms__digitando i { animation: pq-ponto 1s ease-in-out infinite; }
+.pq-sms--anim.is-on .pq-sms__digitando i:nth-child(2) { animation-delay: 0.15s; }
+.pq-sms--anim.is-on .pq-sms__digitando i:nth-child(3) { animation-delay: 0.3s; }
+.pq-sms--anim.is-on .pq-sms__msg { animation: pq-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.9s forwards; }
+.pq-sms--anim.is-on { animation: pq-flutua 5s ease-in-out 3s infinite; }
+@keyframes pq-pop { 0% { opacity: 0; transform: scale(0.3); } 35% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes pq-sai { to { opacity: 0; transform: scale(0.6); } }
+@keyframes pq-ponto { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes pq-flutua { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (prefers-reduced-motion: reduce) {
+  .pq-sms, .pq-sms * { animation: none !important; }
+  .pq-sms__msg { opacity: 1 !important; transform: none !important; }
+  .pq-sms__digitando { display: none !important; }
+}
+/* retangular horizontal: balão embaixo à direita, sobre o torso (o texto ocupa a esquerda) */
+@media (min-width: 640px) {
+  .por-que--retangular .pq-sms { top: auto; bottom: 16px; right: 14px; width: 172px; }
+  .por-que--retangular .pq-sms__msg { font-size: 12.5px; padding: 8px 12px 10px; }
+}
+@media (min-width: 1024px) {
+  .por-que--quadrado .pq-sms { top: 30px; right: 16px; width: min(196px, 50%); }
+}
+/* cartão do Leo no retangular: véu termina antes para o rosto aparecer inteiro (texto ocupa só 59%) */
+@media (min-width: 640px) {
+  .por-que--retangular .por-que__cartao--leo .por-que__veu {
+    background: linear-gradient(90deg,
+      rgb(var(--pq-fundo)) 0%, rgb(var(--pq-fundo)) 50%,
+      rgb(var(--pq-fundo) / 0.75) 56%, rgb(var(--pq-fundo) / 0.25) 64%, rgb(var(--pq-fundo) / 0) 72%);
+  }
+  .por-que--retangular .por-que__cartao--leo .por-que__veu::before {
+    -webkit-mask-image: linear-gradient(90deg, #000 50%, transparent 62%);
+    mask-image: linear-gradient(90deg, #000 50%, transparent 62%);
+  }
+}
+@media (min-width: 640px) {
+  .por-que--retangular .pq-sms { bottom: 12px; right: 12px; width: 146px; }
+  .por-que--retangular .pq-sms__msg { font-size: 12px; padding: 7px 11px 9px; }
+}

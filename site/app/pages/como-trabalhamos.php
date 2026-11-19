@@ -147,24 +147,17 @@ require APP . '/partials/layout-start.php';
 <?php endif; ?>
 
 <!-- ============================================================ DÚVIDAS -->
-<?php if (!empty($t['duvidas'])): ?>
-<section class="pg-secao bg-white" data-light aria-labelledby="como-duvidas">
-  <div class="wrap">
-    <div class="pg-cabeca pg-cabeca--centro" data-reveal>
-      <span class="pg-filete" aria-hidden="true"></span>
-      <h2 id="como-duvidas" class="t-h2 text-navy">Questions before you <strong class="font-bold">book</strong></h2>
-    </div>
-    <div class="como-duvidas mt-10" data-reveal data-duvidas>
-      <?php foreach ($t['duvidas'] as $i => $d): ?>
-        <div class="como-duvida">
-          <h3><button type="button" aria-expanded="false" aria-controls="duvida-<?= $i ?>"><?= e($d['pergunta']) ?><?= icon('chevron-sm', 'h-3 w-3 flex-none') ?></button></h3>
-          <div class="como-duvida__corpo" id="duvida-<?= $i ?>"><div><p><?= e($d['resposta']) ?></p></div></div>
-        </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-<?php endif; ?>
+<?php // Mesmo componente de FAQ do resto do site (faq-painel, estilo Herbo); sem a sanfona própria que havia aqui.
+if (!empty($t['duvidas'])) {
+    partial('faq-painel', [
+        'faq_id' => 'duvidas',
+        'faq_itens' => $t['duvidas'],
+        'faq_kicker' => 'Before you book',
+        'faq_h2' => 'Questions before you <strong class="font-bold text-azul">book</strong>',
+        'faq_sms_msg' => $t['cta']['mensagem'] ?? SITE['mensagem_sms'],
+        'faq_schema' => true,
+    ]);
+} ?>
 
 <!-- ============================================================ CHAMADA FINAL -->
 <section class="pg-cta" data-reveal>
@@ -174,32 +167,5 @@ require APP . '/partials/layout-start.php';
     <div class="mt-8 flex justify-center"><?= btn_sms($t['cta']['botao'] ?? SITE['cta_sms'], ['tipo' => 'claro', 'msg' => $t['cta']['mensagem'] ?? SITE['mensagem_sms']]) ?></div>
   </div>
 </section>
-
-<script>
-  // Acordeão das dúvidas: abre e fecha com animação suave (grid 0fr -> 1fr); sem JS, tudo fica aberto.
-  document.querySelectorAll('[data-duvidas]').forEach(function (raiz) {
-    raiz.classList.add('is-pronto');
-    raiz.querySelectorAll('.como-duvida button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var aberto = b.getAttribute('aria-expanded') === 'true';
-        raiz.querySelectorAll('.como-duvida button').forEach(function (o) {
-          o.setAttribute('aria-expanded', 'false');
-          o.closest('.como-duvida').classList.remove('is-open');
-        });
-        if (!aberto) {
-          b.setAttribute('aria-expanded', 'true');
-          b.closest('.como-duvida').classList.add('is-open');
-        }
-        // Mantém a pergunta tocada parada na tela enquanto o item de cima fecha (compensa a rolagem durante a animação).
-        var topo = b.getBoundingClientRect().top, fim = performance.now() + 500;
-        (function segurar() {
-          var d = b.getBoundingClientRect().top - topo;
-          if (Math.abs(d) > 0.5) window.scrollBy({ top: d, behavior: 'instant' });
-          if (performance.now() < fim) requestAnimationFrame(segurar);
-        })();
-      });
-    });
-  });
-</script>
 
 <?php require APP . '/partials/layout-end.php'; ?>

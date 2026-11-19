@@ -8,7 +8,6 @@ $meta = $t['meta'];
 $semExt = static fn (array $m): string => preg_replace('/\.webp$/', '', ltrim($m['src'], '/'));
 $f1 = midia('F22');
 $f6 = midia('F6');
-$f2 = midia('F2');
 require APP . '/partials/layout-start.php';
 ?>
 
@@ -87,36 +86,32 @@ require APP . '/partials/layout-start.php';
 </section>
 
 <!-- ============================================================ EQUIPE -->
-<section class="pg-secao bg-white" data-light aria-labelledby="sobre-equipe">
-  <div class="wrap sobre-equipe">
-    <div class="sobre-fotos" data-reveal="scale">
-      <?php if ($f6): ?>
-        <figure>
-          <div class="pg-frame pg-frame--retrato"><?= img($semExt($f6), $f6['alt'], '', ['sizes' => '(min-width: 1024px) 340px, 55vw', 'attrs' => ['style' => 'object-position:55% 30%']]) ?></div>
-          <figcaption class="pg-legenda"><?= e($t['equipe']['legenda_f6']) ?></figcaption>
-        </figure>
-      <?php endif; ?>
-      <?php if ($f2): ?>
-        <figure>
-          <div class="pg-frame"><?= img($semExt($f2), $f2['alt'], '', ['sizes' => '(min-width: 1024px) 210px, 34vw', 'attrs' => ['style' => 'object-position:30% 30%']]) ?></div>
-          <figcaption class="pg-legenda"><?= e($t['equipe']['legenda_f2']) ?></figcaption>
-        </figure>
-      <?php endif; ?>
+<?php // Linha de largura total estilo Riveliny (mesmas classes dos pilares da home, cuidado-tecnico.css): foto F6 sangrando
+      // na metade esquerda, sem raio/sombra, parallax; texto na metade branca. Citações logo abaixo, no mesmo fundo branco. ?>
+<section class="bg-white" data-light aria-labelledby="sobre-equipe">
+  <article class="cuidado-tecnico__pilar cuidado-tecnico__pilar--claro sobre-meia">
+    <?php if ($f6): ?>
+      <div class="cuidado-tecnico__foto" data-parallax-root>
+        <img src="<?= e(asset(ltrim($f6['src'], '/'))) ?>"<?php if (!empty($f6['sm'])): ?> srcset="<?= e(asset(ltrim($f6['sm'], '/'))) ?> 800w, <?= e(asset(ltrim($f6['src'], '/'))) ?> <?= (int) $f6['w'] ?>w" sizes="(min-width: 1024px) 51vw, 100vw"<?php endif; ?> alt="<?= e($f6['alt']) ?>" width="<?= (int) $f6['w'] ?>" height="<?= (int) $f6['h'] ?>"
+             style="object-position: 50% 45%" loading="lazy" decoding="async" data-parallax="0.12">
+      </div>
+    <?php endif; ?>
+    <div class="cuidado-tecnico__texto">
+      <div class="m-centro w-full max-w-[540px]"><div data-stagger>
+        <img src="<?= asset('assets/img/icons/line-red.svg') ?>" alt="" aria-hidden="true" width="169" height="5" class="h-[5px] w-[169px]">
+        <p class="cuidado-tecnico__eyebrow t-eyebrow mt-6"><?= e($t['equipe']['kicker']) ?></p>
+        <h2 id="sobre-equipe" class="t-h2 mt-3 font-bold text-navy"><?= e($t['equipe']['titulo']) ?></h2>
+        <?php foreach ($t['equipe']['texto'] as $par): ?>
+          <p class="cuidado-tecnico__p mt-5"><?= e($par) ?></p>
+        <?php endforeach; ?>
+        <ul class="sobre-pontos">
+          <?php foreach ($t['equipe']['pontos'] as $p): ?><li><?= e($p) ?></li><?php endforeach; ?>
+        </ul>
+      </div></div>
     </div>
-    <div class="max-lg:text-center" data-reveal>
-      <span class="pg-filete" aria-hidden="true"></span>
-      <p class="t-eyebrow pg-kicker"><?= e($t['equipe']['kicker']) ?></p>
-      <h2 id="sobre-equipe" class="t-h2 text-navy"><?= e($t['equipe']['titulo']) ?></h2>
-      <?php foreach ($t['equipe']['texto'] as $par): ?>
-        <p class="mt-5 max-w-[540px] text-ink/72 max-lg:mx-auto"><?= e($par) ?></p>
-      <?php endforeach; ?>
-      <ul class="sobre-pontos">
-        <?php foreach ($t['equipe']['pontos'] as $p): ?><li><?= e($p) ?></li><?php endforeach; ?>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap">
-    <?php if (!empty($t['equipe']['citacoes'])): ?>
+  </article>
+  <?php if (!empty($t['equipe']['citacoes'])): ?>
+    <div class="wrap sobre-citacoes-wrap">
       <div class="sobre-citacoes" data-reveal>
         <?php foreach ($t['equipe']['citacoes'] as $c): ?>
           <figure class="sobre-citacao">
@@ -125,8 +120,8 @@ require APP . '/partials/layout-start.php';
           </figure>
         <?php endforeach; ?>
       </div>
-    <?php endif; ?>
-  </div>
+    </div>
+  <?php endif; ?>
 </section>
 
 <!-- ============================================================ CHAMADA FINAL -->

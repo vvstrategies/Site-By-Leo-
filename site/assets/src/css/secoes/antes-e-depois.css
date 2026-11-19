@@ -1,19 +1,7 @@
 /* Seção: Antes e depois (comparador Herbo 01) — dono: B1. O bloco .comparador* é genérico (reuso nas páginas de serviço). */
 .antes-e-depois__grade { display: grid; gap: 36px; align-items: start; }
-.antes-e-depois__kicker {
-  display: inline-block;
-  margin-top: 24px;
-  margin-bottom: 12px;
-  padding: 5px 12px;
-  border: 1px solid var(--color-azul-100);
-  border-radius: 999px;
-  background: var(--color-azul-50);
-  color: var(--color-azul);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
+/* Kicker no padrão do site (filete + t-eyebrow dourado escuro, sem pílula; ajuste 19/11) */
+.antes-e-depois__kicker { margin-bottom: 12px; }
 .antes-e-depois__p { margin-top: 20px; max-width: 520px; color: rgb(42 38 36 / 0.78); }
 .antes-e-depois__lista { margin: 24px 0 0; padding: 0; list-style: none; max-width: 520px; text-align: left; }
 .antes-e-depois__lista li { position: relative; padding: 9px 0 9px 24px; color: var(--color-navy); font-weight: 500; }
@@ -37,6 +25,62 @@
   .antes-e-depois__intro { grid-area: intro; }
   .antes-e-depois__fecho { grid-area: fecho; text-align: left; margin: 0; }
   .antes-e-depois__figura { grid-area: figura; max-width: 560px; justify-self: center; }
+}
+
+
+/* ---- PROTÓTIPOS (ajustes 19/11): /?ad=1 e /?ad=2. Topos e bases das colunas alinhados. ---- */
+/* Objeção como nota com filete dourado à esquerda (sem caixa bege) */
+.antes-e-depois__nota { max-width: 560px; margin-top: 28px; padding: 2px 0 2px 20px; border-left: 3px solid var(--color-gold); text-align: left; font-size: 15px; line-height: 1.6; color: rgb(42 38 36 / 0.78); }
+.antes-e-depois__nota .antes-e-depois__pergunta { font-size: 16px; }
+.antes-e-depois--p1 .antes-e-depois__cta, .antes-e-depois--p2 .antes-e-depois__cta { margin-top: 28px; }
+/* Legenda sobre a base da foto: a base do comparador fica rente à base da coluna vizinha */
+.antes-e-depois__figura--legenda-dentro { position: relative; }
+.comparador__legenda {
+  position: absolute; inset: auto 0 0 0; z-index: 1; margin: 0; padding: 44px 20px 16px; border-radius: 0 0 24px 24px;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.28) 55%, transparent);
+  color: rgb(255 255 255 / 0.94); font-size: 13px; line-height: 1.4; text-align: left; pointer-events: none;
+}
+/* texto na metade "antes" (o fio fica no meio ao abrir) */
+.comparador__legenda > span { display: block; max-width: calc(50% - 32px); }
+@media (width < 64rem) {
+  /* no celular as colunas empilham: a legenda volta para baixo da foto, como no layout atual */
+  .comparador__legenda { position: static; padding: 0; margin-top: 14px; border-radius: 0; background: none; color: rgb(42 38 36 / 0.7); font-size: 14px; text-align: center; }
+  .comparador__legenda > span { max-width: none; }
+  .antes-e-depois--p2 .antes-e-depois__lista li { padding-block: 12px; border-bottom: 1px solid var(--color-gold-100); }
+  :is(.antes-e-depois--p1 .antes-e-depois__fecho, .antes-e-depois--p2 .antes-e-depois__lado) { max-width: 520px; margin-inline: auto; }
+  :is(.antes-e-depois--p1, .antes-e-depois--p2) .antes-e-depois__lista { margin-top: 0; }
+  :is(.antes-e-depois--p1, .antes-e-depois--p2) .antes-e-depois__cta { display: flex; justify-content: center; }
+  .antes-e-depois--p2 .antes-e-depois__p { margin-inline: auto; text-align: center; }
+  .antes-e-depois--p2 .antes-e-depois__corpo { display: grid; gap: 36px; margin-top: 36px; }
+}
+@media (width >= 64rem) {
+  /* 1: texto (cabeça, parágrafo, lista, nota, CTA) | comparador esticado do filete ao CTA */
+  .antes-e-depois--p1 .antes-e-depois__grade {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "intro figura" "fecho figura";
+    column-gap: 80px;
+    row-gap: 0;
+    align-items: stretch;
+  }
+  .antes-e-depois--p1 .antes-e-depois__p { max-width: 560px; }
+  .antes-e-depois--p1 .antes-e-depois__fecho { grid-area: fecho; }
+  .antes-e-depois--p1 .antes-e-depois__lista { max-width: 560px; }
+  .antes-e-depois--p1 .antes-e-depois__figura { grid-area: figura; display: flex; max-width: none; width: 100%; }
+  .antes-e-depois--p1 .comparador { aspect-ratio: auto; height: 100%; min-height: 560px; }
+
+  /* 2: largura útil de 1100: em cima título | parágrafo; embaixo comparador (sob o título) | lista + nota + CTA */
+  .antes-e-depois--p2 .wrap { max-width: calc(1100px + 56px); }
+  .antes-e-depois--p2 :is(.antes-e-depois__intro, .antes-e-depois__figura) { grid-area: auto; }
+  .antes-e-depois--p2 .antes-e-depois__topo { display: grid; grid-template-columns: 420px 1fr; column-gap: 80px; align-items: end; }
+  .antes-e-depois--p2 .antes-e-depois__p { margin-top: 0; max-width: none; }
+  .antes-e-depois--p2 .antes-e-depois__corpo { display: grid; grid-template-columns: 420px 1fr; column-gap: 80px; align-items: stretch; margin-top: 56px; }
+  .antes-e-depois--p2 .antes-e-depois__figura { display: flex; max-width: none; width: 100%; }
+  .antes-e-depois--p2 .comparador { aspect-ratio: auto; height: 100%; min-height: 500px; }
+  .antes-e-depois--p2 .antes-e-depois__lado { display: flex; flex-direction: column; justify-content: space-between; }
+  .antes-e-depois--p2 .antes-e-depois__lista { margin-top: -9px; max-width: none; }
+  .antes-e-depois--p2 .antes-e-depois__lista li { padding-block: 13px; border-bottom: 1px solid var(--color-gold-100); }
+  .antes-e-depois--p2 .antes-e-depois__nota { margin-top: 0; max-width: none; }
+  .antes-e-depois--p2 .antes-e-depois__cta { margin-top: 0; }
 }
 
 /* ---- Comparador ---- */

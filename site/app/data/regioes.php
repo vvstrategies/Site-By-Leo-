@@ -93,7 +93,7 @@ return [
             ['slug' => 'mattress-cleaning', 'texto' => 'A low-moisture clean for the mattress, with attention to odor.'],
             ['slug' => 'pet-stain-odor-treatment', 'texto' => 'Enzyme treatment when the spot calls for it, with honest expectations up front.'],
         ],
-        'avaliacoes_intro' => 'Customers write that Leo “arrived at the scheduled time” and “explained the entire process.” Three of their reviews:',
+        'avaliacoes_intro' => 'Customers write that Leo “arrived at the scheduled time” and “explained the entire process.”',
         'avaliacoes_escolhidas' => ['Juliana S.', 'Corey D.', 'Zak S.'],
         'bairros_proximos' => ['Winter Park', 'Lake Nona', 'Windermere', 'Dr. Phillips', 'Maitland'],
         'faq_h2' => 'Questions Orlando customers ask before booking',
