@@ -13,7 +13,9 @@ Copie `.env.example` para `.env` (o `.env` nunca vai para o Git). Para desenvolv
 Verificacao: `npx playwright install chromium` (uma vez) e `node tools/checar.mjs --layout --paralelo=1` (ver `tools/LEIA-ME.md`).
 
 ## Publicar (hospedagem PHP com Apache, ex.: Hostinger)
-1. `npm run build` na sua maquina (a pasta `public/assets/dist/` nao esta no Git; precisa subir junto).
+**Deploy por Git na Hostinger (como esta hoje):** o repositorio inteiro vai para `public_html`; o `.htaccess` da raiz do repositorio forca HTTPS e reescreve tudo para `site/public/` (nada fora dela fica acessivel pela web). `public/assets/dist/` esta no Git: rode `npm run build` antes de cada push. Sem `.env` no servidor, o site usa o dominio do proprio acesso e fica `noindex` (prévia segura); para o dominio final, crie o `.env` em `public_html/site/` (passo 3).
+
+1. `npm run build` na sua maquina (`public/assets/dist/` precisa estar atualizada).
 2. Envie para o servidor a pasta `site/` inteira, **menos** `node_modules/`, `tools/`, `storage/contato/*` e `.env` local. A raiz web (document root) do dominio deve apontar para `site/public/`. Sem essa opcao (hospedagem compartilhada), renomeie `public/` para `public_html/` (o `bootstrap.php` ja reconhece) e deixe `app/`, `storage/`, `database/` e `.env` ao lado dela.
 3. Crie `.env` no servidor (modelo em `.env.example`): `APP_ENV=production`, `APP_URL=https://dominio-final`, `MAIL_TO=<e-mail que recebe os contatos>`, `GTM_ID`/`GA4_ID` se houver. Dê permissao de escrita em `storage/`.
 4. O `.htaccess` ja forca HTTPS, tira `www` e a barra final; precisa de `mod_rewrite` ligado. Ative o certificado SSL antes.

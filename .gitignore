@@ -13,7 +13,7 @@ site/storage/uploads/*
 site/_design/
 site/public/dev-mobile.html
 site/og.png
-site/public/assets/dist/
+# site/public/assets/dist/ VAI para o Git: a Hostinger não roda o build (rode "npm run build" em site/ antes de cada push)
 *.log
 # fotos brutas do cliente (2 GB): fica só no disco
 fotos nova/

@@ -9,6 +9,18 @@ define('APP', ROOT . '/app');
 // pasta pública: "public" localmente; em hospedagens que exigem "public_html", o deploy a renomeia
 define('PUB', is_dir(ROOT . '/public_html') ? ROOT . '/public_html' : ROOT . '/public');
 
+/** Esquema + host do acesso atual (fallback do APP_URL quando não há .env). */
+function url_do_acesso(): string
+{
+    $host = (string) ($_SERVER['HTTP_HOST'] ?? '');
+    if ($host === '' || !preg_match('/^[a-z0-9.-]+(:\d+)?$/i', $host)) {
+        return 'http://localhost:8080';
+    }
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+    return ($https ? 'https://' : 'http://') . $host;
+}
+
 $env = [];
 if (is_file(ROOT . '/.env')) {
     $env = parse_ini_file(ROOT . '/.env', false, INI_SCANNER_RAW) ?: [];
@@ -25,8 +37,9 @@ define('SITE', [
     'name'        => 'BY LEO',
     'nome_completo' => 'BY LEO — Carpet & Upholstery Care',
     'slogan'      => 'Carpet & Upholstery Care',
-    // PENDENTE (cliente): domínio definitivo. Defina APP_URL no .env; vazio = localhost.
-    'url'         => rtrim((string) (($env['APP_URL'] ?? '') ?: (getenv('APP_URL') ?: 'http://localhost:8080')), '/'),
+    // PENDENTE (cliente): domínio definitivo. Defina APP_URL no .env; vazio = o domínio do próprio acesso
+    // (prévia da Hostinger, localhost), e aí o site também fica noindex (ver APP_NOINDEX abaixo).
+    'url'         => rtrim((string) (($env['APP_URL'] ?? '') ?: (getenv('APP_URL') ?: url_do_acesso())), '/'),
     'responsavel' => 'Leonardo Barros Guimaraes',
     'responsavel_curto' => 'Leo',
     // telefone único: ligação e SMS
@@ -59,8 +72,11 @@ define('ANALYTICS', [
     'ga4' => preg_match('/^G-[A-Z0-9]+$/', $ga4) ? $ga4 : '',
 ]);
 
-/** Homologação/desenvolvimento: nada é indexado (meta robots, X-Robots-Tag e robots.txt). */
-define('APP_NOINDEX', (($env['APP_NOINDEX'] ?? '') ?: (getenv('APP_NOINDEX') ?: '')) === '1');
+/** Homologação/desenvolvimento: nada é indexado (meta robots, X-Robots-Tag e robots.txt).
+ *  Sem APP_URL configurado (prévia, domínio temporário) também não indexa, mesmo sem .env. */
+$noindex = (string) (($env['APP_NOINDEX'] ?? '') ?: (getenv('APP_NOINDEX') ?: ''));
+$temUrl = (($env['APP_URL'] ?? '') ?: (getenv('APP_URL') ?: '')) !== '';
+define('APP_NOINDEX', $noindex === '1' || !$temUrl);
 
 /**
  * Navegação principal (header e menu mobile): [rota, rótulo, chave $page].
