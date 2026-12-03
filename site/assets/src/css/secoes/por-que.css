@@ -14,15 +14,7 @@
 /* alturas iguais onde os cartões ficam lado a lado ou na pilha horizontal */
 @media (min-width: 640px) { .por-que--retangular .por-que__cartoes { grid-auto-rows: 1fr; } }
 @media (min-width: 1024px) {
-  /* intro em cima e CTA embaixo na coluna da esquerda; o conjunto fica centrado na altura dos cartões
-     (a sobra de altura dos cartões se divide entre as 2 linhas: intro encosta embaixo, CTA encosta em cima) */
-  .por-que--retangular .por-que__grade {
-    grid-template-columns: minmax(0, 1fr) 600px; grid-template-areas: "intro cartoes" "cta cartoes";
-    column-gap: 64px; row-gap: 0;
-  }
-  .por-que--retangular .por-que__intro { grid-area: intro; align-self: end; }
-  .por-que--retangular .por-que__cartoes { grid-area: cartoes; align-self: center; }
-  .por-que--retangular .por-que__cta { grid-area: cta; align-self: start; padding-top: 40px; }
+  .por-que--retangular .por-que__grade { grid-template-columns: minmax(0, 1fr) 600px; align-items: center; gap: 64px; }
 }
 @media (max-width: 1023px) {
   .por-que__cartoes { width: 100%; max-width: 560px; margin-inline: auto; }

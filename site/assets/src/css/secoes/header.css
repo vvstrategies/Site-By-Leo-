@@ -97,7 +97,7 @@ html .menu-toggle::before, html .nav-cta::before { content: ""; position: absolu
   html .nav-cta { width: 40px; padding: 0; justify-content: center; }
   html .nav-cta__label-long { display: none; }
   html .site-header__side { width: auto; }
-  html .site-header__logo, html .site-header__logo img { height: 44px; } /* logo quadrada: 34px ficava ilegível */
+  html .site-header__logo, html .site-header__logo img { height: 34px; }
   html .site-header { padding-inline: 16px; }
   html .site-header__bar { padding: 8px; }
 }
@@ -122,8 +122,8 @@ html .nav-cta, html .menu-toggle { border-radius: 6px; }
 .btn, .btn::before { border-radius: 6px; }
 
 /* ---------- Celular/tablet (< 1024px), como a qoves.com no celular (pedido do João 19/11) ----------
-   TOPO: barra de largura total, sem vidro, colada no topo; logo alinhada à margem do conteúdo (20px); CTA em pílula com
-   texto ("Text Leo") e hambúrguer só com os traços, sem fundo.
+   TOPO: barra de largura total, sem vidro, colada no topo; logo alinhada à margem do conteúdo (20px). Logo horizontal e
+   botões quadrados (SMS + menu) continuam os de antes (João, 19/11).
    1º scroll: a barra se RETRAI das bordas para dentro (sobe 10px de margem nos lados e no topo, cantos arredondam,
    altura e respiro diminuem) e o vidro escuro aparece, tudo na mesma transição fluida. */
 @media (width < 64rem) {
@@ -139,14 +139,8 @@ html .nav-cta, html .menu-toggle { border-radius: 6px; }
   html .site-header__glass, html .site-header__glass > span { border-radius: inherit; }
   html.is-scrolled .site-header, html.menu-open .site-header { inset: 10px 0 auto 0; padding-inline: 10px; }
   html.is-scrolled .site-header__bar, html.menu-open .site-header__bar { height: 60px; padding: 8px 6px 8px 14px; border-radius: 12px; }
+  /* logo maior, quase na altura dos botões da direita (44px) */
+  html .site-header__logo, html .site-header__logo img { height: 40px; }
+  html .site-header__logo-cor { inset: 8px 0 auto 0; } /* a preta (topo) alinha com a dourada, descontando o padding da área de toque */
 
-  /* CTA em pílula com texto curto */
-  html .nav-cta { width: auto; height: 44px; padding: 0 16px; gap: 8px; font-size: 14px; }
-  html .nav-cta svg { width: 16px; height: 16px; }
-  .nav-cta__label-curto { display: inline; }
-  /* hambúrguer só com os traços */
-  html .menu-toggle,
-  html:not(.is-scrolled):not(.menu-open) .site-header[data-header-tema="escuro"] .menu-toggle { background: transparent; margin-left: 2px; }
-  html .menu-toggle span { width: 20px; }
 }
-@media (width >= 64rem) { .nav-cta__label-curto { display: none; } }

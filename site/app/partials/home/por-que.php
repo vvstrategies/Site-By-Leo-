@@ -3,7 +3,7 @@
  * Seção: Por que o BY LEO.
  * Fundo: .secao-preta (components.css; gradiente preto nítido, sem imagem). É a ÚNICA faixa preta do grupo de seções.
  * Textos: textos-home.php['por-que'] (chave mantida). CSS: assets/src/css/secoes/por-que.css.
- * CTA (Text Leo + How It Works) fica DEPOIS dos cartões (pedido do João 19/11); no desktop vai para a coluna da esquerda por grid-area.
+ * CTA (Text Leo + How It Works): no celular/tablet fica DEPOIS dos cartões (pedido do João 19/11); no desktop, como antes, embaixo do texto.
  * Cartões com imagem que se funde num degradê escuro com título, texto e 2 tags. Cartão 1 = retrato real do Leo (F22)
  * com balão de SMS animado (estilo do balão da página de contato da Riveliny); 2 e 3 = imagens geradas (F25, F26), alt neutro.
  * Versão escolhida (19/11): cartões horizontais empilhados à direita. Posição/foco da foto, esmaecimento, largura do texto
@@ -27,6 +27,10 @@ $intro = static function () use ($t, $titulo): void { ?>
       </div>
       <div class="por-que__texto m-centro max-w-[620px]">
         <p class="mt-6 max-w-[580px] max-lg:mx-auto" data-reveal><?= e($t['texto']) ?></p>
+        <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start max-lg:hidden" data-reveal>
+          <?php $cta = $t['cta'] ?? null; if ($cta): ?><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?><?php endif; ?>
+          <?= btn($t['botao']['texto'], $t['botao']['href'], ['tipo' => 'secundario']) ?>
+        </div>
       </div>
 <?php };
 ?>
@@ -60,8 +64,8 @@ $intro = static function () use ($t, $titulo): void { ?>
         </li>
       <?php endforeach; ?>
     </ul>
-    <?php /* CTA no fim da seção (celular: depois dos cartões; desktop: embaixo do texto, na coluna da esquerda) */ ?>
-    <div class="por-que__cta flex flex-row flex-wrap items-center justify-center gap-3 lg:justify-start" data-reveal>
+    <?php /* celular/tablet: CTA no fim da seção, depois dos cartões, botões lado a lado (no desktop ele fica no bloco de texto) */ ?>
+    <div class="por-que__cta flex flex-row flex-wrap items-center justify-center gap-3 lg:hidden" data-reveal>
       <?php $cta = $t['cta'] ?? null; if ($cta): ?><?= btn_sms($cta['texto'], ['msg' => $cta['mensagem'] ?? '']) ?><?php endif; ?>
       <?= btn($t['botao']['texto'], $t['botao']['href'], ['tipo' => 'secundario']) ?>
     </div>

@@ -37,7 +37,7 @@ $trocas = [];
             <?php if ($m && $video): ?>
               <video class="grade-servicos__midia" data-video-preguicoso muted loop playsinline preload="none" poster="<?= e(asset(ltrim($m['poster'], '/'))) ?>" data-src="<?= e(asset(ltrim($m['src'], '/'))) ?>" aria-hidden="true" tabindex="-1" width="<?= (int) $m['w'] ?>" height="<?= (int) $m['h'] ?>"></video>
             <?php elseif ($m): ?>
-              <?= img(ltrim(preg_replace('/\.webp$/', '', $m['src']), '/'), '', 'grade-servicos__midia', ['sizes' => '(min-width: 1024px) 33vw, 50vw', 'attrs' => ['style' => 'object-position:' . ($pos[$mid] ?? '50% 50%'), 'aria-hidden' => 'true']]) ?>
+              <?= img(ltrim(preg_replace('/\.webp$/', '', $m['src']), '/'), '', 'grade-servicos__midia', ['sizes' => '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw', 'attrs' => ['style' => 'object-position:' . ($pos[$mid] ?? '50% 50%'), 'aria-hidden' => 'true']]) ?>
             <?php endif; ?>
             <span class="grade-servicos__abrir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span>
             <span class="grade-servicos__corpo">
