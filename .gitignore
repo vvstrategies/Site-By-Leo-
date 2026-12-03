@@ -15,3 +15,5 @@ site/public/dev-mobile.html
 site/og.png
 site/public/assets/dist/
 *.log
+# fotos brutas do cliente (2 GB): fica só no disco
+fotos nova/
